@@ -8,7 +8,7 @@
 - Migrating from dip
   - `interaction:` works as-is (it's the primary spelling, same as in dip)
   - The `commands:` alias, and why declaring both is an error
-  - dip features `wip` doesn't cover yet (e.g. `wip provision`, see Roadmap)
+  - dip features `wip` doesn't cover yet (e.g. `wip provision`)
 - Guide for Docker Compose users
   - Choosing between the two ways to reuse an existing `compose.yml` (`mode: compose` vs. `mode: compose-native`)
   - Compose features `compose-native` doesn't support (health checks, long-syntax volumes, scaling, ...) and workarounds

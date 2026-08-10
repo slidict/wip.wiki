@@ -17,7 +17,6 @@ don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
 - [Troubleshooting & FAQ](Troubleshooting-and-FAQ) — common errors and frequently asked questions
 - [Comparison](Comparison) — how `wip` relates to `dip`, `docker compose`, and third-party compose-for-wslc tools
 - [Development](Development) — contributing, testing, and the release flow
-- [Roadmap](Roadmap) — what's planned, and what's explicitly out of scope
 
 ## Related links
 
