@@ -1,59 +1,60 @@
 # Configuration Reference
 
-> `wip.yml` の全キーを網羅するリファレンス。README の Configuration 節を、Kubernetes/Docker Compose の公式リファレンスのように「項目→意味→デフォルト値→注意点」の形式で再構成する。
+> Covers every `wip.yml` key. Reorganizes README's Configuration section into a
+> Kubernetes/Docker-Compose-style reference: key → meaning → default → caveats.
 
 ## Outline
 
-### wip.yml 共通
-- `version:` / `mode:` の役割
-- 設定ファイルの探索ルール（サブディレクトリからの実行、`--config PATH`）
-- `wslc:` ブロック（`command: auto` の探索順）
+### wip.yml basics
+- What `version:` and `mode:` do
+- Config file discovery rules (running from a subdirectory, `--config PATH`)
+- The `wslc:` block (`command: auto`'s lookup order)
 
 ### Container Mode
-- `container:` （プライマリコンテナの指定、`dependencies:` がある場合は必須）
+- `container:` (naming the primary container; required once `dependencies:` has entries)
 - `network:`
-- `dependencies:` の各エントリ（`image`, `command`, `env`, `ports`, `volumes`, `workdir`, `restart`）
-- プライマリ vs サイドカーの操作上の違い（`up`/`down`/`exec`/`run`/`build`/`interaction:` の対象範囲）
-- `interaction:`（`commands:` エイリアス、両方定義時の `ConfigError`）
+- Each `dependencies:` entry (`image`, `command`, `env`, `ports`, `volumes`, `workdir`, `restart`)
+- Primary vs. sidecar: operational differences (what `up`/`down`/`exec`/`run`/`build`/`interaction:` target)
+- `interaction:` (the `commands:` alias, and the `ConfigError` from declaring both)
   - `type: exec` / `type: run` / `type: build`
-  - built-in コマンド名との衝突（`wip dispatch NAME` での回避）
-- `restart:` と [`wip up --watch`](CLI-Command-Reference#wip-up) の関係
-  - 対応値（`no`/`always`/`unless-stopped`/`on-failure[:MAX_RETRIES]`）
-  - ポーリング方式であることの制約（event-basedではない、`on-failure`の終了コード判定はしない）
+  - Collisions with built-in command names (working around them with `wip dispatch NAME`)
+- `restart:` and [`wip up --watch`](CLI-Command-Reference#wip-up)
+  - Supported values (`no`/`always`/`unless-stopped`/`on-failure[:MAX_RETRIES]`)
+  - Polling-based limitations (not event-based; doesn't inspect `on-failure` exit codes)
 
 ### Compose Mode
-- `compose:` ブロック（`service`, `command`, `file`, `project`）
-- `dependencies:`/`network:` との排他関係
-- サードパーティ compose-for-wslc ツールの立ち位置（wip は勝者を選ばない）
-- 対応コマンドの範囲（`up`/`down`/`exec`/`logs`、`run`はexecへのフォールバック、`type: run`/`build`非対応）
+- The `compose:` block (`service`, `command`, `file`, `project`)
+- Mutual exclusivity with `dependencies:`/`network:`
+- Where third-party compose-for-wslc tools fit (wip doesn't pick a winner)
+- Supported command surface (`up`/`down`/`exec`/`logs`; `run` falls back to `exec`; `type: run`/`build` unsupported)
 
 ### Compose Mode (Native)
-- `compose:` ブロック（`service`, `file`, `project`）との違い（`command:`なし、`container:`なし）
-- サポートする compose.yml サブセット一覧
-  - サービスレベル: `image`, `build`, `command`, `environment`, `ports`/`volumes`（short syntax限定）, `working_dir`, `user`, `restart`, `depends_on`（`service_started`のみ）
-  - 無視されるキー: `tty`, `stdin_open`, `networks`
-  - トップレベルで無視されるセクション: `networks:`, `volumes:`, `configs:`, `secrets:`
-  - 未対応キーを書いた場合の `ConfigError` の挙動
-- `wip logs` の単一サービス制限
+- The `compose:` block (`service`, `file`, `project`) vs. `mode: compose` — no `command:`, no top-level `container:`
+- Supported compose.yml subset
+  - Per-service: `image`, `build`, `command`, `environment`, `ports`/`volumes` (short syntax only), `working_dir`, `user`, `restart`, `depends_on` (`service_started` only)
+  - Accepted-but-ignored keys: `tty`, `stdin_open`, `networks`
+  - Top-level sections ignored outright: `networks:`, `volumes:`, `configs:`, `secrets:`
+  - What happens when an unsupported key is used (`ConfigError` naming the offending key)
+- `wip logs`'s single-service limitation
 
-### Dependencies & Networking（横断トピック）
-- primary/sidecar の設計思想を図解
-- ネットワーク作成タイミング（`wip up` 時に無ければ作成）
+### Dependencies & Networking (cross-cutting)
+- Diagramming the primary/sidecar design
+- When the network gets created (at `wip up`, if missing)
 
 ### .env
-- 読み込みルール（`KEY=VALUE`、コメント、`export`、クォート）
-- 優先順位（`env:` が `.env` より優先）
+- Loading rules (`KEY=VALUE`, comments, `export`, quoted values)
+- Precedence (`env:` always wins over `.env`)
 - `--env-file PATH`
 
 ### .dockerignore & Build Context
-- `wip build` が `.dockerignore` を尊重する仕組み
-- `shadow_context` によるビルドコンテキスト最適化（WSL2限定、`/mnt/<drive>`では無効）
+- How `wip build` honors `.dockerignore`
+- Build-context optimization via `shadow_context` (WSL2 only; disabled on `/mnt/<drive>`)
 
 ### Source Sync (`sync:`)
-- 全パラメータ一覧（`source`, `target`, `volume`, `mount`, `exclude`, `delete`, `command`, `options`, `interval`, `mode`, `image`, `build`）
-- `sync.mode: exec` vs `run` の使い分けとイメージ要件の違い
-- モード別デフォルトの違い（`container`/`compose-native` vs `compose`）
-- `wip init --template` ごとの `exclude` デフォルト一覧表
-- ボリュームによるマウント書き換えルール
-- `sync.build` の挙動（`wip up`/`wip sync` ごとに1回ビルド、`--watch`ループ開始前に1回）
-- 注意点（一方向同期であること、`delete: false` の使いどころ）
+- Full parameter list (`source`, `target`, `volume`, `mount`, `exclude`, `delete`, `command`, `options`, `interval`, `mode`, `image`, `build`)
+- `sync.mode: exec` vs. `run`, and how image requirements differ
+- Default differences by mode (`container`/`compose-native` vs. `compose`)
+- Default `exclude` list per `wip init --template`
+- Mount-rewriting rules driven by the volume
+- `sync.build` behavior (built once per `wip up`/`wip sync` invocation, once before a `--watch` loop starts)
+- Caveats (one-way sync; when to reach for `delete: false`)

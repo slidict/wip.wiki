@@ -1,27 +1,28 @@
 # CLI Command Reference
 
-> README の Commands 表を、各コマンド1セクションに展開したページ。`--help` 相当の情報 + 実例 + 関連設定へのリンクを持つ。
+> Expands README's Commands table into one section per command — `--help`-level detail plus
+> examples and links to the relevant config.
 
 ## Outline
 
-- コマンド一覧表（README から転載、各行を本ページ内アンカーへリンク）
+- Command table (reproduced from README, each row linking to an anchor on this page)
 - `wip init [--force] [--template NAME]`
 - `wip version`
-- `wip doctor`（[doctor](Troubleshooting-and-FAQ#doctor) の各チェック項目一覧はTroubleshootingページ側で詳述しリンク）
-- `wip config`（マスクされるキーのパターン: token/password/secret/credential/auth）
+- `wip doctor` (the individual checks are detailed on [Troubleshooting](Troubleshooting-and-FAQ#doctor), linked from here)
+- `wip config` (masked key patterns: token/password/secret/credential/auth)
 - `wip build [--no-cache] [-- OPTIONS]`
 - `wip up [-d] [--no-sync] [--no-cache] [--watch] [--interval N]`
-  - `--watch` の詳細（ポーリング間隔、`-d`が暗黙になる理由、対応していないモード）
-- `wip stop` / `wip down` の違い（停止のみ vs 削除まで）
+  - `--watch` in detail (poll interval, why `-d` becomes implicit, which modes don't support it)
+- `wip stop` vs. `wip down` (stop only vs. stop-and-remove)
 - `wip exec [--no-interactive] COMMAND...`
-- `wip run [--no-interactive] COMMAND...`（compose modeでの`exec`フォールバック挙動）
+- `wip run [--no-interactive] COMMAND...` (the `exec` fallback behavior under compose mode)
 - `wip shell`
-- `wip logs [-f] [SERVICE...]`（compose系モード限定、compose-nativeは単一サービスまで）
+- `wip logs [-f] [SERVICE...]` (compose modes only; compose-native caps at one service)
 - `wip sync [-w] [--interval N]`
-- `wip NAME ARGS...`（`interaction:`実行、built-inコマンドとの名前衝突時は `wip dispatch NAME`）
-- TTYアロケーションの決定ルール（config / CLIオプション / 実TTY判定の組み合わせ）
-- デバッグオプション
-  - `--debug` / `WIP_DEBUG=1` の出力例
-  - リソーススナップショット（load average, memory, disk I/O, top CPU process）
-  - `--debug-log=-` / `--debug-log=PATH` の使い分け
-  - 「stuck に見えるがCPU/IOが低い」＝bind mountのstat/openコストである、という読み方のヒント
+- `wip NAME ARGS...` (running `interaction:` entries; name collisions with built-ins resolved via `wip dispatch NAME`)
+- TTY allocation rules (how config, the CLI flag, and real-TTY detection combine)
+- Debugging options
+  - `--debug` / `WIP_DEBUG=1` sample output
+  - Resource snapshots (load average, memory, disk I/O, top CPU consumers)
+  - `--debug-log=-` vs. `--debug-log=PATH`
+  - Reading "looks stuck but CPU/IO is low" as bind-mount stat/open overhead

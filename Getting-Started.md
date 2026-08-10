@@ -1,24 +1,25 @@
 # Getting Started
 
-> README の [Requirements & installation](https://github.com/slidict/wip#requirements--installation) / [Quick start](https://github.com/slidict/wip#quick-start) を、初見のユーザー向けにもう少し丁寧に展開したページ。
+> Expands README's [Requirements & installation](https://github.com/slidict/wip#requirements--installation)
+> / [Quick start](https://github.com/slidict/wip#quick-start) into a friendlier, more thorough walkthrough for first-time users.
 
 ## Outline
 
-- 前提条件
+- Prerequisites
   - Ruby 3.2+ / WSL2 / Microsoft WSLC
-  - `wslc` 自体のインストール確認 (`wslc.exe` / `wslc` / System32 の探索順)
-- インストール
+  - Confirming `wslc` itself is installed (the `wslc.exe` / `wslc` / System32 lookup order)
+- Installation
   - `gem install wslc-wip`
-  - ソースからのインストール（`bundle install && bundle exec exe/wip version`）
-  - バージョン確認 (`wip version`)
-- 最初の一歩
-  - `wip init` で `wip.yml` を生成（`--template rails|node|rust|csharp` の使い分け）
-  - `compose.yml` がある場合は自動で `compose-native` が選ばれる、という挙動の説明
-  - 生成された `wip.yml` の TODO を埋める
-- 動作確認
-  - `wip doctor` で診断（何がOK/WARN/FAILになるか一覧）
-  - `wip build` → `wip up -d` → `wip <interaction名>` の一連の流れ
-- 次に読むべきページへの導線
-  - どのモードを使うか迷ったら → [Concepts](Concepts)
-  - `wip.yml` の全項目を知りたい → [Configuration Reference](Configuration-Reference)
-  - 起動が遅い場合 → [Guides#起動が遅い場合の対処](Guides)
+  - Installing from source (`bundle install && bundle exec exe/wip version`)
+  - Checking the version (`wip version`)
+- First steps
+  - Generate `wip.yml` with `wip init` (when to use `--template rails|node|rust|csharp`)
+  - How `compose-native` gets auto-selected when a `compose.yml` is found nearby
+  - Filling in the generated `wip.yml`'s TODOs
+- Verifying it works
+  - `wip doctor` diagnostics (what triggers OK/WARN/FAIL)
+  - The `wip build` → `wip up -d` → `wip <interaction-name>` flow
+- Where to go next
+  - Not sure which mode to use? → [Concepts](Concepts)
+  - Want the full `wip.yml` key list? → [Configuration Reference](Configuration-Reference)
+  - Boot feels slow? → [Guides#fixing-a-slow-boot](Guides)

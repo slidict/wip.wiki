@@ -1,18 +1,18 @@
 **[Home](Home)**
 
-**はじめに**
+**Introduction**
 - [Getting Started](Getting-Started)
 - [Concepts](Concepts)
 
-**リファレンス**
+**Reference**
 - [Configuration Reference](Configuration-Reference)
 - [CLI Command Reference](CLI-Command-Reference)
 
-**使い方**
+**Usage**
 - [Guides](Guides)
 - [Troubleshooting & FAQ](Troubleshooting-and-FAQ)
 - [Comparison](Comparison)
 
-**プロジェクト**
+**Project**
 - [Development](Development)
 - [Roadmap](Roadmap)

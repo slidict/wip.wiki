@@ -1,31 +1,31 @@
 # Troubleshooting & FAQ
 
-> README の Common errors / doctor / FAQ 節をユーザーがまず検索する場所として独立させたページ。
+> Splits README's Common errors / doctor / FAQ sections into a page users will actually search first.
 
 ## Outline
 
-### doctor の読み方
-- `[OK]` / `[WARN]` / `[FAIL]` の意味と終了コード
-- チェック対象（WSL2, interop, WSLC, config, architecture, Git）
-- Gitチェックが警告どまりである理由
+### Reading `doctor` output
+- What `[OK]` / `[WARN]` / `[FAIL]` mean, and the resulting exit code
+- What's checked (WSL2, interop, WSLC, config, architecture, Git)
+- Why a Git problem is only a warning
 
-### よくあるエラー
-- WSLC not found（`auto` の探索順、インストール/更新手順）
-- Docker Hub authentication（`wslc registry login` の案内）
-- bind mount時の起動遅延（症状・原因・[Guides](Guides)への誘導）
-- CPU architecture mismatch（`docker buildx imagetools inspect` / `buildx build --platform` 例）
+### Common errors
+- WSLC not found (the `auto` lookup order; how to install/update)
+- Docker Hub authentication (the `wslc registry login` guidance)
+- Slow boot with a bind-mounted app directory (symptom, cause, pointer to [Guides](Guides))
+- CPU architecture mismatch (`docker buildx imagetools inspect` / `buildx build --platform` examples)
 
-### FAQ（README から転載・拡充）
-- どのmodeから始めるべきか
-- `dependencies:` と `compose:` は併用できるか
-- `compose` と `compose-native` の違い
-- `dependencies:` と `compose-native` は何が違うのか
-- `compose-native` は `wslc` のCompose対応後どうなるか
-- `sync:` は必須か
-- bind mount問題をwipがどう解決するか
-- `wip.yml` にパスワードを書いても安全か（マスキングと`.env`の使い分け）
-- `wslc.exe`/`wslc` が見つからない場合
-- dip移行時に `interaction:` をリネームする必要はあるか
+### FAQ (reproduced from README, expanded)
+- Which mode should I start with?
+- Can I use `dependencies:` and `compose:` together?
+- What's the difference between `mode: compose` and `mode: compose-native`?
+- Why would I need `compose-native` if `dependencies:` already gives me sidecars?
+- What happens to `compose-native` once `wslc` gets native Compose support?
+- Is `sync:` required?
+- How does `wip` actually fix the slow bind-mount boot problem?
+- Is it safe to put passwords/secrets in `wip.yml`?
+- `wslc.exe`/`wslc` isn't found — what do I do?
+- Do I need to rename `interaction:` when migrating from dip?
 
-### ここに載っていない問題を報告する
-- Issue報告時に含めるべき情報（[CONTRIBUTING.md](https://github.com/slidict/wip/blob/main/CONTRIBUTING.md#reporting-issues) へのリンク: `wip.yml`、実行コマンドと出力、`WIP_DEBUG=1`出力、`wip doctor`出力、OS/WSL/WSLCバージョン）
+### Filing an issue for anything not covered here
+- What to include ([CONTRIBUTING.md](https://github.com/slidict/wip/blob/main/CONTRIBUTING.md#reporting-issues) link: your `wip.yml`, the exact command and output, `WIP_DEBUG=1` output, `wip doctor` output, OS/WSL/WSLC versions)
