@@ -1,29 +1,35 @@
 # Guides
 
-> A task-oriented how-to index, in the spirit of dip/Homebrew/Rails Guides. Individual entries can
-> split into their own pages later if they grow large.
+Task-oriented how-tos. Reference material lives under
+[Configuration Reference](Configuration-Reference) and
+[CLI Command Reference](CLI-Command-Reference); these pages are about getting a specific job done.
 
-## Outline
+## Getting set up
 
-- Migrating from dip
-  - `interaction:` works as-is (it's the primary spelling, same as in dip)
-  - The `commands:` alias, and why declaring both is an error
-  - dip features `wip` doesn't cover yet (e.g. `wip provision`)
-- Guide for Docker Compose users
-  - Choosing between the two ways to reuse an existing `compose.yml` (`mode: compose` vs. `mode: compose-native`)
-  - Compose features `compose-native` doesn't support (health checks, long-syntax volumes, scaling, ...) and workarounds
-- Fixing a slow boot (the bind-mount problem)
-  - Recognizing the symptom (`--debug` log shows low CPU/memory while it looks hung)
-  - Root cause (virtiofs-backed bind mounts + frameworks like Zeitwerk doing many small stat/opens)
-  - Adding a `sync:` block (minimal config → customizing exclude patterns)
-  - Example: a dedicated rsync image via `sync.build`
-- Running sync continuously (`wip sync --watch`)
-  - The two-terminal workflow (`wip up -d` + `wip sync --watch`)
-  - The one-way-sync gotcha (container→host writes get wiped) and how `exclude`/`delete: false` avoid it
-- Auto-restarting exited containers (`wip up --watch`)
-  - Example `restart:` configuration
-  - Limits of polling vs. events (races with `wip stop` run from another terminal)
-- Preparing multi-arch images (fixing CPU architecture mismatches)
-  - Example `docker buildx` multi-arch build
-- Using `wip` in CI/automation (forward-looking)
-  - Behavior in non-TTY environments, when to reach for `--no-interactive`
+| I want to… | Guide |
+|---|---|
+| Install wip and boot a project for the first time | [Getting Started](Getting-Started) |
+| Decide which `mode:` to use | [Choosing a Mode](Choosing-a-Mode) |
+| Move a project from `dip` to `wip` | [Migrating from dip](Migrating-from-dip) |
+| Reuse a `compose.yml` I already have | [Reusing an Existing compose.yml](Reusing-an-Existing-compose-yml) |
+
+## Performance
+
+| I want to… | Guide |
+|---|---|
+| Fix a boot that takes minutes and looks hung | [Fixing a Slow Boot](Fixing-a-Slow-Boot) |
+| Keep the container's copy of my source current while I edit | [Continuous Sync](Continuous-Sync) |
+| Stop re-sending the whole build context on every build | [Shadow Build Context](Shadow-Build-Context) |
+
+## Operations
+
+| I want to… | Guide |
+|---|---|
+| Restart containers automatically when they exit | [Auto Restarting Containers](Auto-Restarting-Containers) |
+| Fix "no matching manifest for linux/arm64" | [Multi Arch Images](Multi-Arch-Images) |
+| Run wip in CI or another non-interactive environment | [Using wip in CI](Using-wip-in-CI) |
+
+## Troubleshooting
+
+Errors and diagnostics have their own section — start at
+[Troubleshooting & FAQ](Troubleshooting-and-FAQ).
