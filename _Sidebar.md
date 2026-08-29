@@ -37,6 +37,7 @@
 - [wip init](wip-init)
 - [wip version](wip-version)
 - [wip doctor](wip-doctor)
+- [wip help](wip-help)
 - [wip config](wip-config)
 - [wip build](wip-build)
 - [wip up](wip-up)

@@ -179,5 +179,6 @@ behavior, and troubleshooting: [AI-Assisted Initialization](AI-Assisted-Initiali
 ## Related
 
 - [wip config](wip-config) — what wip resolved, once doctor says the config loads
+- [wip help](wip-help) — `--ai`, asking a local AI server how to use wip instead of generating a config
 - [AI-Assisted Initialization](AI-Assisted-Initialization) — the local AI check, in full
 - [Reporting Issues](Reporting-Issues) — `wip doctor` output belongs in every bug report

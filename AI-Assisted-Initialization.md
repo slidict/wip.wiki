@@ -181,6 +181,8 @@ top-level keys, or pasting a tiny example) rather than only describing the stack
 
 - [wip init](wip-init)
 - [wip doctor](wip-doctor)
+- [wip help](wip-help) — `--ai`, asking this same local AI server how to use wip instead of
+  generating a `wip.yml`
 - [Interactions](Interactions) — what a generated `interaction:`/`commands:` block can contain
 - [Configuration Reference](Configuration-Reference)
 - [Configuration Errors](Configuration-Errors) — the validation errors above, in full
