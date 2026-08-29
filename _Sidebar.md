@@ -54,6 +54,7 @@
 
 **Guides**
 - [Guides](Guides)
+- [AI-Assisted Initialization](AI-Assisted-Initialization)
 - [Migrating from dip](Migrating-from-dip)
 - [Reusing an Existing compose.yml](Reusing-an-Existing-compose-yml)
 - [Fixing a Slow Boot](Fixing-a-Slow-Boot)

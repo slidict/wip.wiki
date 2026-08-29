@@ -4,6 +4,7 @@ Writes a starter `wip.yml`, pre-filled with commented defaults and `TODO:` marke
 
 ```
 wip init [--force] [--template rails|node|rust|csharp] [--config PATH]
+wip init --ai [--url URL] [--config PATH]
 ```
 
 ## Mode detection
@@ -67,6 +68,15 @@ unknown --template "python" (valid: rails, node, rust, csharp)
 Writes to `PATH` instead of `./wip.yml`. Mode detection then looks for a compose file next to
 `PATH`, not next to your current directory.
 
+### `--ai [--url URL]`
+
+Skips the template entirely: describes what you want in plain language instead, and a local AI
+server (Ollama, LM Studio, or anything else OpenAI-compatible) generates the `wip.yml`. Cannot be
+combined with `--template`. `--url` overrides `WIP_AI_BASE_URL` for that one run. The candidate is
+parsed and validated the same way any other `wip.yml` is before you're asked to save it — see
+[AI-Assisted Initialization](AI-Assisted-Initialization) for the full walkthrough, configuration,
+and troubleshooting.
+
 ## What you have to fill in
 
 The generated file is heavily commented; the parts that actually need you:
@@ -112,3 +122,4 @@ wip up -d
 - [Getting Started](Getting-Started)
 - [Choosing a Mode](Choosing-a-Mode)
 - [Source Sync](Source-Sync)
+- [AI-Assisted Initialization](AI-Assisted-Initialization) — `--ai`, in full

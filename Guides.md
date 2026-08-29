@@ -12,6 +12,7 @@ Task-oriented how-tos. Reference material lives under
 | Decide which `mode:` to use | [Choosing a Mode](Choosing-a-Mode) |
 | Move a project from `dip` to `wip` | [Migrating from dip](Migrating-from-dip) |
 | Reuse a `compose.yml` I already have | [Reusing an Existing compose.yml](Reusing-an-Existing-compose-yml) |
+| Generate `wip.yml` from a plain-language description instead of a template | [AI-Assisted Initialization](AI-Assisted-Initialization) |
 
 ## Performance
 

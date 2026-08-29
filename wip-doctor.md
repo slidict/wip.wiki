@@ -3,7 +3,7 @@
 Diagnoses the environment and the configuration, one line per check.
 
 ```
-wip doctor
+wip doctor [--url URL]
 ```
 
 ```console
@@ -16,6 +16,19 @@ $ wip doctor
 [OK] WSLC is available
 [OK] Sync source /home/me/app mirrors into volume app-src at /app
 [OK] Git is available
+[WARN] No local AI server found at 'http://localhost:11434/v1'. Start Ollama (`ollama serve`) or
+       LM Studio's local server, or set WIP_AI_BASE_URL to another OpenAI-compatible server's URL.
+       `wip init --ai` will not work until then.
+```
+
+## Flags
+
+### `--url URL`
+
+Overrides `WIP_AI_BASE_URL` for the [local AI check](#10-local-ai-opt-in) below, for that one run:
+
+```bash
+wip doctor --url http://localhost:1234/v1   # LM Studio's default port
 ```
 
 ## Levels and exit code
@@ -136,6 +149,21 @@ misunderstanding worth its own explanation on [Sync Modes](Sync-Modes).
 `git:` gems, Go modules, npm `git+https:` deps), and those builds fail confusingly without it — but
 plenty of projects never touch Git in a build, so it can't be fatal.
 
+### 10. Local AI (opt-in)
+
+```
+[OK]   Local AI server at 'http://localhost:11434/v1' is available (model: llama3.1)
+[WARN] No local AI server found at '…'. Start Ollama (`ollama serve`) or LM Studio's local server,
+       or set WIP_AI_BASE_URL to another OpenAI-compatible server's URL. `wip init --ai` will not
+       work until then.
+[WARN] No model configured, and the server has no model loaded either. Set WIP_AI_MODEL to a model
+       name already pulled or loaded in your local AI server, e.g. WIP_AI_MODEL=llama3.1.
+```
+
+**Always a warning, never a failure** — [`wip init --ai`](wip-init) is opt-in, so a missing server
+or model here doesn't affect anything else `doctor` checks. Full configuration, auto-discovery
+behavior, and troubleshooting: [AI-Assisted Initialization](AI-Assisted-Initialization).
+
 ## Reading a failure
 
 `wip doctor` reports; it doesn't fix. Each `[FAIL]` maps to a page:
@@ -151,4 +179,5 @@ plenty of projects never touch Git in a build, so it can't be fatal.
 ## Related
 
 - [wip config](wip-config) — what wip resolved, once doctor says the config loads
+- [AI-Assisted Initialization](AI-Assisted-Initialization) — the local AI check, in full
 - [Reporting Issues](Reporting-Issues) — `wip doctor` output belongs in every bug report

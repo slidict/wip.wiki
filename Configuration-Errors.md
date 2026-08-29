@@ -30,6 +30,7 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | Message | Cause |
 |---|---|
 | `dependencies must be a mapping` | `dependencies:` is a list or scalar. |
+| `container: must be a string` | `container:` is a mapping or list instead of a name — most often an [AI-generated](AI-Assisted-Initialization) candidate that nested a dependency's keys directly under `container:` instead of under `dependencies:`. |
 | `container: must be set when dependencies: has entries` | No default exists — name the primary entry. See [Dependencies](Dependencies). |
 | `dependencies.app must be a mapping` | An entry is a scalar or list. |
 | `dependencies.app must set image` | Every entry needs a non-empty `image`. |
