@@ -4,7 +4,7 @@ Prints the same text as `--help`, or asks a local AI server how to do something 
 
 ```
 wip help
-wip help --ai [--url URL] [QUESTION...]
+wip help --ai [--url URL] [--no-cache] [QUESTION...]
 ```
 
 ## Plain usage
@@ -25,6 +25,7 @@ Options:
   --env-file <env-file>    Path to a dotenv file (default: .env next to wip.yml)
   --debug                  Print progress and timing for each step
   --debug-log <debug-log>  Where --debug snapshots go: a file path, or "-" for inline
+  -q, --quiet              Hold back a shelled-out command's own output and print it only if that command fails (--debug's own lines are unaffected)
   -?, -h, --help           Show help and usage information
   --version                Show version information
 
@@ -33,16 +34,20 @@ Commands:
   init                    Create a starter wip.yml (detects an existing compose file)
   doctor                  Diagnose the development environment
   help <question>         Show usage help (add --ai to ask a local AI server instead)
+  manual                  Download the wip wiki so `wip help --ai` can answer offline
   config                  Print the effective configuration
   build <extra>           Build the configured image
   up                      Start the configured container and its dependencies, creating them if necessary
   sync                    Mirror the source tree into the sync volume
+  ps                      Show the current state of the configured container or stack
+  status                  Alias for `wip ps`
   stop                    Stop the configured container and its dependencies without removing them
   down                    Stop and remove the configured container and its dependencies
+  restart                 Restart the configured container or stack (stop, then start — no rebuild)
   exec <command>          Execute a command in the running container
   run <command>           Run a command in a new container
   shell                   Open a shell in the configured container
-  logs <services>         Follow logs from compose services (compose mode only)
+  logs <services>         Follow logs from the configured container or compose services
   dispatch <name> <args>  Run a command defined in wip.yml
 ```
 
@@ -56,7 +61,7 @@ wip sync --help
 
 ## Flags
 
-### `--ai [--url URL] [QUESTION...]`
+### `--ai [--url URL] [--no-cache] [QUESTION...]`
 
 Skips printing `--help` and instead sends your question, together with the `wip help` text above
 as grounding context, to a local AI server — the same [Ollama](https://ollama.com) /
@@ -105,11 +110,32 @@ to say so rather than guess when something isn't covered, but a small local mode
 its own reference material — verify anything it tells you to run, the same caution
 [AI-Assisted Initialization](AI-Assisted-Initialization) gives for a generated `wip.yml`.
 
+### `--no-cache`
+
+Skips the downloaded manual cache (see [`wip manual`](wip-manual)) and fetches the wiki page(s)
+relevant to this one question live instead, even if `wip manual` has already been run:
+
+```bash
+wip help --ai --no-cache how do I disable the build cache
+```
+
+Use it when the wiki has changed since your last `wip manual` run and you want this answer
+grounded in the current pages rather than a possibly-stale local copy. Without a downloaded
+cache at all, `--no-cache` makes no difference — `wip help --ai` already fetches live in that
+case.
+
 ### `--url` without `--ai`
 
 ```console
 $ wip help --url http://localhost:1234/v1
 wip: --url requires --ai
+```
+
+### `--no-cache` without `--ai`
+
+```console
+$ wip help --no-cache
+wip: --no-cache requires --ai
 ```
 
 ### A question without `--ai`
@@ -119,18 +145,31 @@ $ wip help how do I sync files
 wip: a question requires --ai
 ```
 
-Both fail before touching the network or reading `wip.yml` — same as `wip init --template x --ai`
-rejecting the combination up front.
+All three fail before touching the network or reading `wip.yml` — same as `wip init --template x
+--ai` rejecting the combination up front.
 
 ## What gets sent
 
-Only the question and the `wip --help` text: command names, one-line descriptions, and global
-options. No project files, no `wip.yml`, no environment variables — a smaller, static payload
-compared to what [`wip init --ai`](wip-init) sends. There's also nothing to confirm or save
-afterward; `wip help --ai` only ever prints an answer.
+Every prompt includes the `wip --help` text (command names, one-line descriptions, global
+options) as before, plus — when available — an excerpt of the wiki manual relevant to your
+question:
+
+- **A downloaded cache** (`wip manual` was run) is searched first: the question's keywords are
+  matched against every cached page, and the top few pages are included, trimmed to a size
+  budget so a small local model's context window isn't overrun. `wip: manual: cached` is logged.
+- **No cache, but the network is reachable**: the same keyword matching runs against the wiki's
+  page index first, and only the page(s) that look relevant are fetched live — not the whole
+  wiki. `wip: manual: live` is logged.
+- **Neither** (offline, and nothing downloaded): the question is answered from the `--help` text
+  alone, same as before `wip manual` existed. `wip: manual: unavailable` is logged.
+
+No project files, no `wip.yml`, no environment variables are ever sent — a smaller, static
+payload compared to what [`wip init --ai`](wip-init) sends. There's also nothing to confirm or
+save afterward; `wip help --ai` only ever prints an answer.
 
 ## Related
 
+- [wip manual](wip-manual) — downloads the wiki so this command's answers can be grounded in it
 - [wip doctor](wip-doctor) — `--url`, and the local AI availability check both commands share
 - [wip init](wip-init) — `--ai`, the other command that talks to a local AI server
 - [AI-Assisted Initialization](AI-Assisted-Initialization) — server setup, model auto-discovery,

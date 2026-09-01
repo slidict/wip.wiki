@@ -9,7 +9,8 @@ Index of every `wip` command. Each has its own page with flags, behavior per mod
 | `wip init [--force] [--template NAME]` | Write a starter `wip.yml` | [wip init](wip-init) |
 | `wip version` | wip's version, plus WSLC's if detectable | [wip version](wip-version) |
 | `wip doctor` | Diagnose WSL2, interop, WSLC, config, architecture, Git | [wip doctor](wip-doctor) |
-| `wip help [--ai] [--url URL]` | Show `--help`, or ask a local AI server how to use wip | [wip help](wip-help) |
+| `wip help [--ai] [--url URL] [--no-cache]` | Show `--help`, or ask a local AI server how to use wip | [wip help](wip-help) |
+| `wip manual` | Download the wiki manual so `wip help --ai` can answer offline | [wip manual](wip-manual) |
 | `wip config` | Print the effective configuration (secrets masked) | [wip config](wip-config) |
 | `wip build [--no-cache] [-- OPTIONS]` | Build the configured image | [wip build](wip-build) |
 | `wip up [-d] [--no-sync] [--no-cache] [--watch] [--interval N]` | Start the stack | [wip up](wip-up) |
@@ -33,7 +34,7 @@ Index of every `wip` command. Each has its own page with flags, behavior per mod
 
 | Command | `container` | `compose-native` | `compose` |
 |---|---|---|---|
-| `init` `version` `doctor` `help` `config` | ✔ | ✔ | ✔ |
+| `init` `version` `doctor` `help` `manual` `config` | ✔ | ✔ | ✔ |
 | `build` | ✔ | ✔ | ✔ (interaction must be `type: exec`) |
 | `up` | ✔ | ✔ | ✔ (no `--watch`) |
 | `stop` `down` | ✔ | ✔ | ✔ (bridged) |
