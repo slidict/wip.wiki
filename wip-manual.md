@@ -50,7 +50,7 @@ network access:
 
 ```console
 $ wip manual
-wip: Could not reach the wip wiki (github.com). Check your network connection.
+wip: Could not reach the wip wiki (raw.githubusercontent.com). Check your network connection.
 ```
 
 ## Related
