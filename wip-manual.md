@@ -45,12 +45,13 @@ current wiki content. There is no automatic staleness check or background refres
 
 ## Requirements
 
-Needs to reach `raw.githubusercontent.com` (plain HTTPS, no `git` binary required). Without
-network access:
+Needs to reach `raw.githubusercontent.com` over HTTPS (no `git` binary required — regular
+system proxy settings apply, same as any other HTTPS request wip makes). Without network
+access, the specific page it was fetching is named in the error:
 
 ```console
 $ wip manual
-wip: Could not reach the wip wiki (raw.githubusercontent.com). Check your network connection.
+wip: Could not reach the wip wiki fetching '_Sidebar'
 ```
 
 ## Related
