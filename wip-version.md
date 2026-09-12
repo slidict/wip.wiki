@@ -35,6 +35,13 @@ anything else does. Every other command fails loudly in the same situation.
 
 **Confirming an install or upgrade:**
 
+```powershell
+scoop update wip   # or winget upgrade Slidict.Wip, or re-download the zip
+wip version
+```
+
+On the legacy v1 Ruby gem instead (see [Ruby Implementation](Ruby-Implementation)):
+
 ```bash
 gem install wslc-wip
 wip version
@@ -42,8 +49,8 @@ wip version
 
 **Running from a source checkout:**
 
-```bash
-bundle exec exe/wip version
+```powershell
+dotnet run --project src/Wip.Cli/Wip.Cli.csproj -- version
 ```
 
 **In a bug report** — always include this output; see [Reporting Issues](Reporting-Issues).

@@ -8,7 +8,7 @@ From nothing to your first `wip up`. If you already know which mode you want, ju
 
 | Requirement | Why |
 |---|---|
-| Ruby 3.2+ | `wip` is a Ruby gem (`required_ruby_version >= 3.2`) |
+| Windows x64 | `wip` ships as a self-contained Native AOT binary — no runtime to install |
 | WSL2 | WSLC containers run in a WSL2-backed VM |
 | Microsoft WSLC | `wip` shells out to `wslc.exe` / `wslc` for everything |
 
@@ -28,19 +28,31 @@ If none of those exist, see [WSLC Not Found](WSLC-Not-Found).
 
 ## Installation
 
-```bash
-gem install wslc-wip
+```powershell
+scoop install https://raw.githubusercontent.com/slidict/wip/main/wip.json
 ```
 
-The gem is named `wslc-wip`; the command it installs is `wip`.
+Or via WinGet:
+
+```powershell
+winget install Slidict.Wip
+```
+
+Or manually: download and extract `wip-<version>-win-x64.zip` from
+[Releases](https://github.com/slidict/wip/releases), then add the folder holding `wip.exe` to
+your PATH. Full details, including building from source, are in the README's
+[Requirements & installation](https://github.com/slidict/wip#requirements--installation).
+
+> **Coming from v1?** Through v1, `wip` was a Ruby gem (`gem install wslc-wip`). That
+> implementation still works but has no further updates planned — see
+> [Ruby Implementation](Ruby-Implementation).
 
 From source, when you want to run an unreleased revision or hack on it:
 
 ```bash
 git clone https://github.com/slidict/wip.git
 cd wip
-bundle install
-bundle exec exe/wip version
+dotnet publish src/Wip.Cli/Wip.Cli.csproj -c Release -r win-x64
 ```
 
 Check what you got:

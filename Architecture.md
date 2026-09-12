@@ -1,5 +1,9 @@
 # Architecture
 
+> **Legacy (v1, Ruby).** This page documents the Ruby gem implementation of `wip`, retired at v2
+> in favor of a C# Native AOT binary. Kept for reference; **no further updates to the Ruby
+> implementation are planned.** See [Ruby Implementation](Ruby-Implementation).
+
 How the codebase is laid out, for contributors. User-facing behavior lives elsewhere in this wiki;
 this page is about the code.
 
@@ -121,6 +125,7 @@ further. `Layout/LineLength` is 120.
 
 ## Related
 
+- [Ruby Implementation](Ruby-Implementation)
 - [Development](Development)
 - [Testing and Linting](Testing-and-Linting)
 - [Concepts](Concepts)

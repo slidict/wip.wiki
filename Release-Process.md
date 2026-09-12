@@ -1,5 +1,10 @@
 # Release Process
 
+> **Legacy (v1, Ruby).** This page documents how a v1 release of the Ruby gem was cut, retired at
+> v2 in favor of a C# Native AOT binary with its own release pipeline. Kept for reference; **no
+> further updates to the Ruby implementation are planned.** See
+> [Ruby Implementation](Ruby-Implementation).
+
 How a change gets from a merged PR to a published gem. Maintainer-facing.
 
 ## The pipeline
@@ -121,5 +126,6 @@ stored API key.
 
 ## Related
 
+- [Ruby Implementation](Ruby-Implementation)
 - [Development](Development)
 - [Testing and Linting](Testing-and-Linting)

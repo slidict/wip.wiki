@@ -82,7 +82,8 @@
 - [wip vs docker compose](wip-vs-docker-compose)
 - [Third Party Compose Tools](Third-Party-Compose-Tools)
 
-**Project**
+**Ruby Implementation (legacy)**
+- [Ruby Implementation](Ruby-Implementation)
 - [Development](Development)
 - [Architecture](Architecture)
 - [Testing and Linting](Testing-and-Linting)

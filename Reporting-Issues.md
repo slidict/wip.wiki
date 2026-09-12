@@ -77,11 +77,11 @@ enough — and sometimes reveals the behavior is documented rather than broken.
 
 ```markdown
 ### Environment
-- wip: 1.1.3
-- Ruby: 3.4.1
+- wip: 2.x
 - WSL: 2.x
 - WSLC: 0.x
 - Host: Windows 11 / x86_64
+- (Ruby version, only if you're on the legacy v1 gem — see [Ruby Implementation](Ruby-Implementation))
 
 ### What I did
 `wip up -d`

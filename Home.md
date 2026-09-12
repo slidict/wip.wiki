@@ -1,8 +1,12 @@
 # wip Wiki
 
-`wip` is a Ruby-built CLI that brings a [`dip`](https://github.com/bibendi/dip)-like workflow to
+`wip` is a native CLI that brings a [`dip`](https://github.com/bibendi/dip)-like workflow to
 Microsoft WSLC. This wiki is where the deeper explanations, guides, and reference material that
 don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
+
+> From v2, `wip` ships as a self-contained C# Native AOT binary (`wip.exe`) — no runtime to
+> install. Through v1 it was a Ruby gem; that implementation still works but has no further
+> updates planned. See [Ruby Implementation](Ruby-Implementation).
 
 > Rule of thumb: the README is the fastest path to "get it running"; the wiki is for daily use,
 > troubleshooting, and contributing. Every page here covers exactly one feature, so you can link
@@ -36,15 +40,19 @@ don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
 - [Troubleshooting & FAQ](Troubleshooting-and-FAQ) — errors, diagnostics, frequently asked questions
 - [Comparison](Comparison) — how `wip` relates to `dip`, `docker compose`, and other tools
 
-## Project
+## Ruby Implementation (legacy)
 
-- [Development](Development) — dev setup, tests, and contributing
-- [Architecture](Architecture) — how the codebase is laid out
-- [Release Process](Release-Process) — versioning and how releases are cut
+wip's v1 Ruby gem, retired at v2 in favor of a C# Native AOT binary. No further updates planned.
+
+- [Ruby Implementation](Ruby-Implementation) — status, install, and where the rest lives
+- [Development](Development) — v1 dev setup, tests, and contributing
+- [Architecture](Architecture) — how the v1 codebase was laid out
+- [Testing and Linting](Testing-and-Linting) — v1's RSpec/RuboCop suite
+- [Release Process](Release-Process) — how a v1 release was cut
 
 ## Related links
 
 - [GitHub repository](https://github.com/slidict/wip)
 - [Homepage](https://wslc-wip.slidict.com/)
-- [RubyGems](https://rubygems.org/gems/wslc-wip)
+- [RubyGems (v1, legacy)](https://rubygems.org/gems/wslc-wip)
 - [CONTRIBUTING.md](https://github.com/slidict/wip/blob/main/CONTRIBUTING.md)

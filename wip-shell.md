@@ -62,9 +62,10 @@ so full-screen programs (`less`, `vim`, `htop`) render properly when you resize 
 wip's own terminal is switched to raw mode for the duration, so only the pty's line discipline
 echoes your input — otherwise every keystroke would appear twice.
 
-On native Windows, where Ruby has no `openpty`, wip falls back to letting the child inherit its
-real stdio instead. Everything still works; wip just can't observe the output, so error hints
-aren't generated on that path.
+In the legacy v1 Ruby implementation, native Windows had no `openpty`, so wip fell back to letting
+the child inherit its real stdio instead — everything still worked, wip just couldn't observe the
+output, so error hints weren't generated on that path. (Not yet reconfirmed against the current
+C# (v2) implementation; see [Ruby Implementation](Ruby-Implementation).)
 
 If stdin or stdout isn't a real TTY (piped, redirected, CI), no TTY is allocated at all. See
 [TTY Allocation](TTY-Allocation).
