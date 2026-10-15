@@ -22,6 +22,8 @@ Index of every `wip` command. Each has its own page with flags, behavior per mod
 | `wip logs [-f] [SERVICE...]` | Follow logs (compose modes only) | [wip logs](wip-logs) |
 | `wip sync [-w] [--interval N]` | Mirror the source into the sync volume | [wip sync](wip-sync) |
 | `wip dispatch NAME [ARGS...]` | Run an interaction explicitly | [wip dispatch](wip-dispatch) |
+| `wip sandbox create|list|status|exec|attach|stop|destroy` | Manage named sandboxes declared in `wip.yml` | [wip sandbox](wip-sandbox) |
+| `wip volume create|status|destroy|reconcile` | Manage declared volume storage | [Sandboxes](Sandboxes) |
 | `wip NAME ARGS...` | Run `interaction.NAME` | [Interactions](Interactions) |
 
 ## Cross-cutting
@@ -43,6 +45,7 @@ Index of every `wip` command. Each has its own page with flags, behavior per mod
 | `logs` | ✘ | ✔ (one service) | ✔ (multi-service) |
 | `sync` | ✔ | ✔ | ✔ (`mode: run` only) |
 | `dispatch` | ✔ | ✔ | ✔ (`type: exec` only) |
+| `sandbox` `volume` | ✔ | ✔ | ✔ |
 
 ## Exit codes
 

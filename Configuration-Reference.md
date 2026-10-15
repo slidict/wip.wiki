@@ -16,6 +16,9 @@ top-level keys that don't warrant one.
 | `compose:` | compose, compose-native | — | Which compose file/service to use. See [Compose Mode](Compose-Mode) / [Compose Native Mode](Compose-Native-Mode). |
 | `interaction:` / `commands:` | all | `{}` | Project commands run as `wip NAME`. See [Interactions](Interactions). |
 | `sync:` | all | *(unset)* | Mirror the source into a named volume. See [Source Sync](Source-Sync). |
+| `resource_namespace:` | all | *(unset)* | Identity for declared sandboxes and volumes. Required once either is declared. See [Sandboxes](Sandboxes). |
+| `volumes:` | all | `[]` | Declared volume storage. See [Sandboxes](Sandboxes). |
+| `sandboxes:` | all | `[]` | Named sandbox containers. See [Sandboxes](Sandboxes). |
 
 ## By feature
 
@@ -41,6 +44,9 @@ top-level keys that don't warrant one.
 ### Source sync
 - [Source Sync](Source-Sync) — the `sync:` block, every parameter, mount rewriting
 - [Sync Modes](Sync-Modes) — `exec` vs. `run`, `sync.image` / `sync.build`, per-mode defaults
+
+### Sandboxes
+- [Sandboxes](Sandboxes) — `resource_namespace:`, `volumes:`, `sandboxes:`, persistence
 
 ### compose.yml
 - [Compose File Support](Compose-File-Support) — the supported subset
