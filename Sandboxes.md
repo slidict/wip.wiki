@@ -41,13 +41,14 @@ renaming the existing ones. Keep the old value around if you still have resource
 ## `volumes:`
 
 A sequence — not a mapping — so duplicate names are rejected instead of silently overwriting each
-other. Each entry has exactly three keys:
+other:
 
 | Key | Required | Contract |
 |---|---|---|
 | `name` | yes | Matches `[a-z][a-z0-9_-]{0,62}`, unique within volumes |
 | `persistent` | yes | A real YAML boolean. **There is no default** |
 | `mount` | yes | Canonical absolute Linux path: no control characters, no empty segments, no `.` or `..`, no trailing slash (except `/` itself), no commas |
+| `sync` | no | A host directory this volume is mirrored from. See [below](#mirroring-a-host-directory-into-a-volume) |
 
 `persistent` has to be written out because the two values mean opposite things for your data, and
 defaulting would mean guessing in the destructive direction:
@@ -99,6 +100,7 @@ Catching these when the file is read is the point of the sequence-with-explicit-
   sandboxes is fine)
 - unsupported keys in a volume or sandbox entry
 - a missing `resource_namespace` when resources are declared
+- a `sync.mount` overlapping the volume's own `mount`, or a `sync` without an `image`
 
 A volume targeting `/` is accepted by configuration loading but cannot be mounted by
 `wip sandbox create`.
@@ -107,6 +109,44 @@ Nested mounts are not a conflict: a shallower path is ordered before a deeper on
 mount isn't shadowed.
 
 See [Configuration Errors](Configuration-Errors) for how wip reports a rejected file.
+
+### Mirroring a host directory into a volume
+
+A volume can declare the host directory it is mirrored from. Editing stays on the host; the
+sandboxes read the volume, which is native storage inside the VM rather than a bind mount shared
+over virtiofs — the same reason [`sync:`](Source-Sync) exists for the stack.
+
+```yaml
+volumes:
+  - name: project
+    persistent: true
+    mount: /workspace
+    sync:
+      source: .            # relative to wip.yml's directory; default "."
+      image: alpine-rsync  # required; the mirror runs rsync from this image
+      exclude: [.git, node_modules]
+```
+
+| Key | Required | Contract |
+|---|---|---|
+| `source` | no | Host directory, expanded against the `wip.yml` directory. Default `.`. It must exist |
+| `mount` | no | Where the mirror sees the host tree, read-only. Default `/host-src`. Must not overlap the volume's `mount` |
+| `image` | yes | The mirror's own image, which has to provide `rsync` |
+| `exclude` | no | `--exclude` patterns |
+| `delete` | no | Whether the mirror deletes what the host no longer has. Default `true` |
+
+`image` is required rather than borrowed from a sandbox: the mirror runs in a throwaway container
+of its own, and the images that mount the volume are not guaranteed to carry `rsync`.
+
+Declaring it mirrors nothing. `wip volume sync NAME` runs one pass, over the volume that already
+exists — it creates no storage, so `wip volume create` (or `wip sandbox create`) comes first. The
+sandboxes that mount the volume keep running, and the host side is mounted read-only, so a mirror
+never writes back to your tree. Re-run it whenever the host tree has moved on; there is no watch
+mode for a declared volume.
+
+> **`delete: true` is the default, and it empties what the source does not have.** The mirror makes
+> the volume match the host directory, so anything written inside the sandbox under that mount is
+> removed on the next pass. Keep a sandbox's own work on a different volume.
 
 ## Persistence
 
@@ -158,12 +198,13 @@ wip volume create NAME
 wip volume status NAME
 wip volume destroy NAME
 wip volume reconcile NAME
+wip volume sync NAME
 ```
 
 `wip sandbox create` already ensures the volumes its sandbox references, so reach for these when
 you want to prepare or inspect storage independently of the container that uses it. The ephemeral
 cleanup pass is `reconcile`. `volume destroy` explicitly deletes unreferenced owned storage,
-including persistent volumes.
+including persistent volumes. `volume sync` mirrors a declared `sync` source into the volume.
 
 ## Related
 
