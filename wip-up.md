@@ -7,6 +7,10 @@ source, and starts the primary container.
 wip up [-d] [--no-sync] [--no-cache] [--watch] [--interval N]
 ```
 
+Watch network and dependency creation, the healthcheck wait, source sync, and primary container startup finish with `up complete (2 container(s) running)`.
+
+![wip up starting dependencies and the app](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-up.gif)
+
 ## What it does, in order
 
 Under `mode: container` and `mode: compose-native`:

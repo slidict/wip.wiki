@@ -18,6 +18,10 @@ touch one, and `wip sandbox stop` never touches the stack — the two sets of co
 different resources and share only the `wip.yml` they are declared in. See
 [Sandboxes](Sandboxes) for the configuration this command reads.
 
+Watch a sandbox move through create, running status, list, and `exec --interactive`, with a command at the `#` prompt, before stop and destroy.
+
+![wip sandbox from creation through interactive exec to destruction](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-sandbox.gif)
+
 ## A first sandbox
 
 ```yaml

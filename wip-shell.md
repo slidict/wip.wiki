@@ -6,6 +6,10 @@ Opens an interactive shell in the primary container.
 wip shell
 ```
 
+Watch `wip shell` change the host prompt to `container$`, run a command inside the container, and return to the host with `exit`.
+
+![wip shell entering and leaving the container](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-shell.gif)
+
 ## Resolution order
 
 1. **If `interaction.shell` is defined in `wip.yml`, it wins** — `wip shell` runs your entry

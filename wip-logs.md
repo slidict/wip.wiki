@@ -6,6 +6,10 @@ Follows container logs. **Compose modes only.**
 wip logs [-f] [SERVICE...]
 ```
 
+For the Compose-mode log workflow described on this page, watch `wip logs -f` stream new lines until Ctrl-C stops it.
+
+![wip logs following live output until Ctrl-C](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-logs.gif)
+
 ## Availability
 
 | Mode | Available | Services per invocation |

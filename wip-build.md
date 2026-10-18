@@ -6,6 +6,10 @@ Builds the image described by the `build` interaction in `wip.yml`, applying `.d
 wip build [--no-cache] [-- OPTIONS...]
 ```
 
+Watch the build context copy counter reach `131/131`, followed by cached layers, image export, and the final image name.
+
+![wip build copying context and exporting an image](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-build.gif)
+
 ## Configuration
 
 `wip build` reads the interaction named `build`:

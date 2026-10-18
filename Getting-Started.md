@@ -4,6 +4,10 @@ From nothing to your first `wip up`. If you already know which mode you want, ju
 [Container Mode](Container-Mode), [Compose Native Mode](Compose-Native-Mode), or
 [Compose Mode](Compose-Mode).
 
+Watch a complete session from `wip init` through doctor, build, and detached startup to `wip hello` printing `hello from the container`, followed by `wip down`.
+
+![wip setup from init to hello and shutdown](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/getting-started.gif)
+
 ## Prerequisites
 
 | Requirement | Why |

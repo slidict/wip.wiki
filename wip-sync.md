@@ -15,6 +15,10 @@ Requires a `sync:` block:
 See [Source Sync](Source-Sync) for the configuration, and [Sync Modes](Sync-Modes) for `exec` vs.
 `run`.
 
+Watch a host file change during `wip sync --watch`; after Ctrl-C, `wip exec -- cat /app/message.txt` confirms the new content with `updated on host`.
+
+![wip sync mirroring a host file change](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-sync.gif)
+
 ## One-shot
 
 ```console
