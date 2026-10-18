@@ -22,6 +22,32 @@ Watch a sandbox move through create, running status, list, and `exec --interacti
 
 ![wip sandbox from creation through interactive exec to destruction](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-sandbox.gif)
 
+## When a sandbox, and when a sidecar
+
+Use a sidecar under `dependencies:` when its lifetime matches the stack's. Sidecars get more from
+the stack:
+
+| Sidecar feature | Behavior |
+|---|---|
+| Startup | `wip up` starts it with the stack and waits for a configured healthcheck |
+| Supervision | `wip up --watch` restarts it according to its restart policy |
+| Networking | Joins the configured stack network |
+| Cleanup | `wip down` removes the primary container and all sidecars |
+
+See [Dependencies](Dependencies) for those stack-managed containers.
+
+Reach for a sandbox when a container has to outlive stack operations — a long-lived tool
+container that stays up while an app's stack is brought up and down. It is addressed by name
+(`exec`, `attach`, `status`, and `list` for every declaration), where the stack's `wip exec` and
+`wip shell` always mean the primary container. Declared volumes with `persistent: true` survive
+`destroy` and are reused by the next `create`, and nothing is created implicitly: `exec` and
+`attach` never stand in for `create`. See [Operations](#operations) and
+[Stopping versus destroying](#stopping-versus-destroying).
+
+What a sandbox gives up is that declarative supervision: an entry carries its name, image and
+volumes, with no `command:`, healthcheck or restart policy. Keeping the container alive is the
+image's job.
+
 ## A first sandbox
 
 ```yaml
@@ -41,6 +67,10 @@ wip sandbox stop agent
 **The image's default command has to keep running.** A sandbox lives as long as its main process
 does, so an image whose `CMD` exits immediately is reported as an unsuccessful creation rather
 than a sandbox you can exec into.
+
+A CMD that ignores SIGTERM keeps `stop` waiting for the backend's kill timeout — about ten
+seconds in a measured run. Have the main process handle SIGTERM, terminate its children and reap
+them, so stopping returns promptly.
 
 ## Operations
 
