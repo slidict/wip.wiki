@@ -78,20 +78,29 @@ wslc:
 
 | Value | Behavior |
 |---|---|
-| `auto` (default) | try `wslc.exe`, then `wslc`, then `/mnt/c/Windows/System32/wslc.exe` |
+| `auto` (default) | on Windows, `System32\wslc.exe` first, then `wslc.exe` and `wslc` on `PATH` |
 | any other name | must be executable on `PATH` |
 | an absolute path | must be executable at that path |
+| a relative path | refused — see below |
 
-A name containing a path separator is checked directly with `File.executable?`; a bare name is
-looked up across `PATH`. Failure raises `CommandNotFoundError` listing everything it checked:
+A name containing a path separator is taken as a path; a bare name is looked up across `PATH`,
+skipping any entry that is not itself fully qualified.
+
+**A relative path is refused**, the drive-relative `C:wslc.exe` and the root-relative
+`\wslc.exe` included. `wip.yml` travels with the project, so a relative command would be
+resolved against whatever directory you happened to run wip from — which would let a `wip.yml`
+in a repository you had just cloned choose the binary wip executes, with your privileges.
+Configure an absolute path, or a bare name to search for on `PATH`.
+
+Failure raises `CommandNotFoundException` listing everything it checked:
 
 ```
 WSLC was not found.
 
 Checked:
+  C:\WINDOWS\system32\wslc.exe
   wslc.exe
   wslc
-  /mnt/c/Windows/System32/wslc.exe
 
 Install or update the WSL container tooling, then run:
 
