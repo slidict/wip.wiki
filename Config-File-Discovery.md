@@ -82,6 +82,7 @@ wslc:
 | any other name | must be executable on `PATH` |
 | an absolute path | must be executable at that path |
 | a relative path | refused — see below |
+| a UNC or device path | refused on Windows — see below |
 
 A name containing a path separator is taken as a path; a bare name is looked up across `PATH`,
 skipping any entry that is not itself fully qualified.
@@ -91,6 +92,12 @@ skipping any entry that is not itself fully qualified.
 resolved against whatever directory you happened to run wip from — which would let a `wip.yml`
 in a repository you had just cloned choose the binary wip executes, with your privileges.
 Configure an absolute path, or a bare name to search for on `PATH`.
+
+**A UNC or device path is refused on Windows** — `\\server\share\wslc.exe`, `\\?\C:\wslc.exe`
+and the like. The same `wip.yml` reasoning applies, and it is easier to abuse than a relative
+path: it needs no knowledge of where you cloned. A mapped network drive (`Z:\...`) is still
+accepted, because it is indistinguishable from a local drive and has to exist on your machine
+already.
 
 Failure raises `CommandNotFoundException` listing everything it checked:
 
