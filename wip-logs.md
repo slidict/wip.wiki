@@ -1,9 +1,9 @@
 # wip logs
 
-Follows container logs. **Compose modes only.**
+Shows container logs and follows new output by default.
 
 ```
-wip logs [-f] [SERVICE...]
+wip logs [-f] [--no-follow] [SERVICE...]
 ```
 
 For the Compose-mode log workflow described on this page, watch `wip logs -f` stream new lines until Ctrl-C stops it.
@@ -14,35 +14,26 @@ For the Compose-mode log workflow described on this page, watch `wip logs -f` st
 
 | Mode | Available | Services per invocation |
 |---|---|---|
-| `container` | ✘ | — |
+| `container` | ✔ | at most **one** |
 | `compose-native` | ✔ | at most **one** |
 | `compose` | ✔ | as many as your compose tool accepts |
 
-```console
-$ wip logs        # under mode: container
-`wip logs` is only available in compose mode
-```
+## Container and compose-native modes
 
-Under `mode: container`, use `wslc logs` directly:
-
-```bash
-wslc logs -f app
-```
-
-## Compose-native: one service at a time
+The default is `container:` in container mode and `compose.service` in compose-native mode.
+You can pass a single container or service name to see its logs.
 
 `wslc logs`, like `docker logs`, follows a single container — there's no multi-service aggregation
 the way a real compose tool provides. So:
 
 ```bash
-wip logs              # follows compose.service
+wip logs              # follows the configured container or service
 wip logs worker       # follows the "worker" service
 wip logs app worker   # error
 ```
 
 ```
-`wip logs` under mode: compose-native takes at most one SERVICE (wslc logs, unlike a real
-compose tool, only follows one container at a time)
+`wip logs` outside mode: compose takes at most one SERVICE (wslc, unlike a real compose tool, only follows one container at a time)
 ```
 
 Resulting invocation:
@@ -74,12 +65,11 @@ wip logs --no-follow
 wip logs --no-follow worker
 ```
 
-This is the opposite of `docker logs`, where following is opt-in — worth remembering if you script
-it, since the default will otherwise block forever.
+If you pass both flags, `--no-follow` takes precedence.
 
 ## Stopping
 
-`Ctrl-C`. wip exits `130`.
+Press Ctrl-C to stop following. wip returns the underlying tool’s exit status.
 
 ## Related
 

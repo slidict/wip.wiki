@@ -139,6 +139,9 @@ at once, and `sandbox create` needs the container to keep running.
 
 ## Reading the result
 
+`--commit SHA` records the application revision you supply as result metadata. wip does not
+infer it from the sandbox.
+
 - Every scan records the checks it did not perform and the bounds it used. They are printed
   to stderr under `Unperformed checks (raw):`, and with `--output` written to
   `unperformed-checks.txt` and the `coverage` field of `result.json`.

@@ -3,7 +3,7 @@
 Runs a command in a **fresh, ephemeral container**.
 
 ```
-wip run [--no-interactive] COMMAND...
+wip run [--interactive] [--no-interactive] [COMMAND...]
 ```
 
 ```bash
@@ -23,6 +23,9 @@ compose-native): `image`, `workdir`, `user`, `env`, `ports`, `volumes`, `remove`
 Unlike [`wip exec`](wip-exec), **ports and volumes are applied**, since this container is being
 created. `--rm` is added when the entry's `remove` is true (the default).
 
+Omit `COMMAND` to pass no command override to WSLC. A configured entrypoint can still supply
+arguments. Bridged Compose uses the exec path described below.
+
 ## No running container needed
 
 This is the reason to use it. `wip run` works before `wip up`, or after `wip down` — useful for
@@ -36,7 +39,10 @@ wip up -d
 
 ## Flags
 
-### `--no-interactive`
+### `--interactive` / `--no-interactive`
+
+`--interactive` is on by default and allocates a TTY when wip has a real terminal.
+`--no-interactive` takes precedence when both flags are present.
 
 Skips `-it`. See [TTY Allocation](TTY-Allocation).
 

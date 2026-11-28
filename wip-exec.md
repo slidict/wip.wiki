@@ -3,7 +3,7 @@
 Runs a command inside the **already-running** primary container.
 
 ```
-wip exec [--no-interactive] COMMAND...
+wip exec [--interactive] [--no-interactive] COMMAND...
 ```
 
 ```bash
@@ -27,7 +27,10 @@ with; `exec` attaches to it. If you added a port or a mount to `wip.yml`, you ne
 
 ## Flags
 
-### `--no-interactive`
+### `--interactive` / `--no-interactive`
+
+`--interactive` is on by default and allocates a TTY when wip has a real terminal.
+`--no-interactive` takes precedence when both flags are present.
 
 Skips the `-it` flags, so nothing is attached to stdin:
 

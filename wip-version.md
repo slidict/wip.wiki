@@ -4,7 +4,10 @@ Prints wip's own version, then asks `wslc` for its version.
 
 ```
 wip version
+wip --version
 ```
+
+Use `--version` at the root, without a subcommand.
 
 ```console
 $ wip version
@@ -20,16 +23,15 @@ wslc version 0.1.x
 
 ## It degrades gracefully
 
-Step 2 or 3 failing is **not** an error here. If `wip.yml` is missing, unparsable, or `wslc` can't
-be found, `wip version` still prints wip's own version and exits `0`:
+If `wip.yml` is missing or invalid, or `wslc` cannot be resolved, wip prints its own version
+and exits `0`:
 
 ```console
 $ cd /tmp && wip version
 wip 1.1.3
 ```
 
-That's deliberate — `wip version` is what you run to check the install, so it must work before
-anything else does. Every other command fails loudly in the same situation.
+If the WSLC version command returns a nonzero status, wip returns that status.
 
 ## Uses
 

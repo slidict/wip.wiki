@@ -137,8 +137,8 @@ wip rails g model User     # → bin/rails g model User
 
 ## Name collisions with built-ins
 
-Built-in commands always win. If you declare an interaction named `sync`, `build`, `up`, `config`,
-… then `wip sync` runs the built-in. wip says so where it can:
+Built-in names take precedence. For example, `wip sync` runs the built-in even if you declare a
+`sync` interaction. A declared `shell` interaction is used by [wip shell](wip-shell).
 
 ```console
 $ wip sync
@@ -151,8 +151,11 @@ Run yours explicitly:
 wip dispatch sync
 ```
 
-See [wip dispatch](wip-dispatch). Reserved names to avoid: `init`, `version`, `doctor`, `config`,
-`build`, `up`, `stop`, `down`, `exec`, `run`, `shell`, `logs`, `sync`, `dispatch`, `help`.
+Reserved names to avoid:
+
+`init`, `version`, `doctor`, `config`, `build`, `up`, `ps`, `status`, `stop`, `down`,
+`restart`, `exec`, `run`, `shell`, `logs`, `sync`, `dispatch`, `help`, `manual`, `sandbox`,
+`security`, `volume`.
 
 Note `build` is a special case: it's both a built-in *and* the conventional name for the build
 definition — `wip build` uses `interaction.build`'s `context`/`tag`, so that collision is by design.

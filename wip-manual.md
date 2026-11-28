@@ -21,7 +21,7 @@ here, on the wiki. Before `wip manual` existed, `wip help --ai` could only ever 
 `--help` listing, so a question about a specific flag came back "not covered" even when the
 flag was documented right here.
 
-`wip manual` closes that gap by fetching every page of this wiki — over plain HTTPS, via
+`wip manual` closes that gap by fetching the pages linked from the wiki sidebar — over plain HTTPS, via
 GitHub's raw wiki content endpoint, no `git` required — and writing each one to
 `%LocalAppData%\wip\manual`. `wip help --ai` reads from that cache afterward, picking out
 whichever page(s) are relevant to the question being asked (see
@@ -40,8 +40,8 @@ instead, on the spot. `wip manual` exists for:
 - **Fewer requests per question**: with a cache present, `wip help --ai` searches it locally
   instead of fetching pages over HTTPS for every question.
 
-Re-run `wip manual` any time to refresh the cache — it always overwrites what's there with the
-current wiki content. There is no automatic staleness check or background refresh.
+Re-run `wip manual` to overwrite files for the current sidebar pages. Pages removed from the
+sidebar stay in the cache. There is no automatic staleness check or background refresh.
 
 ## Requirements
 

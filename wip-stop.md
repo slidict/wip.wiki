@@ -14,9 +14,9 @@ wip stop
 | `compose-native` | the same, across every service from `compose.yml` |
 | `compose` | `<compose command> -f FILE [-p PROJECT] stop` |
 
-Failures are non-fatal: wip continues through the rest of the list rather than aborting on the
-first container that was already stopped or never existed. The command's own exit code is not
-propagated, so `wip stop` on an already-stopped stack is a quiet no-op.
+In container and compose-native modes, wip attempts every stop and returns zero even if an
+individual stop returns a nonzero status. In bridged Compose mode, wip returns the Compose tool’s
+exit code.
 
 ## `stop` vs. `down`
 

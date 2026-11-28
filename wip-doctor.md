@@ -8,9 +8,9 @@ wip doctor [--url URL]
 
 ```console
 $ wip doctor
-[OK] Running on WSL2
-[OK] Windows executable interoperability is enabled
+[OK] WSL2 is available
 [OK] Architecture: linux/amd64
+[OK] Display language: English
 [OK] Loaded wip.yml
 [OK] Found wslc.exe
 [OK] WSLC is available
@@ -47,27 +47,13 @@ wip doctor --url http://localhost:1234/v1   # LM Studio's default port
 ### 1. WSL2
 
 ```
-[OK]   Running on WSL2          / [OK]   WSL2 is available      (on native Windows)
-[FAIL] Not running on WSL2      / [FAIL] WSL2 is not available
+[OK]   WSL2 is available
+[FAIL] WSL2 is not available
 ```
 
-On Linux/WSL, read from `/proc/version`. On native Windows, wip asks Windows itself via
-`wsl.exe --status`, since there's no `/proc/version` to read.
+wip checks WSL2 availability with `wsl.exe --status`.
 
-### 2. Windows interop
-
-Skipped entirely on native Windows.
-
-```
-[OK]   Windows executable interoperability is enabled
-[FAIL] Windows executable interoperability is disabled
-```
-
-Detected via `/proc/sys/fs/binfmt_misc/WSLInterop` or the `WSL_INTEROP` environment variable.
-Without it, WSL can't run `wslc.exe` at all. Usually caused by `interop.enabled=false` in
-`/etc/wsl.conf`.
-
-### 3. Architecture
+### 2. Architecture
 
 ```
 [OK] Architecture: linux/amd64
@@ -76,6 +62,15 @@ Without it, WSL can't run `wslc.exe` at all. Usually caused by `interop.enabled=
 Informational, **always `[OK]`**. Reported as `linux/amd64` / `linux/arm64` (or `linux/<host_cpu>`
 for anything else). Compare it against your image when a container refuses to start — see
 [Architecture Mismatch](Architecture-Mismatch).
+
+### 3. Display language
+
+```
+[OK] Display language: English
+```
+
+The check is informational. If your display language is not English, output from tools such as
+WSLC, Docker, and rsync may appear in another language.
 
 ### 4. Configuration
 
@@ -170,7 +165,7 @@ behavior, and troubleshooting: [AI-Assisted Initialization](AI-Assisted-Initiali
 
 | Failure | Page |
 |---|---|
-| WSL2 / interop | [Troubleshooting & FAQ](Troubleshooting-and-FAQ) |
+| WSL2 | [Troubleshooting & FAQ](Troubleshooting-and-FAQ) |
 | WSLC not found | [WSLC Not Found](WSLC-Not-Found) |
 | Config errors | [Configuration Errors](Configuration-Errors) |
 | compose parse errors | [Compose File Support](Compose-File-Support) |

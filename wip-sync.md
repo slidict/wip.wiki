@@ -56,7 +56,7 @@ and tries again on the next tick, so a container restarting mid-loop doesn't kil
 
 ### `--interval N`
 
-Overrides `sync.interval` (default `2`) for this run:
+Overrides `sync.interval` (default `2`) in watch mode. A one-shot invocation ignores the option:
 
 ```bash
 wip sync --watch --interval 5

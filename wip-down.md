@@ -3,7 +3,7 @@
 Stops **and removes** the primary container and every sidecar.
 
 ```
-wip down
+wip down [--terminate-session]
 ```
 
 ## Behavior
@@ -16,8 +16,15 @@ wip down
 
 `-f` forces removal of a still-running container, so there's no need to `wip stop` first.
 
-Failures are non-fatal — wip works through the whole list rather than aborting on the first
-container that doesn't exist.
+In container and compose-native modes, wip attempts every removal and returns zero even if an
+individual removal returns a nonzero status. In bridged Compose mode, wip returns the Compose
+tool’s exit code.
+
+### `--terminate-session`
+
+For a [session-wide volume limit](Volume-Limit-Reached), `wip down --terminate-session` also attempts
+`wslc system session terminate` after cleanup. This resets the WSLC session for every project using
+it. The exit status still comes from the cleanup step.
 
 ## What survives
 

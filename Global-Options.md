@@ -1,6 +1,6 @@
 # Global Options
 
-Four options apply to every command.
+These options apply to every command.
 
 | Option | Meaning |
 |---|---|
@@ -8,6 +8,8 @@ Four options apply to every command.
 | `--env-file PATH` | Load this dotenv file instead of `.env` next to `wip.yml` |
 | `--debug` | Print each step wip takes, with timings |
 | `--debug-log PATH` \| `-` | Where `--debug` resource snapshots go |
+
+| `-q`, `--quiet` | Show captured child output only on failure |
 
 ## They may appear before or after the command
 
@@ -83,6 +85,11 @@ wip rails c --debug --debug-log=/tmp/wip-debug.log
 ```
 
 Only the snapshots are redirected — step start/finish lines always go to stderr.
+
+## `-q` / `--quiet`
+
+Use `wip up -d --quiet` to hide successful child output in scripts. wip’s own progress
+and debug lines stay visible. Interactive children that inherit the console still print directly.
 
 ## Environment variables
 

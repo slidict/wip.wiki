@@ -4,7 +4,7 @@ Writes a starter `wip.yml`, pre-filled with commented defaults and `TODO:` marke
 
 ```
 wip init [--force] [--template rails|node|rust|csharp] [--config PATH]
-wip init --ai [--url URL] [--config PATH]
+wip init --ai [--url URL] [--allow-remote-ai] [--config PATH]
 ```
 
 ## Mode detection
@@ -76,6 +76,11 @@ combined with `--template`. `--url` overrides `WIP_AI_BASE_URL` for that one run
 parsed and validated the same way any other `wip.yml` is before you're asked to save it — see
 [AI-Assisted Initialization](AI-Assisted-Initialization) for the full walkthrough, configuration,
 and troubleshooting.
+
+### `--allow-remote-ai`
+
+With `--ai`, explicitly allow a non-loopback AI server. Using this flag without `--ai` fails.
+See [AI-Assisted Initialization](AI-Assisted-Initialization).
 
 ## What you have to fill in
 

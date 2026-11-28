@@ -4,7 +4,7 @@ Prints the same text as `--help`, or asks a local AI server how to do something 
 
 ```
 wip help
-wip help --ai [--url URL] [--no-cache] [QUESTION...]
+wip help --ai [--url URL] [--allow-remote-ai] [--no-cache] [QUESTION...]
 ```
 
 ## Plain usage
@@ -19,40 +19,10 @@ Description:
 
 Usage:
   wip [command] [options]
-
-Options:
-  --config <config>        Path to wip.yml
-  --env-file <env-file>    Path to a dotenv file (default: .env next to wip.yml)
-  --debug                  Print progress and timing for each step
-  --debug-log <debug-log>  Where --debug snapshots go: a file path, or "-" for inline
-  -q, --quiet              Hold back a shelled-out command's own output and print it only if that command fails (--debug's own lines are unaffected)
-  -?, -h, --help           Show help and usage information
-  --version                Show version information
-
-Commands:
-  version                 Show wip and WSLC versions
-  init                    Create a starter wip.yml (detects an existing compose file)
-  doctor                  Diagnose the development environment
-  help <question>         Show usage help (add --ai to ask a local AI server instead)
-  manual                  Download the wip wiki so `wip help --ai` can answer offline
-  config                  Print the effective configuration
-  build <extra>           Build the configured image
-  up                      Start the configured container and its dependencies, creating them if necessary
-  sync                    Mirror the source tree into the sync volume
-  ps                      Show the current state of the configured container or stack
-  status                  Alias for `wip ps`
-  stop                    Stop the configured container and its dependencies without removing them
-  down                    Stop and remove the configured container and its dependencies
-  restart                 Restart the configured container or stack (stop, then start — no rebuild)
-  exec <command>          Execute a command in the running container
-  run <command>           Run a command in a new container
-  shell                   Open a shell in the configured container
-  logs <services>         Follow logs from the configured container or compose services
-  dispatch <name> <args>  Run a command defined in wip.yml
 ```
 
-`wip help` takes no command name of its own — unlike `git help <command>`, it only ever shows the
-top-level listing above. A single subcommand's own flags still come from that subcommand directly:
+Run `wip --help` (also `-h` or `-?`) for the full command tree and global options.
+For a subcommand’s flags, run its own help:
 
 ```bash
 wip up --help
@@ -61,7 +31,7 @@ wip sync --help
 
 ## Flags
 
-### `--ai [--url URL] [--no-cache] [QUESTION...]`
+### `--ai [--url URL] [--allow-remote-ai] [--no-cache] [QUESTION...]`
 
 Skips printing `--help` and instead sends your question, together with the `wip help` text above
 as grounding context, to a local AI server — the same [Ollama](https://ollama.com) /
@@ -110,6 +80,11 @@ to say so rather than guess when something isn't covered, but a small local mode
 its own reference material — verify anything it tells you to run, the same caution
 [AI-Assisted Initialization](AI-Assisted-Initialization) gives for a generated `wip.yml`.
 
+### `--allow-remote-ai`
+
+With `--ai`, explicitly allow a non-loopback AI server. Using this flag without `--ai` fails.
+See [AI-Assisted Initialization](AI-Assisted-Initialization).
+
 ### `--no-cache`
 
 Skips the downloaded manual cache (see [`wip manual`](wip-manual)) and fetches the wiki page(s)
@@ -145,7 +120,7 @@ $ wip help how do I sync files
 wip: a question requires --ai
 ```
 
-All three fail before touching the network or reading `wip.yml` — same as `wip init --template x
+These usage errors fail before touching the network or reading `wip.yml` — same as `wip init --template x
 --ai` rejecting the combination up front.
 
 ## What gets sent

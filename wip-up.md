@@ -4,7 +4,7 @@ Brings the stack up: builds what needs building, creates the network, starts sid
 source, and starts the primary container.
 
 ```
-wip up [-d] [--no-sync] [--no-cache] [--watch] [--interval N]
+wip up [-d] [--sync] [--no-sync] [--no-cache] [--watch] [--interval N]
 ```
 
 Watch network and dependency creation, the healthcheck wait, source sync, and primary container startup finish with `up complete (2 container(s) running)`.
@@ -48,7 +48,9 @@ terminal is held until it exits.
 
 Sidecars are **always** started detached, regardless of this flag.
 
-### `--no-sync`
+### `--sync` / `--no-sync`
+
+`--sync` is on by default. When both flags are present, `--no-sync` takes precedence.
 
 Skip step 5. Useful when you know the volume is already current and want a faster boot, or when
 you're about to run `wip sync --watch` anyway.

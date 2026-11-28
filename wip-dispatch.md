@@ -3,7 +3,7 @@
 Runs a `wip.yml` [interaction](Interactions) explicitly, by name.
 
 ```
-wip dispatch NAME [ARGS...]
+wip dispatch [NAME [ARGS...]]
 ```
 
 ## You usually don't need it
@@ -21,8 +21,7 @@ in exactly one case.
 
 ## Resolving a name collision
 
-Built-in commands always win. If you declare an interaction whose name matches a built-in, `wip
-<name>` runs the **built-in**:
+A built-in name can shadow an interaction. For example:
 
 ```yaml
 interaction:
@@ -48,8 +47,9 @@ wip: commands.sync in wip.yml is shadowed by the built-in `wip sync`; run it wit
 
 ### Reserved names
 
-`init`, `version`, `doctor`, `config`, `build`, `up`, `stop`, `down`, `exec`, `run`, `shell`,
-`logs`, `sync`, `dispatch`, `help`.
+`init`, `version`, `doctor`, `config`, `build`, `up`, `ps`, `status`, `stop`, `down`,
+`restart`, `exec`, `run`, `shell`, `logs`, `sync`, `dispatch`, `help`, `manual`, `sandbox`,
+`security`, `volume`.
 
 Prefer renaming your entry (`sync-fixtures` rather than `sync`) — `dispatch` is the escape hatch,
 not the intended daily spelling.
@@ -57,13 +57,15 @@ not the intended daily spelling.
 `build` is the deliberate exception: [`wip build`](wip-build) *is* driven by the `build`
 interaction's `context`/`tag`, so that collision is by design rather than a shadowing problem.
 
+A declared `shell` interaction also takes effect when you run [wip shell](wip-shell).
+
 ## With no arguments
 
 ```console
 $ wip dispatch
 ```
 
-prints wip's help, the same as `wip help`.
+prints “Run a command defined in wip.yml” and exits zero. Run `wip dispatch --help` for usage.
 
 ## Unknown names
 
