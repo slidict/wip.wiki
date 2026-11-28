@@ -39,7 +39,7 @@ top-level keys that don't warrant one.
 
 ### Builds
 - [Dockerignore](Dockerignore) — how `.dockerignore` filters the build context
-- [Shadow Build Context](Shadow-Build-Context) — `shadow_context:`, when it applies, how it stays incremental
+- [Build Context Caching](Shadow-Build-Context) — the automatic Windows-side cache for a WSL-side build context
 
 ### Source sync
 - [Source Sync](Source-Sync) — the `sync:` block, every parameter, mount rewriting

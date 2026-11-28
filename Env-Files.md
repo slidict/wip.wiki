@@ -60,13 +60,18 @@ dependencies:
       RAILS_ENV: test      # wins → container sees test
 ```
 
-Every value reaches the container as an explicit `-e KEY=VALUE` flag, so what you see in
-`wip config` is what the container gets.
+Every value reaches the container as an explicit `-e KEY=VALUE` flag. `wip config` does **not**
+merge `.env` in: it shows the `env:` that `wip.yml` sets, so a key that comes only from `.env` is
+missing there even though the container gets it. (Under compose-native, `${VAR}` references are
+shown already interpolated — see below.)
 
 ## Which commands load it
 
-All of them that create or enter a container: `build`, `up`, `run`, `exec`, `shell`, and every
-interaction.
+Every command that creates or enters a container: `up`, `run`, `exec`, `shell`, and every
+interaction except `type: build`.
+
+`wip build` does not: `wslc build` gets no `-e` flags. Pass build-time values as build args
+instead, e.g. `wip build -- --build-arg RUBY_VERSION=3.4` — see [wip build](wip-build).
 
 ## Also used for compose.yml interpolation
 

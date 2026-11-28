@@ -157,7 +157,7 @@ copy them out manually — see [Source Sync](Source-Sync).
 ## Also worth checking
 
 If **builds** are slow rather than boots, that's a different problem with a different fix — the
-build context crossing the same boundary. See [Shadow Build Context](Shadow-Build-Context) and
+build context crossing the same boundary. See [Build Context Caching](Shadow-Build-Context) and
 [Dockerignore](Dockerignore).
 
 ## Related

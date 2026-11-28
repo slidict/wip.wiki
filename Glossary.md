@@ -41,17 +41,19 @@ inside the VM instead of a bind mount. Defaults to `<container>-src`. See
 One `rsync` pass from the read-only source mount into the sync volume. Run before boot by
 `wip up`, on demand by `wip sync`, and repeatedly by `wip sync --watch`. One-way, host → volume.
 
-### shadow context
+### build-context cache
 
-A persistent copy of the build context kept on the Windows filesystem so `wslc build` doesn't have
-to read a WSL-side tree over the VM boundary on every build. Enabled per build command via
-`shadow_context:`. See [Shadow Build Context](Shadow-Build-Context).
+A persistent, incrementally updated copy of a WSL-side build context under
+`%LOCALAPPDATA%\wip\contexts`, so `wslc build` reads a Windows-side directory. Automatic; there
+is nothing to configure. (v1 called this the shadow context and made it opt-in.) See
+[Build Context Caching](Shadow-Build-Context).
 
 ### staged context
 
 The temporary directory `wip build` assembles by applying `.dockerignore` to the build context
-before handing it to `wslc build`. Distinct from a shadow context, which is persistent and
-Windows-side. See [Dockerignore](Dockerignore).
+before handing it to `wslc build`, for a context on a Windows drive. Distinct from the
+build-context cache, which is persistent and used for a WSL-side context. See
+[Dockerignore](Dockerignore).
 
 ### `WslcContainerState`
 

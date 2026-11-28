@@ -20,7 +20,6 @@ interaction:
     type: build                            # implied for an entry named `build`
     context: .                             # relative to wip.yml's directory
     tag: slidict/slidict:development       # falls back to the inherited `image`
-    shadow_context: /mnt/c/Users/me/AppData/Local/wip/build-contexts   # optional
 ```
 
 Resulting invocation:
@@ -47,8 +46,8 @@ wip: [debug] running: wslc.exe build -t myapp:dev .
 1. Resolve `context` against `wip.yml`'s directory.
 2. Read `.dockerignore` from the context root and stage only the included files — see
    [Dockerignore](Dockerignore).
-3. If `shadow_context:` applies, sync a persistent Windows-side copy instead — see
-   [Shadow Build Context](Shadow-Build-Context).
+3. If the context is on the WSL filesystem, update the persistent Windows-side cache instead — see
+   [Build Context Caching](Shadow-Build-Context).
 4. `chdir` into the staged directory and run `wslc build … .`
 
 Step 4 uses `.` rather than an absolute path because `wslc build` crashes
@@ -105,7 +104,7 @@ commands.build: type 'build' is not supported in compose mode (use `wslc-compose
 | Symptom | Cause | Page |
 |---|---|---|
 | Staging copies far too many files | no/insufficient `.dockerignore` | [Dockerignore](Dockerignore) |
-| Every build re-transfers the whole tree | context is WSL-side, no shadow configured | [Shadow Build Context](Shadow-Build-Context) |
+| `Could not recreate the symbolic link …` | a link in the context, and Developer Mode is off | [Build Context Caching](Shadow-Build-Context#symbolic-links-need-developer-mode) |
 | `pull access denied` | registry auth | [Registry Authentication](Registry-Authentication) |
 | `no matching manifest for linux/…` | image arch mismatch | [Architecture Mismatch](Architecture-Mismatch) |
 | Build fails fetching a `git:` dependency | Git missing in the build environment (`wip doctor` warns) | [wip doctor](wip-doctor) |
@@ -114,5 +113,5 @@ commands.build: type 'build' is not supported in compose mode (use `wslc-compose
 
 - [Interactions](Interactions) — the `build` entry's keys
 - [Dockerignore](Dockerignore)
-- [Shadow Build Context](Shadow-Build-Context)
+- [Build Context Caching](Shadow-Build-Context)
 - [wip up](wip-up)

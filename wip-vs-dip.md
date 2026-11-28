@@ -30,7 +30,7 @@ remembering the underlying invocation.
 | Source-sync for slow mounts | ✔ `sync:` | ✘ (Docker Desktop's own mount tuning instead) |
 | Restart policies | approximated by `wip up --watch` polling | via Compose |
 | Build-context filtering | wip applies `.dockerignore` itself | Docker does it |
-| Persistent Windows-side build context | ✔ `shadow_context:` | n/a |
+| Persistent Windows-side build context | ✔ automatic | n/a |
 | `provision:` | ✘ not implemented | ✔ |
 | `dip ssh` / agent forwarding | ✘ | ✔ |
 | Shell completion | ✘ | ✔ |
@@ -44,8 +44,9 @@ Most of what wip has and dip doesn't traces back to WSLC:
   doesn't. See [Fixing a Slow Boot](Fixing-a-Slow-Boot).
 - **`.dockerignore` handling** — `wslc build` sends the context as-is, with no ignore support of
   its own. See [Dockerignore](Dockerignore).
-- **`shadow_context:`** — the same boundary makes re-sending a large build context expensive. See
-  [Shadow Build Context](Shadow-Build-Context).
+- **Build-context caching** — the same boundary makes re-sending a large build context expensive,
+  so a WSL-side context is cached on the Windows side automatically. See
+  [Build Context Caching](Shadow-Build-Context).
 - **`mode: compose-native`** — `wslc` has no native Compose support
   ([microsoft/WSL#40948](https://github.com/microsoft/WSL/issues/40948)), so someone has to parse
   `compose.yml`. dip could always assume Compose was there.

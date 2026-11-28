@@ -22,7 +22,7 @@
 - [Env Files](Env-Files)
 - [Secret Masking](Secret-Masking)
 - [Dockerignore](Dockerignore)
-- [Shadow Build Context](Shadow-Build-Context)
+- [Build Context Caching](Shadow-Build-Context)
 - [Source Sync](Source-Sync)
 - [Sync Modes](Sync-Modes)
 

@@ -20,7 +20,7 @@ Task-oriented how-tos. Reference material lives under
 |---|---|
 | Fix a boot that takes minutes and looks hung | [Fixing a Slow Boot](Fixing-a-Slow-Boot) |
 | Keep the container's copy of my source current while I edit | [Continuous Sync](Continuous-Sync) |
-| Stop re-sending the whole build context on every build | [Shadow Build Context](Shadow-Build-Context) |
+| Understand how wip caches a WSL-side build context between builds | [Build Context Caching](Shadow-Build-Context) |
 
 ## Operations
 

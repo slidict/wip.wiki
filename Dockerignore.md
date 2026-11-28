@@ -53,23 +53,27 @@ wip: staging build context (/home/me/my-project)
 wip: copying build context files: 1240/1240
 ```
 
-- If `.dockerignore` is missing or has no effective rules, the context is passed through **in
-  place** — no copy at all.
+- A context on the WSL filesystem (`\\wsl.localhost\…`, `\\wsl$\…`) is always staged into the
+  persistent build-context cache, with or without a `.dockerignore` — see
+  [Build Context Caching](Shadow-Build-Context).
+- Otherwise, if `.dockerignore` is missing or has no effective rules, the context is passed through
+  **in place** — no copy at all.
 - Otherwise wip copies the included files into a temporary directory, runs the build from there,
   and removes it afterward.
 - The walk **prunes** ignored directories instead of descending into them. A 3 GB `node_modules/`
   is never walked, let alone copied — unless a later negated rule (`!node_modules/pkg`) could match
   something beneath it, in which case pruning is skipped for correctness.
 - **Symlinks are copied as symlinks**, never dereferenced. Following them could pull arbitrary host
-  files (`~/.ssh/id_rsa`) into the context.
+  files (`~/.ssh/id_rsa`) into the context. On Windows, recreating a link needs Developer Mode — see
+  [Build Context Caching](Shadow-Build-Context#symbolic-links-need-developer-mode).
 
 Progress is reported on its own thread, so one very large file doesn't make the copy look hung.
 
-## Interaction with the shadow context
+## Interaction with the build-context cache
 
-If `shadow_context:` is configured and applicable, the same `.dockerignore` filtering feeds the
-persistent Windows-side shadow directory instead of a throwaway temp dir — so only added/changed
-files are copied on later builds. See [Shadow Build Context](Shadow-Build-Context).
+For a WSL-side context, the same `.dockerignore` filtering feeds the persistent Windows-side cache
+instead of a throwaway temp dir — so only added or changed files are copied on later builds, and
+newly ignored files are removed from the cache. See [Build Context Caching](Shadow-Build-Context).
 
 ## Why the build runs from inside the context
 
@@ -100,5 +104,5 @@ context — they often overlap but serve different steps. See [Source Sync](Sour
 ## Related
 
 - [wip build](wip-build)
-- [Shadow Build Context](Shadow-Build-Context)
+- [Build Context Caching](Shadow-Build-Context)
 - [Compose Build](Compose-Build)

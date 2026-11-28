@@ -100,7 +100,6 @@ build:
   type: build
   context: .
   tag: slidict/slidict:development
-  shadow_context: /mnt/c/Users/me/AppData/Local/wip/build-contexts
 ```
 
 ```
@@ -110,7 +109,7 @@ wslc build -t TAG [extra args…] CONTEXT
 An entry named `build` defaults to `type: build` even without the key. `tag` falls back to the
 inherited `image`; an empty one is a `ConfigError`. Arguments you pass on the command line become
 extra `wslc build` flags. See [wip build](wip-build), [Dockerignore](Dockerignore), and
-[Shadow Build Context](Shadow-Build-Context).
+[Build Context Caching](Shadow-Build-Context).
 
 Not supported under [`mode: compose`](Compose-Mode).
 

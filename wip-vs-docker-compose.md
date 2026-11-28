@@ -27,7 +27,7 @@ What you get beyond the shorter line:
 | **Argument-array safety** | Every value is passed as one literal argument — no shell re-interpretation of spaces, quotes, `;`, or `$(...)` in an env value or path |
 | **`.env` support** | Loaded automatically, like Compose; `wslc` has none — see [Env Files](Env-Files) |
 | **`.dockerignore` support** | `wslc build` sends the context as-is; wip filters it first — see [Dockerignore](Dockerignore) |
-| **Build-context caching** | A persistent Windows-side shadow copy, incrementally updated — see [Shadow Build Context](Shadow-Build-Context) |
+| **Build-context caching** | A persistent Windows-side copy of a WSL-side context, incrementally updated — see [Build Context Caching](Shadow-Build-Context) |
 | **Source sync** | The fix for slow bind-mounted boots — see [Fixing a Slow Boot](Fixing-a-Slow-Boot) |
 | **Sidecar orchestration** | Network creation and ordered startup, so `db`/`redis` resolve by name — see [Networking](Networking) |
 | **Restart approximation** | `wip up --watch` — see [Restart Policies](Restart-Policies) |

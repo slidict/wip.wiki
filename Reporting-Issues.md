@@ -105,7 +105,7 @@ The app container to start.
 ## Feature requests
 
 Say what you're trying to do, not only what API you'd like. Several existing behaviors exist
-because a specific workflow demanded them — `sync:`, `--watch`, `shadow_context:` — and knowing the
+because a specific workflow demanded them — `sync:`, `--watch`, build-context caching — and knowing the
 workflow makes it much easier to judge a proposal.
 
 Some things are deliberate non-goals; check [Concepts](Concepts#design-stance) first:

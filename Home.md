@@ -17,7 +17,7 @@ don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
 - [Getting Started](Getting-Started) — install through your first `wip up`
 - [Choosing a Mode](Choosing-a-Mode) — the one decision you have to make before writing `wip.yml`
 - [Concepts](Concepts) — what `wip` is, the three modes, and the design stance behind them
-- [Glossary](Glossary) — primary container, sidecar, interaction, sync volume, shadow context
+- [Glossary](Glossary) — primary container, sidecar, interaction, sync volume, build-context cache
 
 ## The three modes
 

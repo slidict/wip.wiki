@@ -23,10 +23,9 @@ services:
       dockerfile: Dockerfile.dev
       args:
         RUBY_VERSION: "3.4"
-      shadow_context: /mnt/c/Users/me/AppData/Local/wip/build-contexts
 ```
 
-Only those four keys are supported. Anything else:
+Only those three keys are supported. Anything else:
 
 ```
 compose.yml: services.app.build has unsupported key(s): target, cache_from
@@ -40,7 +39,7 @@ compose.yml: services.app.build has unsupported key(s): target, cache_from
   wherever `wip` was invoked from. It defaults to `.`.
 - **`dockerfile`** stays relative to `context`, and is passed through as `-f`. It is deliberately
   *not* resolved against the context, so `-f` still finds it after wip changes into a staged or
-  shadowed copy of that context.
+  cached copy of that context.
 
 ## Tagging
 
@@ -67,7 +66,6 @@ At the start of `wip up`, **before** the network is created and any container is
 ```console
 $ wip up -d
 wip: building service 'app' (tag: myapp:dev) from /home/me/app
-wip: staging build context (/home/me/app)
 wip: copying build context files: 812/812
 ```
 
@@ -97,8 +95,8 @@ isn't supported.
 Each service's build context goes through the same staging path `wip build` uses:
 
 - its own `.dockerignore`, read from the context root — see [Dockerignore](Dockerignore)
-- an optional persistent Windows-side shadow copy via `shadow_context:` — see
-  [Shadow Build Context](Shadow-Build-Context)
+- the automatic Windows-side cache when the context is on the WSL filesystem — see
+  [Build Context Caching](Shadow-Build-Context)
 - progress reporting while files are copied
 
 The build then runs from **inside** the staged directory with `.` as the context, because
@@ -115,7 +113,6 @@ services:
       dockerfile: Dockerfile.dev
       args:
         RUBY_VERSION: "3.4"
-      shadow_context: /mnt/c/Users/me/AppData/Local/wip/build-contexts
     image: myapp:dev
     working_dir: /app
     ports:
@@ -145,5 +142,5 @@ wip up -d      # builds myapp:dev, creates network myapp, starts db, then app
 
 - [Compose File Support](Compose-File-Support)
 - [Dockerignore](Dockerignore)
-- [Shadow Build Context](Shadow-Build-Context)
+- [Build Context Caching](Shadow-Build-Context)
 - [wip up](wip-up)

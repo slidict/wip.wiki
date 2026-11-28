@@ -96,4 +96,4 @@ detail: [Architecture](Architecture).
 ## Glossary
 
 Terms used throughout this wiki are defined once on [Glossary](Glossary) — primary container,
-sidecar, interaction, sync volume, shadow context, and WSLC's container states.
+sidecar, interaction, sync volume, build-context cache, and WSLC's container states.

@@ -42,7 +42,7 @@ services:
 | Key | Support |
 |---|---|
 | `image` | full |
-| `build` | string, or `{context, dockerfile, args, shadow_context}` — see [Compose Build](Compose-Build) |
+| `build` | string, or `{context, dockerfile, args}` — see [Compose Build](Compose-Build) |
 | `command` | shell form (`"bin/rails s"`) or exec form (`["bin/rails", "s"]`) |
 | `environment` | mapping, or `KEY=VALUE` array. No host pass-through (a null value / bare `KEY` is an error) |
 | `ports` | **short syntax only** (`"3000:3000"`) |

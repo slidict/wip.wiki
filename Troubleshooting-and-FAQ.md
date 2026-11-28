@@ -38,7 +38,7 @@ See [Debug Output](Debug-Output).
 | Symptom | Where to look |
 |---|---|
 | Boot takes minutes; CPU/memory/IO all idle | [Fixing a Slow Boot](Fixing-a-Slow-Boot) |
-| Every build re-sends the whole source tree | [Shadow Build Context](Shadow-Build-Context), [Dockerignore](Dockerignore) |
+| Every build copies far too many files | [Dockerignore](Dockerignore), [Build Context Caching](Shadow-Build-Context) |
 | The app can't resolve `db` / `redis` by hostname | [Networking](Networking) |
 | A new `ports:` / `volumes:` / `env:` entry has no effect | `wip down && wip up -d` — see [wip down](wip-down) |
 | Files the container writes keep disappearing | [Source Sync](Source-Sync) — one-way mirror with `--delete` |

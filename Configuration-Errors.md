@@ -47,7 +47,6 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `commands must be a mapping` | The block is a list or scalar. |
 | `commands.rspec must be a mapping` | An entry is a scalar. |
 | `Invalid command type for migrate: exectue` | `type:` must be `exec`, `run`, or `build`. |
-| `commands.build.shadow_context must be a non-empty path for a build command` | `shadow_context` on a non-build command, or empty. See [Shadow Build Context](Shadow-Build-Context). |
 | `Unknown command: nope` | `wip nope` with no matching interaction. See [wip dispatch](wip-dispatch). |
 | `Build image/tag must not be empty` | A build command with neither `tag` nor an inherited `image`. |
 | `commands.migrate: type 'run' is not supported in compose mode (use \`wslc-compose build\`/\`up --build\` directly)` | Only `type: exec` works under `mode: compose`. |
@@ -76,7 +75,7 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `compose.yml: services.app has unsupported key(s): healthcheck, deploy` | Outside the supported subset. See [Compose File Support](Compose-File-Support). |
 | `compose.yml: services.app must set image or build` | One is required. |
 | `compose.yml: services.app.build must be a string or mapping` | `build:` is a list. |
-| `compose.yml: services.app.build has unsupported key(s): target` | Only `context`, `dockerfile`, `args`, `shadow_context`. See [Compose Build](Compose-Build). |
+| `compose.yml: services.app.build has unsupported key(s): target` | Only `context`, `dockerfile`, `args`. See [Compose Build](Compose-Build). |
 | `compose.yml: services.app.ports must be an array` | Scalar `ports:`. |
 | `compose.yml: services.app.volumes only supports short syntax ("host:container"), not long-syntax mappings` | Rewrite as strings. |
 | `compose.yml: services.app.profiles must be an array of strings` | Malformed `profiles:`. |
@@ -112,7 +111,8 @@ wip config      # or wip doctor, which reports them as [FAIL]
 
 | Message | Cause |
 |---|---|
-| `shadow_context (/path) must not be inside the build context (/path)` | The shadow would copy itself recursively. See [Shadow Build Context](Shadow-Build-Context). |
+| `commands.build.shadow_context is no longer supported — the build context is always staged to a local cache now, so remove the key` | A v1 `shadow_context:` key on any `commands:`/`interaction:` entry. Delete it; caching is automatic. See [Build Context Caching](Shadow-Build-Context). |
+| `compose.yml: services.app.build has unsupported key(s): shadow_context` | The same v1 key under a compose-native `build:`. Delete it. |
 
 ## Runtime restrictions
 
