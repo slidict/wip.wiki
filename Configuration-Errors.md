@@ -143,8 +143,7 @@ wip config      # or wip doctor, which reports them as [FAIL]
 
 | Message | Cause |
 |---|---|
-| `` `wip logs` is only available in compose mode `` | Not available under `mode: container`. See [wip logs](wip-logs). |
-| `` `wip logs` under mode: compose-native takes at most one SERVICE … `` | Pass one, or none. |
+| `` `wip logs` outside mode: compose takes at most one SERVICE … `` | `wslc` follows one container at a time. Pass one, or none for the primary container. See [wip logs](wip-logs). |
 | `` `wip up --watch` is not supported under mode: compose … `` | See [Restart Policies](Restart-Policies). |
 | `--interval must be a positive number` | On `wip up --watch` or `wip sync --watch`. |
 

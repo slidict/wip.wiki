@@ -2,6 +2,7 @@
 
 **Introduction**
 - [Getting Started](Getting-Started)
+- [Running from a WSL2 Shell](Running-from-a-WSL2-Shell)
 - [Choosing a Mode](Choosing-a-Mode)
 - [Concepts](Concepts)
 - [Glossary](Glossary)

@@ -8,8 +8,8 @@ Start here when something failed. Each error has its own page with cause, fix, a
 wip doctor
 ```
 
-It checks WSL2, Windows interop, the `wslc` binary, your configuration, the compose file, and the
-sync source in one pass. See [wip doctor](wip-doctor) for what every line means.
+It checks WSL2, the display language, your configuration, the `wslc` binary, where the project
+lives, the compose file, the sync source, Git, and the local AI server in one pass. See [wip doctor](wip-doctor) for what every line means.
 
 Then, if a specific command is failing:
 
@@ -31,7 +31,7 @@ See [Debug Output](Debug-Output).
 | `wip.yml was not found (searched from … to the filesystem root)` | [Config File Discovery](Config-File-Discovery) |
 | Anything mentioning a `wip.yml` / `compose.yml` key | [Configuration Errors](Configuration-Errors) |
 | `Unknown command: NAME` | [wip dispatch](wip-dispatch) |
-| `` `wip logs` is only available in compose mode `` | [wip logs](wip-logs) |
+| `` `wip logs` outside mode: compose takes at most one SERVICE `` | [wip logs](wip-logs) |
 
 ## By symptom
 
@@ -52,27 +52,28 @@ See [Debug Output](Debug-Output).
 
 ## Environment problems
 
-### `[FAIL] Not running on WSL2`
+### `[FAIL] WSL2 is not available`
 
-wip couldn't find WSL2 markers in `/proc/version` (or, on native Windows, `wsl.exe --status`
-failed). Check your distro is WSL2, not WSL1:
+wip looks for `wsl.exe` in `System32`, `Program Files\WSL`, the Store package and the app
+execution alias (never `PATH`), runs `wsl.exe --status`, and got no `wsl.exe` or a non-zero exit. A zero exit means WSL is installed; it does not
+prove your distro is WSL2, so check both from PowerShell:
 
 ```powershell
+wsl --status
 wsl -l -v
 wsl --set-version <distro> 2
 ```
 
-### `[FAIL] Windows executable interoperability is disabled`
+### `[FAIL] Project is on the WSL filesystem (…)`
 
-WSL can't launch `wslc.exe` at all. Usually `/etc/wsl.conf`:
+`wip.yml` sits under `\\wsl.localhost\…` or `\\wsl$\…`. Move the project onto a Windows drive —
+see [Running from a WSL2 Shell](Running-from-a-WSL2-Shell).
 
-```ini
-[interop]
-enabled = true
-appendWindowsPath = true
-```
+### `[OK] Display language: not English (…)`
 
-Then `wsl --shutdown` from Windows and reopen the shell.
+Informational, never a warning or failure. Windows' UI language is not English, so raw output
+from `wslc`, `docker` or `rsync` quoted in wip's messages may be in another language. Mention it
+when you [report an issue](Reporting-Issues).
 
 ## Questions rather than errors
 

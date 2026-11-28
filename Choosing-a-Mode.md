@@ -46,7 +46,7 @@ Do you already have a compose.yml?
 | External binary required | no | no | yes (`compose.command`) |
 | Names the app | `container:` | `compose.service` | `compose.service` |
 | `wip run` | real `wslc run --rm` | real `wslc run --rm` | falls back to `exec` |
-| `wip logs` | not available | one service at a time | full compose `logs` |
+| `wip logs` | one container at a time | one service at a time | full compose `logs` |
 | `wip up --watch` | yes | yes | no |
 | `interaction.type: run` / `build` | yes | yes | no (exec only) |
 | `sync.mode` default | `exec` | `exec` | `run` (and `exec` is rejected) |

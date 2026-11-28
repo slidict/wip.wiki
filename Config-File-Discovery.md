@@ -109,15 +109,33 @@ Checked:
   wslc.exe
   wslc
 
-Install or update the WSL container tooling, then run:
+Install or update the WSL container tooling with:
+
+  wsl --update
+
+If Microsoft Store updates are unavailable, download the stable release from GitHub:
+
+  wsl --update --web-download
+
+WSLC is generally available in WSL 3.0.1 and later. Check your version with:
+
+  wsl --version
+
+Then run:
 
   wip doctor
 ```
 
 See [WSLC Not Found](WSLC-Not-Found).
 
-Note that `wip version` swallows this error — it still prints wip's own version when `wslc` is
-missing. Every other command fails.
+Not every command needs `wslc`:
+
+| Command | Without `wslc` |
+|---|---|
+| `init`, `config`, `help`, `manual` | work normally — they never look for it |
+| `doctor` | keeps going and reports this as a `[FAIL]` line (the `wslc` check runs once `wip.yml` loads) |
+| `version` | prints wip's own version and skips the `wslc` one |
+| everything else | fails with the message above |
 
 ## Related
 

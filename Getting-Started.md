@@ -24,9 +24,9 @@ wslc.exe version || wslc version
 
 `wip` looks for the binary in this order when `wslc.command` is left at `auto`:
 
-1. `wslc.exe` (on `PATH`)
-2. `wslc` (on `PATH`)
-3. `/mnt/c/Windows/System32/wslc.exe`
+1. `wslc.exe` in the Windows `System32` directory
+2. `wslc.exe` (on `PATH`)
+3. `wslc` (on `PATH`)
 
 If none of those exist, see [WSLC Not Found](WSLC-Not-Found).
 
@@ -96,8 +96,8 @@ fill in:
 wip doctor
 ```
 
-Every check prints `[OK]`, `[WARN]`, or `[FAIL]`. Warnings alone still exit `0`; a WSL2, interop,
-WSLC, config, or sync failure exits `1`. See [wip doctor](wip-doctor) for what each line means.
+Every check prints `[OK]`, `[WARN]`, or `[FAIL]`. Warnings alone still exit `0`; any `[FAIL]`
+exits `1`. See [wip doctor](wip-doctor) for what each line means.
 
 ## First boot
 

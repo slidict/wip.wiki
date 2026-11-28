@@ -65,7 +65,7 @@ A small Express app with a `package.json` and a one-line `README.md`, no `wip.ym
 $ wip doctor --url http://localhost:1234/v1
 [OK] WSL2 is available
 [OK] Architecture: linux/amd64
-[FAIL] wip.yml was not found (searched from /home/me/notes-api to the filesystem root)
+[FAIL] wip.yml was not found (searched from C:\src\notes-api to the filesystem root)
 [OK] Git is available
 [OK] Local AI server at 'http://localhost:1234/v1' is available (model: openai/gpt-oss-20b)
 ```
@@ -78,7 +78,7 @@ Describe the development environment wip should run, then press Enter twice
 (once after your text, once more on a blank line) to finish:
 Node.js/Express app with Redis, listening on port 3000
 
-wip: analyzing /home/me/notes-api
+wip: analyzing C:\src\notes-api
 wip: sending 2 selected project files to openai/gpt-oss-20b at http://localhost:1234/v1
 version: 1
 mode: container
@@ -104,7 +104,7 @@ dependencies:
       - "6379:6379"
 
 Save this wip.yml? [y/N] y
-wip: wrote /home/me/notes-api/wip.yml
+wip: wrote C:\src\notes-api\wip.yml
 ```
 
 Two things worth noticing:

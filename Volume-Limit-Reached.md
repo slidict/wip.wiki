@@ -56,6 +56,9 @@ wslc container stop <name>      # anything else
 wslc system session terminate
 ```
 
+Or do steps 2 and 3 for this project in one go: `wip down --terminate-session` removes the
+project's containers, then terminates the session. See [wip down](wip-down).
+
 **4. Retry:**
 
 ```bash

@@ -24,8 +24,9 @@ genuinely doing work.
 ## The cause
 
 WSLC containers run in their own VM. A bind-mounted host directory (`.:/app`) is always shared in
-over virtiofs — **even when the host path is already on WSL's native filesystem**. Every file
-operation is a round trip across that boundary.
+over virtiofs, so every file operation is a round trip across that boundary. Keep the project on a
+Windows drive (`C:\src\myproject`): a project on the WSL filesystem mounts as an empty directory — see
+[Running from a WSL2 Shell](Running-from-a-WSL2-Shell).
 
 Frameworks that scan large directory trees at startup make an enormous number of tiny
 `stat`/`open` calls:

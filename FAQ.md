@@ -112,9 +112,9 @@ inside the container that needs to see changes on its own.
 Built-ins always win. Use `wip dispatch <name>`, or rename your entry. See
 [wip dispatch](wip-dispatch).
 
-**Why doesn't `wip logs` work?**
-It's compose-modes-only. Under `mode: container`, use `wslc logs -f <name>` directly. See
-[wip logs](wip-logs).
+**Why does `wip logs` take only one service?**
+Outside `mode: compose`, wip runs `wslc logs`, which follows one container at a time. Pass one
+name, or none for the primary container. See [wip logs](wip-logs).
 
 **Why did `wip run` say it's exec'ing instead?**
 `mode: compose`'s vocabulary is exec-only, so `run` falls back. `compose-native` and `container`

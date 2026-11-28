@@ -76,9 +76,9 @@ The primary container can't hold an attached TTY while the loop polls on the sam
 always runs detached under `--watch`. To see its output:
 
 ```bash
-# terminal 2 — compose modes only
+# terminal 2
 wip logs -f
-# or, any mode
+# or, directly
 wslc logs -f app
 ```
 
