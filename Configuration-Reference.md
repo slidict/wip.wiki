@@ -7,7 +7,7 @@ top-level keys that don't warrant one.
 
 | Key | Modes | Default | Meaning |
 |---|---|---|---|
-| `version:` | all | `1` | Config schema version. Only `1` is supported; anything else is a `ConfigError`. |
+| `version:` | all | `1` | Config schema version. Only `1` is supported; anything else is a `ConfigException`. |
 | `mode:` | all | `container` | `container` / `compose` / `compose-native`. See [Choosing a Mode](Choosing-a-Mode). |
 | `wslc:` | all | `{command: auto}` | Which `wslc` binary to shell out to. See [Config File Discovery](Config-File-Discovery). |
 | `container:` | container | *(none)* | Which `dependencies:` entry is primary. Required once `dependencies:` has entries. See [Dependencies](Dependencies). |
@@ -73,7 +73,7 @@ top-level keys that don't warrant one.
 | `sync.mode: exec` | yes (default) | yes (default) | rejected |
 | `sync.image` / `sync.build` | optional | optional | one required |
 
-Every rejection above is a load-time `ConfigError` — see [Configuration Errors](Configuration-Errors)
+Every rejection above is a load-time `ConfigException` — see [Configuration Errors](Configuration-Errors)
 for the exact messages.
 
 ## Seeing the effective config

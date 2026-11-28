@@ -28,9 +28,9 @@ referencing v1:
 - [Testing and Linting](Testing-and-Linting) — v1's RSpec/RuboCop suite
 - [Release Process](Release-Process) — how a v1 gem release was cut
 
-Everything else in this wiki — modes, `wip.yml` keys, commands, guides, troubleshooting —
-describes user-facing behavior that applies to both v1 and v2 unless a page says otherwise. Only
-wip's own implementation language and install method changed at v2.
+The current command and configuration pages describe v2. For changes you may notice after
+upgrading, see [TTY Allocation](TTY-Allocation), [Build Context Caching](Shadow-Build-Context),
+and [Debug Output](Debug-Output).
 
 ## Related
 

@@ -42,7 +42,7 @@ wslc network remove app-tier
 
 ## Compose-native mode: derived from `compose.project`
 
-There is no `network:` key here — setting one alongside `compose:` is a `ConfigError`. Instead wip
+There is no `network:` key here — setting one alongside `compose:` is a `ConfigException`. Instead wip
 creates one project network for every service, named:
 
 1. `compose.project`, if set

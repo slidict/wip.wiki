@@ -1,7 +1,7 @@
 # Configuration Errors
 
-Every configuration problem raises a `ConfigError` **at load time**, before any container is
-created, and names the offending key. This page catalogs them.
+wip reports invalid configuration and invalid command options as `ConfigException` messages.
+Many checks run when the configuration loads. Some run when a command needs the setting.
 
 Reproduce any of these quickly with:
 
@@ -14,7 +14,7 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | Message | Cause |
 |---|---|
 | `wip.yml was not found (searched from … to the filesystem root)` | No `wip.yml` in the current directory or any ancestor. Use `--config PATH`. See [Config File Discovery](Config-File-Discovery). |
-| `Could not parse /path/wip.yml: …` | Invalid YAML. Note aliases are **disabled** in `wip.yml` — an anchor/merge key fails here. |
+| `Could not parse /path/wip.yml: …` | Invalid YAML. Note aliases are **disabled** in `wip.yml` — a merge using an alias fails here. |
 | `Unsupported configuration version: 2` | Only `version: 1` exists. |
 
 ## Mode
@@ -147,15 +147,16 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `` `wip up --watch` is not supported under mode: compose … `` | See [Restart Policies](Restart-Policies). |
 | `--interval must be a positive number` | On `wip up --watch` or `wip sync --watch`. |
 
-## Not a ConfigError
+## Other wip errors
 
-These use the plain `Error` class instead, but read the same way:
+The first two errors below use `WipException`. Binary lookup failures use its subclass
+`CommandNotFoundException`.
 
 | Message | Cause |
 |---|---|
 | `/path/wip.yml already exists (use --force to overwrite)` | [wip init](wip-init) protecting your file. |
 | `unknown --template "python" (valid: rails, node, rust, csharp)` | [wip init](wip-init). |
-| `WSLC was not found. Checked: …` | `CommandNotFoundError` — see [WSLC Not Found](WSLC-Not-Found). |
+| `WSLC was not found. Checked: …` | `CommandNotFoundException` — see [WSLC Not Found](WSLC-Not-Found). |
 
 ## Related
 

@@ -26,7 +26,7 @@ wip exits with the child's exit code, so a failing test suite fails the step:
 | Code | Meaning |
 |---|---|
 | `0` | success |
-| `1` | wip-level failure (`ConfigError`, `wip doctor` found a `[FAIL]`) |
+| `1` | wip-level failure (`ConfigException`, `wip doctor` found a `[FAIL]`) |
 | `127` | the resolved binary couldn't be executed |
 | `130` | interrupted |
 | `128 + N` | killed by signal `N` |

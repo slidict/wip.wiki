@@ -57,7 +57,7 @@ Find command syntax, options, and behavior by mode.
 | Code | Meaning |
 |---|---|
 | `0` | success |
-| `1` | a wip-level failure (`ConfigError`, `wip doctor` found a `[FAIL]`) |
+| `1` | a wip-level failure (`ConfigException`, `wip doctor` found a `[FAIL]`) |
 | `127` | the resolved binary couldn't be executed |
 | `130` | interrupted (`Ctrl-C`) |
 | `128 + N` | the child was killed by signal `N` |

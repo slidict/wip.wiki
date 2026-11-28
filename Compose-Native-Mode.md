@@ -22,7 +22,7 @@ compose:
                     # (defaults to the wip.yml directory's name)
 ```
 
-There is no `compose.command` here — naming one is a `ConfigError`, since there's no external
+There is no `compose.command` here — naming one is a `ConfigException`, since there's no external
 binary involved. There is also no top-level `container:`; `compose.service` already names it.
 `compose:` stays mutually exclusive with `dependencies:` and `network:`.
 

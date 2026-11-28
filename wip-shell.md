@@ -59,19 +59,10 @@ wip run bash
 
 ## Interactive behavior
 
-The shell runs behind a pseudo-terminal, which is what makes job control, `Ctrl-C`, editors, and
-pagers work correctly. wip also keeps the pty sized to your real terminal and re-syncs on resize,
-so full-screen programs (`less`, `vim`, `htop`) render properly when you resize the window.
+When the shell uses a terminal, the child inherits wip’s console streams. WSLC or the Compose
+tool handles terminal behavior and resizing. Error hints require captured output.
 
-wip's own terminal is switched to raw mode for the duration, so only the pty's line discipline
-echoes your input — otherwise every keystroke would appear twice.
-
-In the legacy v1 Ruby implementation, native Windows had no `openpty`, so wip fell back to letting
-the child inherit its real stdio instead — everything still worked, wip just couldn't observe the
-output, so error hints weren't generated on that path. (Not yet reconfirmed against the current
-C# (v2) implementation; see [Ruby Implementation](Ruby-Implementation).)
-
-If stdin or stdout isn't a real TTY (piped, redirected, CI), no TTY is allocated at all. See
+Redirecting standard input or output disables terminal allocation for the default shell. See
 [TTY Allocation](TTY-Allocation).
 
 ## Under compose mode

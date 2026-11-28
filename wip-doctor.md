@@ -82,7 +82,7 @@ WSLC, Docker, and rsync may appear in another language.
 [FAIL] compose.service 'app' has no matching service in compose.yml
 ```
 
-Any `ConfigError` surfaces here as a `[FAIL]` with the exact message, and the remaining
+Any `ConfigException` surfaces here as a `[FAIL]` with the exact message, and the remaining
 config-dependent checks are skipped. Catalog: [Configuration Errors](Configuration-Errors).
 
 ### 5. WSLC binary

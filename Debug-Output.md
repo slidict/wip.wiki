@@ -48,38 +48,17 @@ If the `+` line appears instantly and you still wait two minutes, the time is no
 
 ## Resource snapshots
 
-While a step is still running, wip prints a host snapshot every 5 seconds:
+While a step is still running, wip takes a host snapshot every 5 seconds:
 
 ```console
-wip: [debug] still running (load 3.42 2.10 1.05 | mem 6.1G/15.6G | io read 12000KB/s write 400KB/s | top: wslc.exe(8842) cpu 61.0%/mem 3.2%, ruby(9001) cpu 4.0%/mem 1.1%): running: wslc.exe exec …
+wip: [debug] still running (mem 6.1G/15.6G | top: wslc(8842) mem 580MB, wip(9001) mem 72MB, pwsh(4001) mem 65MB): running: wslc.exe exec …
 ```
 
-| Field | Source | What it tells you |
-|---|---|---|
-| `load` | `/proc/loadavg` | 1/5/15-minute load average |
-| `mem` | `/proc/meminfo` | used / total, derived from `MemAvailable` |
-| `io` | `/proc/diskstats` | read/write KB/s since the previous snapshot |
-| `top` | `ps -eo pid,pcpu,pmem,comm` | the three highest-CPU processes |
+`mem` is used and total physical memory on Windows. `top` lists up to three host processes by
+working set, with their memory use in MB. A metric can show `n/a` if it is unavailable.
 
-Unavailable fields degrade to `n/a` rather than failing the command.
-
-### The diagnostic pattern that matters
-
-**Low CPU, low memory, low-ish IO, and nothing happening for minutes** is the signature of
-bind-mount overhead: a framework doing many small `stat`/`open` calls across virtiofs, each one a
-round trip. Almost no data moves, so nothing looks busy — but the process is blocked the whole
-time.
-
-That's not a broken app. It's [Fixing a Slow Boot](Fixing-a-Slow-Boot).
-
-Contrast:
-
-| Snapshot pattern | Likely cause |
-|---|---|
-| low CPU, low IO, long duration | bind-mount round trips → add `sync:` |
-| high `io read` sustained | pulling an image, or a genuinely large copy |
-| high CPU on `wslc.exe` | the VM is doing real work — probably fine |
-| high memory near total | the host is swapping |
+Use the step timing to locate delays. The snapshot measures memory only, so diagnosing CPU
+load, disk activity, or slow bind mounts requires other evidence. See [Fixing a Slow Boot](Fixing-a-Slow-Boot).
 
 ## Where snapshots go
 
@@ -91,15 +70,15 @@ By default, wip decides based on whether the command owns your terminal:
 | Non-interactive | inline on stderr |
 
 ```console
-wip: [debug] command owns the terminal; streaming resource snapshots to /tmp/wip-debug-20260810.log
+wip: [debug] command owns the terminal; streaming resource snapshots to <temporary directory>/wip-debug-<random>.log
 ```
 
-Interactive children control the terminal in raw mode; writing snapshots into it would garble both
-outputs. Override with `--debug-log`:
+wip uses the OS temporary directory selected by `Path.GetTempPath()`. Writing snapshots to a
+file keeps them out of the interactive output. Override the destination with `--debug-log`:
 
 ```bash
 wip rails c --debug --debug-log=-                     # force inline
-wip rspec --debug --debug-log=/tmp/wip-debug.log      # force to a file
+wip rspec --debug --debug-log=./wip-debug.log      # force to a file
 ```
 
 The file is opened in append mode, so repeated runs accumulate. See
@@ -117,8 +96,8 @@ recognizes the failure:
 | `0x8007000e`, "too many mounted volumes" | [Volume Limit Reached](Volume-Limit-Reached) |
 | `rsync: not found` and variants | [rsync Not Found](rsync-Not-Found) |
 
-Note: hints require wip to be able to see the output. On native Windows, interactive commands
-inherit the real stdio directly, so wip can't observe them and no hint is generated on that path.
+Hints require captured output. Interactive children inherit the console and their output does
+not pass through wip.
 
 ## Related
 

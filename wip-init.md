@@ -113,7 +113,7 @@ compose:
 - **`compose.file` / `compose.project`** — auto-detected and directory-derived respectively; the
   comment shows what they'd resolve to.
 - **`network:` under compose-native** — it's derived from `compose.project`, and setting it
-  directly is a `ConfigError`.
+  directly is a `ConfigException`.
 
 ## After running it
 

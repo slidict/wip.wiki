@@ -76,9 +76,10 @@ Unlike Docker there is no separate `dead` state. Reference:
 A third-party binary that speaks Compose vocabulary against `wslc`. `mode: compose` bridges to one
 of these; wip doesn't bundle or favor any. See [Third Party Compose Tools](Third-Party-Compose-Tools).
 
-### `ConfigError`
+### `ConfigException`
 
-The error class raised for every configuration problem, at load time, naming the offending key.
+The error type for invalid configuration or command options. A check can run at load time or
+when a command uses the setting.
 Catalog: [Configuration Errors](Configuration-Errors).
 
 ### declared volume

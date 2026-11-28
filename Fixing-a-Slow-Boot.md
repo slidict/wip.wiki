@@ -5,21 +5,17 @@ looks completely hung, while the host shows almost no activity.
 
 ## Recognizing the symptom
 
-Run the slow command with `--debug`:
+Run the slow command with `--debug` and note how long it takes after wip launches WSLC:
 
 ```console
 $ wip rails c --debug
 wip: [debug] running: wslc.exe exec -it -w /app app bin/rails c
 + wslc.exe exec -it -w /app app bin/rails c
-wip: [debug] still running (load 0.31 0.22 0.18 | mem 3.1G/15.6G | io read 40KB/s write 0KB/s | top: wslc.exe(8842) cpu 2.1%/mem 0.9%): running: …
-wip: [debug] still running (load 0.29 0.24 0.19 | mem 3.1G/15.6G | io read 36KB/s write 0KB/s | top: …): running: …
 ```
 
-The tell: **low CPU, low memory, low IO, and nothing happening for minutes.** Almost no data is
-moving, so nothing looks busy — but the process is blocked the entire time.
-
-If instead you see sustained high `io read` or high CPU, this isn't your problem — something is
-genuinely doing work.
+Interactive resource snapshots go to the log file whose path wip prints. The snapshots show
+memory use and the largest processes by working set. To check for bind-mount overhead, compare
+startup time before and after moving the source into a volume.
 
 ## The cause
 

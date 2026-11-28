@@ -4,7 +4,7 @@
 pull access denied for example/private-image, repository does not exist or may require 'docker login'
 ```
 
-wip recognizes this class of failure and prints:
+For a failed non-interactive command, wip can recognize this output and print:
 
 ```
 The container registry rejected the request.
@@ -16,7 +16,8 @@ Try logging in with:
 
 ## What triggers the hint
 
-Any of these in the failed command's output, case-insensitively:
+wip checks captured output case-insensitively. Interactive commands write directly to the
+console and cannot trigger these hints. The recognized phrases are:
 
 - `pull access denied`
 - `insufficient_scope`

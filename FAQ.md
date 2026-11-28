@@ -48,7 +48,7 @@ See [Dependencies](Dependencies).
 
 **Do I need to rename `interaction:` when migrating from dip?**
 No. `interaction:` is wip's primary spelling too. `commands:` is an accepted alias, but declaring
-both in one file is a `ConfigError`. See [Migrating from dip](Migrating-from-dip).
+both in one file is a `ConfigException`. See [Migrating from dip](Migrating-from-dip).
 
 **Why does `wip config` print `commands:` when I wrote `interaction:`?**
 They're two names for one feature, and the effective-config output normalizes to `commands:`.

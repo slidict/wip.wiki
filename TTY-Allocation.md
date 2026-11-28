@@ -15,7 +15,7 @@ All three must hold. Any one of them false means no `-it`.
 |---|---|
 | **Config** | `interactive:` on the interaction, or on the `dependencies:` entry |
 | **CLI** | `--no-interactive` on `exec` / `run` (interactive is the default flag value) |
-| **Reality** | both `$stdin` and `$stdout` report as TTYs |
+| **Reality** | neither standard input nor standard output is redirected |
 
 ## Defaults
 
@@ -64,22 +64,11 @@ service want different answers — not a fixed property of a service. See
 
 ## What "interactive" changes mechanically
 
-When a TTY is allocated, wip runs the child behind a **pseudo-terminal** rather than piping its
-streams:
+An interactive child inherits wip’s console streams. WSLC or the Compose tool handles terminal
+behavior and resizing. wip cannot inspect inherited output to generate error hints.
 
-- the child gets a genuine controlling terminal: job control, `Ctrl-C` → `SIGINT`, `isatty()`-gated
-  colored output all work
-- output still routes through wip first, so error hints can be generated — inherited file
-  descriptors would bypass wip entirely
-- wip's own terminal switches to raw mode so only the pty echoes your keystrokes
-- the pty is sized to your terminal and re-synced on `SIGWINCH`, so `less` / `vim` / `htop` render
-  correctly across a window resize
-
-Without a TTY, streams are piped and pumped, which closes the child's stdin immediately — fine for
-`rspec`, fatal for `rails console`.
-
-On native Windows there's no `openpty`, so wip lets the child inherit its real stdio instead.
-Everything still works; wip just can't observe the output, so no error hints on that path.
+On the captured path, wip closes the child’s standard input and reads its output. If the command
+fails, wip can use that output to display an error hint.
 
 ## Under compose mode
 

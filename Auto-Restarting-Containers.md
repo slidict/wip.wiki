@@ -114,22 +114,22 @@ Use your compose tool's own restart handling. See [Compose Mode](Compose-Mode).
 
 ## When it isn't restarting anything
 
-Run the loop with `--debug` — wip logs the raw `wslc list` entry it read for each dependency:
+Run the loop with `--debug` to see the raw JSON from `wslc list`. WSLC 2.9.10 introduced
+`Names` and string states:
 
 ```console
 $ wip up --watch --debug
-wip: [debug] 'worker': {"Name"=>"worker", "State"=>3, …}
+wip: [debug] 'worker': {"Names":"worker","State":"exited"}
 ```
 
-Compare `State` against the enum: `0` invalid, `1` created, `2` running, `3` exited, `4` deleted.
-Only `3` triggers a restart.
+Only `exited` triggers a restart. wip also accepts the older numeric value `3`.
 
 Checklist:
 
 1. Is `restart:` an exact match for `always` / `unless-stopped` / `on-failure[:N]`? Typos are
    silently inert.
 2. Did you quote `restart: "no"` when you meant something else? Unquoted `no` is a YAML boolean.
-3. Is the container actually `exited` (`3`), or `deleted` (`4`)?
+3. Does WSLC report `exited`? A `deleted` container needs a fresh `wip up`.
 4. Is the loop still running? It's a foreground process.
 
 ## Should you use this?

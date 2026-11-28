@@ -25,8 +25,8 @@ wip --config /path/to/wip.yml up
 wip up --config /path/to/wip.yml
 ```
 
-Both spellings work — wip pulls leading global switches off the front of `ARGV` and reinserts them
-after the command name. See [Global Options](Global-Options).
+Global options such as `--config` can appear before or after the command. See
+[Global Options](Global-Options).
 
 The path is expanded against the current directory. `wip init --config PATH` writes there too.
 
@@ -56,15 +56,18 @@ Unsupported configuration version: 2
 
 ## YAML parsing rules
 
-`wip.yml` is parsed with a safe loader: **no** custom Ruby classes and **no** YAML aliases. An
-anchor/alias in `wip.yml` (`<<: *defaults`) is a parse error:
+The loader rejects YAML aliases in `wip.yml`. For example, a merge using `<<: *defaults` fails:
 
 ```
-Could not parse /path/wip.yml: Unknown alias: defaults
+Could not parse /path/wip.yml: YAML aliases are not allowed (found *defaults)
 ```
 
 `compose.yml`, by contrast, *is* parsed with aliases enabled, because merge keys are common and
 long-standing in real compose files. See [Compose File Support](Compose-File-Support).
+
+An empty `wip.yml` is treated as an empty mapping, so defaults apply. Commands that need a
+container or other settings still require those settings. The loader limits document size and
+complexity. See [Configuration Errors](Configuration-Errors#file-and-version).
 
 Mapping keys are stringified throughout, so `env: {PORT: 3000}` and `env: {"PORT": "3000"}` are
 equivalent — and every `env` value is converted to a string.

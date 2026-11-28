@@ -17,7 +17,7 @@ commands:         # accepted alias
     command: bundle exec rspec
 ```
 
-Pick one. Declaring both in the same file is a `ConfigError`:
+Pick one. Declaring both in the same file is a `ConfigException`:
 
 ```
 commands is mutually exclusive with interaction — pick one
@@ -107,7 +107,7 @@ wslc build -t TAG [extra args…] CONTEXT
 ```
 
 An entry named `build` defaults to `type: build` even without the key. `tag` falls back to the
-inherited `image`; an empty one is a `ConfigError`. Arguments you pass on the command line become
+inherited `image`; an empty one is a `ConfigException`. Arguments you pass on the command line become
 extra `wslc build` flags. See [wip build](wip-build), [Dockerignore](Dockerignore), and
 [Build Context Caching](Shadow-Build-Context).
 

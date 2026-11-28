@@ -72,7 +72,7 @@ Each tick, for every dependency (the primary container included):
 
 1. read its `restart:` — skip unless it's one of the restarting values
 2. probe its current state via `wslc list --all --filter name=… --format json`
-3. if `State` is `3` (exited), run `wslc start <name>`
+3. if the container state is `exited`, run `wslc start <name>`
 
 ```console
 wip: 'worker' has exited, restarting it (restart: on-failure:3)
@@ -108,21 +108,21 @@ These follow directly from polling, and are worth knowing before you rely on it:
   service list in that mode, so there is nothing to poll)
   ```
   Use whatever restart support your compose tool offers.
-- **`deleted` is not `exited`.** A removed container (state `4`) needs a fresh `wip up` to be
+- **`deleted` is not `exited`.** A removed container needs a fresh `wip up` to be
   recreated; `--watch` will never bring it back.
 
 ## Debugging "it never restarts"
 
-Run the loop with `--debug`. wip logs the raw `wslc list` entry it read for each dependency, so you
-can compare the reported `State` against the enum:
+Run the loop with `--debug` to see the raw JSON from `wslc list`. WSLC 2.9.10 introduced
+`Names` and string states:
 
 ```console
 $ wip up --watch --debug
-wip: [debug] 'worker': {"Name"=>"worker", "State"=>3, …}
+wip: [debug] 'worker': {"Names":"worker","State":"exited"}
 ```
 
-`0` invalid, `1` created, `2` running, `3` exited, `4` deleted — see
-[Glossary](Glossary#wslccontainerstate).
+wip also reads numeric states from older WSLC output. Only `exited` (formerly `3`) triggers
+a restart.
 
 ## Related
 

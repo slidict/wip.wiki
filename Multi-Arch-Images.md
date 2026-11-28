@@ -8,7 +8,8 @@ Fixing "the image doesn't run here" when your machine's CPU architecture doesn't
 no matching manifest for linux/arm64 in the manifest list entries
 ```
 
-wip detects this and prints a hint automatically:
+wip can print this hint when a non-interactive command fails and its captured output matches.
+Interactive commands write directly to the console.
 
 ```
 The image does not contain a manifest for the current CPU architecture.

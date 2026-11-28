@@ -30,7 +30,7 @@ compose:
 | `compose.project` | no | unset | passed as `-p` only when set |
 
 Auto-detection looks for, in order: `compose.yml`, `compose.yaml`, `docker-compose.yml`,
-`docker-compose.yaml`, next to `wip.yml`. None found is a `ConfigError`.
+`docker-compose.yaml`, next to `wip.yml`. None found is a `ConfigException`.
 
 `compose:` is mutually exclusive with `dependencies:` and `network:`.
 
@@ -62,7 +62,7 @@ subset of the Compose CLI vocabulary wip drives.
 
 - **No ephemeral `run`.** The exec-only vocabulary has no equivalent, so `wip run` execs into the
   already-running `compose.service` and warns that it did.
-- **No `type: run` / `type: build` interactions.** Both raise a `ConfigError` pointing you at your
+- **No `type: run` / `type: build` interactions.** Both raise a `ConfigException` pointing you at your
   compose tool's own `build` / `up --build`. Compose owns builds for its own services.
 - **No `wip up --watch`.** wip never parses a service list in this mode, so there's nothing to
   poll. Use whatever restart support your compose tool offers.

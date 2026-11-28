@@ -72,10 +72,10 @@ and [Continuous Sync](Continuous-Sync) (keep a second terminal open).
 
 ### Fail at load time, with the offending key named
 
-Configuration problems raise a `ConfigError` when `wip.yml` (and, under compose-native,
-`compose.yml`) is loaded — before any container is created — and the message names the key. The
-one deliberate exception is compose.yml's top-level sections (`networks:`, `volumes:`, `configs:`,
-`secrets:`), which belong to real Compose tools and are ignored rather than rejected. See
+wip validates configuration when it loads `wip.yml` and, in compose-native mode, `compose.yml`.
+Invalid settings can raise a `ConfigException` before any container is created. Some checks run
+only when a command uses the setting. wip ignores top-level Compose sections such as
+`networks:`, `volumes:`, `configs:`, and `secrets:`. See
 [Configuration Errors](Configuration-Errors).
 
 ## Layers inside wip

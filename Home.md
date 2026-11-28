@@ -32,7 +32,7 @@ don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
 - [Configuration Reference](Configuration-Reference) — every `wip.yml` key, one page per feature
 - [CLI Command Reference](CLI-Command-Reference) — every command, one page each
 - [Global Options](Global-Options) — `--config`, `--env-file`, `--debug`, `--debug-log`, `--quiet`
-- [Configuration Errors](Configuration-Errors) — every `ConfigError` and what triggers it
+- [Configuration Errors](Configuration-Errors) — every `ConfigException` and what triggers it
 - [Sandboxes](Sandboxes) — named sandbox containers and their declared storage
 
 ## Usage

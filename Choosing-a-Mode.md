@@ -60,7 +60,7 @@ that mode needs a `compose.command` only you can name. See [wip init](wip-init).
 
 ## Rules the loader enforces
 
-- `mode:` must be one of `container`, `compose`, `compose-native` — anything else is a `ConfigError`.
+- `mode:` must be one of `container`, `compose`, `compose-native` — anything else is a `ConfigException`.
 - `mode: compose` and `mode: compose-native` both require a `compose:` block.
 - A `compose:` block without one of those two modes is an error.
 - `compose:` is mutually exclusive with `dependencies:` and with `network:`.

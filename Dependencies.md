@@ -35,7 +35,7 @@ dependencies:
 
 | Key | Required | Default | Maps to | Notes |
 |---|---|---|---|---|
-| `image` | **yes** | — | the image argument | empty/missing is a `ConfigError` |
+| `image` | **yes** | — | the image argument | empty/missing is a `ConfigException` |
 | `command` | no | *(image default)* | trailing args | split with shell-word rules |
 | `workdir` | no | `nil` | `-w` | |
 | `user` | no | `nil` | `-u` | e.g. `"1000:1000"` |
