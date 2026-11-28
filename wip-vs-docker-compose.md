@@ -44,8 +44,8 @@ Where `compose-native` deliberately stops short:
 | `ports`, `volumes` | short syntax only |
 | `build` (context, dockerfile, args) | ✔ — see [Compose Build](Compose-Build) |
 | `depends_on` ordering | ✔ — see [Compose Depends On](Compose-Depends-On) |
-| `depends_on` health conditions | ✘ |
-| `healthcheck` | ✘ |
+| `depends_on` health conditions | ✔ (`service_healthy`; `service_completed_successfully` ✘) — see [Compose Depends On](Compose-Depends-On) |
+| `healthcheck` | ✔ (polled by `wip up`) — see [Healthchecks](Healthchecks) |
 | `restart` | stored; approximated by `--watch` |
 | `profiles` | parsed; gated services skipped — see [Compose Profiles](Compose-Profiles) |
 | `${VAR}` interpolation | ✔ — see [Compose Variable Interpolation](Compose-Variable-Interpolation) |
@@ -53,10 +53,10 @@ Where `compose-native` deliberately stops short:
 | `deploy` / scaling | ✘ |
 | `env_file` | ✘ (use `.env` next to `wip.yml`) |
 | `extends` | ✘ |
-| `entrypoint` | ✘ |
+| `entrypoint` | ✔ (shell or exec form; `""` or `[]` clears it) |
 | Top-level `networks:` / `volumes:` / `configs:` / `secrets:` | ignored (not rejected) |
 | Multi-service `logs` | one at a time |
-| `tty` / `stdin_open` / `networks` / `cap_add` per service | accepted and ignored |
+| `tty` / `stdin_open` / `networks` / `cap_add` / `dns` per service | accepted and ignored |
 
 Full detail: [Compose File Support](Compose-File-Support).
 

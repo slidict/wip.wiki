@@ -49,7 +49,7 @@ Sub-features with their own pages:
 
 | Command | Behavior |
 |---|---|
-| [`wip up`](wip-up) | build `build:` services → create network → start services in `depends_on` order → mirror source → start `compose.service` |
+| [`wip up`](wip-up) | build `build:` services → create network → start services in `depends_on` order (waiting for healthchecks) → mirror source → start `compose.service` |
 | [`wip stop`](wip-stop) / [`wip down`](wip-down) | `wslc stop` / `wslc remove -f` across every service |
 | [`wip exec`](wip-exec) | `wslc exec` into `compose.service` |
 | [`wip run`](wip-run) | real `wslc run --rm` — unlike `mode: compose`'s exec fallback |
@@ -67,12 +67,14 @@ wip converts each service into the same internal shape `dependencies:` produces:
 | `compose.service` | `container:` (the primary container) |
 | `image:` | the entry's `image` |
 | `build:` | built first, then used as the entry's image |
+| `entrypoint:` | `--entrypoint` (shell or exec form; `""` or `[]` clears the image entrypoint) |
 | `command:` | the entry's `command` (shell or exec form both accepted) |
 | `environment:` | the entry's `env` |
 | `ports:` / `volumes:` | the entry's `ports` / `volumes` (short syntax only) |
 | `working_dir:` / `user:` | `-w` / `-u` |
 | `restart:` | polled by `wip up --watch` |
-| `depends_on:` | start order |
+| `healthcheck:` | polled by `wip up` (see [Healthchecks](Healthchecks)) |
+| `depends_on:` | start order and `service_healthy` validation |
 
 That's why everything on [Dependencies](Dependencies) about primary vs. sidecar applies here too —
 `compose.service` is simply the primary entry.

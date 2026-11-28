@@ -1,7 +1,8 @@
 # Compose Depends On
 
-`depends_on:` controls **start ordering** under [`mode: compose-native`](Compose-Native-Mode).
-That's all it controls — there is no health-check support, so it cannot mean "wait until ready".
+`depends_on:` controls **start ordering** and **`service_healthy` readiness waits** under
+[`mode: compose-native`](Compose-Native-Mode). See [Healthchecks](Healthchecks) for how `wip up`
+polls a service's `healthcheck:`.
 
 ## Accepted forms
 
@@ -38,18 +39,25 @@ compose.yml: services.app.depends_on must be an array or a mapping
 | Condition | Support |
 |---|---|
 | `service_started` | ✔ (and the default when no condition is given) |
-| `service_healthy` | ✘ |
+| `service_healthy` | ✔ (target service must declare `healthcheck:` — see [Healthchecks](Healthchecks)) |
 | `service_completed_successfully` | ✘ |
 
 ```
-compose.yml: services.app.depends_on.db: condition 'service_healthy' is not supported
-(only service_started — no health checks)
+compose.yml: services.app.depends_on.db: condition 'service_completed_successfully' is not supported
+(only service_started, service_healthy)
 ```
 
-Why: `healthcheck:` is not in the [supported subset](Compose-File-Support), so there is no health
-state for wip to wait on. If your stack genuinely needs readiness gating, either use
-[`mode: compose`](Compose-Mode) with a tool that implements it, or handle it in the app (retry the
-DB connection on boot — which most frameworks do already, and which is more robust anyway).
+Using `condition: service_healthy` on a service with no `healthcheck:` is rejected at load time
+rather than silently treated as `service_started`:
+
+```
+compose.yml: services.app depends_on 'db' with condition: service_healthy, but that service has no
+healthcheck: configured
+```
+
+When a sidecar declares `healthcheck:`, `wip up` polls it until healthy before moving on — see
+[Healthchecks](Healthchecks). For `service_completed_successfully`, use
+[`mode: compose`](Compose-Mode).
 
 ## What ordering actually means
 
@@ -114,5 +122,6 @@ what `wip up` will do.
 ## Related
 
 - [Compose File Support](Compose-File-Support)
+- [Healthchecks](Healthchecks)
 - [Compose Profiles](Compose-Profiles)
 - [wip up](wip-up)

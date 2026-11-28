@@ -36,6 +36,7 @@ dependencies:
 | Key | Required | Default | Maps to | Notes |
 |---|---|---|---|---|
 | `image` | **yes** | — | the image argument | empty/missing is a `ConfigException` |
+| `entrypoint` | no | *(image default)* | `--entrypoint` | string; `""` clears the image entrypoint (`[]` is compose-only) |
 | `command` | no | *(image default)* | trailing args | split with shell-word rules |
 | `workdir` | no | `nil` | `-w` | |
 | `user` | no | `nil` | `-u` | e.g. `"1000:1000"` |
@@ -43,11 +44,23 @@ dependencies:
 | `ports` | no | `[]` | `-p` | not applied on `exec` |
 | `volumes` | no | `[]` | `-v` | rewritten when `sync:` is set |
 | `restart` | no | `"no"` | polled by `--watch` | see [Restart Policies](Restart-Policies) |
+| `healthcheck` | no | `null` | polled by `wip up` | readiness wait for sidecars; see [Healthchecks](Healthchecks) |
 | `interactive` | no | `false` | `-it` | combined with real-TTY detection |
 | `remove` | no | `true` | `--rm` on `wip run` | |
 
 `interactive` and `remove` only affect the primary entry's `run`/`exec` paths; sidecars are always
 started detached.
+
+### `entrypoint:`
+
+`entrypoint:` overrides the image's executable via `--entrypoint` (and clears the image's default
+`CMD`). Any additional words after the executable are split with shell-word rules and prepended
+ahead of `command:`.
+
+- Omitting `entrypoint:` or setting it to `null` leaves the image's entrypoint untouched.
+- Setting `entrypoint: ""` emits `--entrypoint ""` to clear the image's entrypoint.
+- `entrypoint: []` is normalized to `""` **only in `compose.yml`**, not under `dependencies:` in
+  `wip.yml` — write `entrypoint: ""` in `wip.yml`.
 
 ## `container:` has no default
 
@@ -107,7 +120,9 @@ wip: dependency 'redis' not found, creating it # not found → wslc run --name r
 ```
 
 The same existence check runs for the primary container. Re-running `wip up` against a running
-stack is safe: starting an already-running container is a no-op.
+stack is safe: starting an already-running container is a no-op. If a sidecar declares
+`healthcheck:`, `wip up` waits until it becomes healthy before moving on — see
+[Healthchecks](Healthchecks).
 
 `wip down` removes the primary container and all sidecars. **The network itself is left in place.**
 
@@ -128,5 +143,6 @@ volumes pass through untouched, and sidecar volumes are never rewritten. See
 
 - [Networking](Networking)
 - [Restart Policies](Restart-Policies)
+- [Healthchecks](Healthchecks)
 - [Interactions](Interactions)
 - [wip up](wip-up)

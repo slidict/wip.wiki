@@ -43,6 +43,7 @@ services:
 |---|---|
 | `image` | full |
 | `build` | string, or `{context, dockerfile, args}` — see [Compose Build](Compose-Build) |
+| `entrypoint` | shell form (`"/bin/sh -c"`) or exec form (`["/bin/sh", "-c"]`); `""` or `[]` clears the image entrypoint (`[]` is normalized to `""` only in `compose.yml`, not under `dependencies:` in `wip.yml`) |
 | `command` | shell form (`"bin/rails s"`) or exec form (`["bin/rails", "s"]`) |
 | `environment` | mapping, or `KEY=VALUE` array. No host pass-through (a null value / bare `KEY` is an error) |
 | `ports` | **short syntax only** (`"3000:3000"`) |
@@ -50,7 +51,8 @@ services:
 | `working_dir` | full → `-w` |
 | `user` | full → `-u` |
 | `restart` | stored as-is; acted on by [`wip up --watch`](Restart-Policies) |
-| `depends_on` | ordering only — see [Compose Depends On](Compose-Depends-On) |
+| `healthcheck` | polled by `wip up` — see [Healthchecks](Healthchecks) |
+| `depends_on` | ordering and `service_healthy` — see [Compose Depends On](Compose-Depends-On) |
 | `profiles` | parsed; profile-gated services are skipped — see [Compose Profiles](Compose-Profiles) |
 
 Either `image` or `build` is required per service:
@@ -67,6 +69,7 @@ services.app must set image or build
 | `stdin_open` | same |
 | `networks` | every service already shares the one project network — see [Networking](Networking) |
 | `cap_add` | `wslc run`/`exec` has no capability flag to forward it to |
+| `dns` | `wslc run`/`exec` has no flag to set per-container DNS servers |
 
 These don't fail; they simply have no effect.
 
@@ -89,21 +92,19 @@ compose.yml: services: must be a mapping
 Inside `services.<name>:`, an unrecognized key fails at load time and names itself:
 
 ```
-compose.yml: services.app has unsupported key(s): healthcheck, deploy
+compose.yml: services.app has unsupported key(s): deploy, env_file
 ```
 
-That's intentional: silently dropping `healthcheck:` would mean the file says one thing and wip
+That's intentional: silently dropping `deploy:` would mean the file says one thing and wip
 does another.
 
 Commonly-hit unsupported keys, and what to do:
 
 | Key | Alternative |
 |---|---|
-| `healthcheck` | none — `depends_on` conditions other than `service_started` are rejected; use `mode: compose` |
 | `deploy` (incl. `replicas`) | no scaling support; use `mode: compose` |
 | `env_file` | move values into `.env` next to `wip.yml` ([Env Files](Env-Files)) or `environment:` |
 | `extends` | inline it, or use YAML anchors (aliases are enabled) |
-| `entrypoint` | fold it into `command:`, or bake it into the image |
 | `labels` | no equivalent |
 
 Long-syntax `ports:` / `volumes:` fail with a specific hint:
@@ -166,6 +167,7 @@ which prints each service as a resolved `dependencies:` entry.
 ## Related
 
 - [Compose Native Mode](Compose-Native-Mode)
+- [Healthchecks](Healthchecks)
 - [Compose Build](Compose-Build)
 - [Compose Depends On](Compose-Depends-On)
 - [Compose Profiles](Compose-Profiles)

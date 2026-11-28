@@ -116,7 +116,7 @@ Resolves and version-checks `compose.command`, then confirms the compose file ex
 ```
 [OK]   Found compose file /home/me/app/compose.yml
 [OK]   Parsed compose file
-[FAIL] compose.yml: services.app has unsupported key(s): healthcheck
+[FAIL] compose.yml: services.app has unsupported key(s): deploy
 ```
 
 Here wip does parse it, so every rule on [Compose File Support](Compose-File-Support) is checked.

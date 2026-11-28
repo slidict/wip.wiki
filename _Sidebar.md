@@ -20,6 +20,7 @@
 - [Interactions](Interactions)
 - [Sandboxes](Sandboxes)
 - [Restart Policies](Restart-Policies)
+- [Healthchecks](Healthchecks)
 - [Env Files](Env-Files)
 - [Secret Masking](Secret-Masking)
 - [Dockerignore](Dockerignore)

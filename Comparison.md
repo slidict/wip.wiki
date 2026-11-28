@@ -26,7 +26,7 @@ ends in one.
 | `.dockerignore` honored on build | ✔ | via Docker | via Docker | ✘ |
 | Source-sync for slow mounts | ✔ `sync:` | ✘ | ✘ | ✘ |
 | Restart policies | approximated by polling | via Compose | ✔ native | ✘ |
-| Health checks | ✘ | via Compose | ✔ | ✘ |
+| Health checks | ✔ (polled by `wip up` — see [Healthchecks](Healthchecks)) | via Compose | ✔ | ✘ |
 | Background daemon | ✘ by design | ✘ | ✔ (the engine) | — |
 
 ## The three ways to run a compose.yml under WSLC
@@ -58,6 +58,6 @@ Being honest about the boundaries:
 
 - **You're on Docker, not WSLC.** Use `dip` and `docker compose`. wip has no Docker backend.
 - **You need production orchestration.** wip is a development workflow tool: no daemon, no backoff,
-  no health checks, no scaling.
+  no scaling.
 - **Your `compose.yml` needs the full spec and you don't want an extra binary.** `compose-native`'s
   subset may not reach far enough; `mode: compose` plus a real tool will.

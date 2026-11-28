@@ -72,7 +72,7 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `Could not parse /path/compose.yml: …` | Invalid YAML. Aliases **are** enabled here. |
 | `compose.yml: services: must be a mapping` | Missing or malformed `services:`. |
 | `compose.yml: services.app must be a mapping` | A service is a scalar. |
-| `compose.yml: services.app has unsupported key(s): healthcheck, deploy` | Outside the supported subset. See [Compose File Support](Compose-File-Support). |
+| `compose.yml: services.app has unsupported key(s): deploy, env_file` | Outside the supported subset. See [Compose File Support](Compose-File-Support). |
 | `compose.yml: services.app must set image or build` | One is required. |
 | `compose.yml: services.app.build must be a string or mapping` | `build:` is a list. |
 | `compose.yml: services.app.build has unsupported key(s): target` | Only `context`, `dockerfile`, `args`. See [Compose Build](Compose-Build). |
@@ -85,10 +85,28 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `compose.yml: services.app.build.args …` | Same rules as `environment:`. |
 | `compose.yml: services.app.depends_on must be an array or a mapping` | Wrong shape. |
 | `compose.yml: services.app depends_on unknown service 'databse'` | Typo, or the service isn't defined. |
-| `compose.yml: services.app.depends_on.db: condition 'service_healthy' is not supported (only service_started — no health checks)` | See [Compose Depends On](Compose-Depends-On). |
+| `compose.yml: services.app.depends_on.db: condition 'service_completed_successfully' is not supported (only service_started, service_healthy)` | See [Compose Depends On](Compose-Depends-On). |
+| `compose.yml: services.app depends_on 'db' with condition: service_healthy, but that service has no healthcheck: configured` | Target service needs a `healthcheck:` block. See [Healthchecks](Healthchecks). |
 | `compose.yml: services.app depends_on 'x', gated behind profiles: (…) wip never activates (no --profile flag)` | See [Compose Profiles](Compose-Profiles). |
 | `compose.yml: services.app is part of a depends_on cycle` | Circular dependency. |
 | `compose.yml contains a self-referential YAML alias` | An anchor that refers to itself. See [Compose Variable Interpolation](Compose-Variable-Interpolation). |
+
+## Healthchecks
+
+Messages are prefixed with `dependencies.<name>.healthcheck` (in `wip.yml`) or
+`<compose-file>: services.<name>.healthcheck` (in `compose.yml`). See [Healthchecks](Healthchecks).
+
+| Message | Cause |
+|---|---|
+| `<prefix> must be a mapping` | `healthcheck:` is a scalar or sequence. |
+| `<prefix> has unsupported key(s): <keys>` | Only `test`, `interval`, `timeout`, `retries`, `start_period` are supported. |
+| `<prefix>.test must be a string or a non-empty array` | `test:` missing, null, or empty array. |
+| `<prefix>.test: CMD needs at least one argument` / `<prefix>.test: CMD-SHELL takes exactly one command` | Wrong arity for `CMD` or `CMD-SHELL`. |
+| `<prefix>.test array must start with CMD, CMD-SHELL, or NONE` | Unrecognized array form in `test:`. |
+| `<prefix>.interval\|timeout must be a positive number` / `<prefix>.start_period must not be negative` | Non-positive `interval`/`timeout` or negative `start_period`. |
+| `<prefix>.<key> must be a number of seconds or a duration string` / `<prefix>.<key> must be a number of seconds or a duration string (e.g. "10s", "1m30s")` | Invalid type or unparseable duration string for `interval`, `timeout`, or `start_period`. |
+| `<prefix>.retries must be a whole number` / `<prefix>.retries must be a positive number` | `retries:` is non-numeric (e.g. a duration string) or ≤ 0. |
+| `dependency '<name>' did not become healthy after <n> attempt(s) (last check exited <code>\|timed out)[: <line>]` | Runtime failure during `wip up` after exceeding `retries` past `start_period`. |
 
 ## Sync
 

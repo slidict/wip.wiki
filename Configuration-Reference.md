@@ -30,6 +30,7 @@ top-level keys that don't warrant one.
 - [Dependencies](Dependencies) — `dependencies:` entries, `container:`, primary vs. sidecar
 - [Networking](Networking) — `network:`, when it's created, name resolution
 - [Restart Policies](Restart-Policies) — `restart:` values and `wip up --watch`
+- [Healthchecks](Healthchecks) — `healthcheck:` keys, defaults, durations, and `wip up` readiness waits
 
 ### Commands
 - [Interactions](Interactions) — `interaction:` / `commands:`, `type: exec|run|build`, name collisions
@@ -53,7 +54,7 @@ top-level keys that don't warrant one.
 ### compose.yml
 - [Compose File Support](Compose-File-Support) — the supported subset
 - [Compose Build](Compose-Build) — `build:` services
-- [Compose Depends On](Compose-Depends-On) — ordering
+- [Compose Depends On](Compose-Depends-On) — ordering and `service_healthy`
 - [Compose Profiles](Compose-Profiles) — profile-gated services
 - [Compose Variable Interpolation](Compose-Variable-Interpolation) — `${VAR}`
 

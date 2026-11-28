@@ -31,7 +31,7 @@ Do you already have a compose.yml?
    │                      wip parses compose.yml itself, no extra binary
    │
    └─ Does your compose.yml use features outside the supported subset
-      (health-check conditions, long-syntax volumes, scaling, ...)?
+      (service_completed_successfully, long-syntax volumes, scaling, ...)?
       │
       ├─ Yes ───────────► mode: compose (let the external tool handle it)
       └─ No ────────────► mode: compose-native

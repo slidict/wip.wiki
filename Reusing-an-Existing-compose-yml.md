@@ -38,7 +38,7 @@ wip doctor
 
 ```console
 [OK]   Found compose file /home/me/app/compose.yml
-[FAIL] compose.yml: services.app has unsupported key(s): healthcheck
+[FAIL] compose.yml: services.app has unsupported key(s): deploy
 ```
 
 If it parses, you're done:
@@ -57,14 +57,14 @@ wip config
 
 | Blocker | Options |
 |---|---|
-| `healthcheck:` + `depends_on: {condition: service_healthy}` | Drop the condition and let the app retry its DB connection on boot, or switch to `mode: compose` |
+| `healthcheck:` + `depends_on: {condition: service_healthy}` | Fine — supported in `compose-native` ([Healthchecks](Healthchecks), [Compose Depends On](Compose-Depends-On)); only `service_completed_successfully` requires `mode: compose` |
 | `deploy:` / `replicas:` | No scaling support — switch to `mode: compose` |
 | Long-syntax `volumes:` / `ports:` | Rewrite as short syntax (`"./src:/app"`, `"3000:3000"`) where possible |
 | `env_file:` | Move the values into `.env` next to `wip.yml` ([Env Files](Env-Files)) or inline them in `environment:` |
 | `extends:` | Inline it, or use YAML anchors — aliases are enabled in `compose.yml` |
-| `entrypoint:` | Fold into `command:`, or bake it into the image |
+| `entrypoint:` | Fine — supported in `compose-native` (shell or exec form; `""` or `[]` clears the image entrypoint) |
 | `profiles:` | Fine — gated services are skipped ([Compose Profiles](Compose-Profiles)) |
-| `tty:` / `stdin_open:` / `networks:` / `cap_add:` | Fine — accepted and ignored |
+| `tty:` / `stdin_open:` / `networks:` / `cap_add:` / `dns:` | Fine — accepted and ignored |
 
 Full list: [Compose File Support](Compose-File-Support).
 

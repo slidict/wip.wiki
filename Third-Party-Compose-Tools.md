@@ -85,7 +85,7 @@ compose.command in wip.yml to its binary name or path, e.g.:
 Often not. [`mode: compose-native`](Compose-Native-Mode) reads the same `compose.yml` with no
 external binary, and gives you a real `wslc run --rm` plus `wip up --watch` that `mode: compose`
 can't. Reach for an external tool when your compose file needs features outside
-[the supported subset](Compose-File-Support) — health checks, scaling, long-syntax mounts,
+[the supported subset](Compose-File-Support) — scaling, long-syntax mounts, `env_file`,
 `extends`.
 
 Decision help: [Reusing an Existing compose.yml](Reusing-an-Existing-compose-yml).
