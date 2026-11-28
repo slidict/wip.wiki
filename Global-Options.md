@@ -80,8 +80,8 @@ Overrides:
 | `--debug-log=-` | always inline, even for interactive commands |
 | `--debug-log=PATH` | always to `PATH` (appended), even for non-interactive commands |
 
-```bash
-wip rails c --debug --debug-log=/tmp/wip-debug.log
+```powershell
+wip rails c --debug --debug-log=$env:TEMP\wip-debug.log
 ```
 
 Only the snapshots are redirected — step start/finish lines always go to stderr.

@@ -64,7 +64,7 @@ wip doctor
 ```console
 [OK] Found wslc-compose
 [OK] compose command is available
-[OK] Found compose file /home/me/app/compose.yml
+[OK] Found compose file C:\src\app\compose.yml
 ```
 
 If the binary can't be resolved, wip says so and points you here:

@@ -31,7 +31,7 @@ wip doctor
 `wip doctor` parses the file and reports the first unsupported key if there is one:
 
 ```console
-[OK]   Found compose file /home/me/app/compose.yml
+[OK]   Found compose file C:\src\app\compose.yml
 [FAIL] compose.yml: services.app has unsupported key(s): deploy
 ```
 

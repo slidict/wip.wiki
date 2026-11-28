@@ -78,8 +78,9 @@ volume; it doesn't need your source tree.
 
 **Tear down projects you're not using**, rather than leaving three stacks up all day:
 
-```bash
-cd ~/project-a && wip down
+```powershell
+Set-Location C:\src\project-a
+wip down
 ```
 
 **With `sync:`, drop the now-redundant bind mount.** wip already replaces `.:/app` with the

@@ -152,7 +152,7 @@ reports whether the compose file was found, whether it parsed, and whether `comp
 a service it actually defines:
 
 ```console
-[OK] Found compose file /home/me/app/compose.yml
+[OK] Found compose file C:\src\app\compose.yml
 [OK] Parsed compose file
 ```
 

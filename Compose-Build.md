@@ -65,7 +65,7 @@ At the start of `wip up`, **before** the network is created and any container is
 
 ```console
 $ wip up -d
-wip: building service 'app' (tag: myapp:dev) from /home/me/app
+wip: building service 'app' (tag: myapp:dev) from C:\src\app
 wip: copying build context files: 812/812
 ```
 

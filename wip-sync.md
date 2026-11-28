@@ -41,7 +41,7 @@ Fails loudly: a non-zero exit from `rsync` exits wip with the same code.
 
 ```console
 $ wip sync --watch
-wip: syncing /home/me/app -> app-src:/app every 2s (Ctrl-C to stop)
+wip: syncing C:\src\app -> app-src:/app every 2s (Ctrl-C to stop)
 ```
 
 Re-mirrors every `interval` seconds until interrupted:

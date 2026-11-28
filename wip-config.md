@@ -30,27 +30,27 @@ dependencies:
     env:
       RAILS_ENV: development
     ports:
-    - '3000:3000'
+    - 3000:3000
     volumes:
     - .:/app
   redis:
     image: redis:latest
-compose:
+compose: ~
 sync:
-  source: "/home/me/my-project"
-  target: "/app"
-  mount: "/host-src"
+  source: C:\src\my-project
+  target: /app
+  mount: /host-src
   volume: app-src
   delete: true
   exclude:
-  - ".git"
+  - .git
   - tmp/
   command: rsync
   options: []
   interval: 2
   mode: exec
-  image:
-  build:
+  image: ~
+  build: ~
 commands:
   rspec:
     image: slidict/slidict:development
@@ -108,11 +108,11 @@ a `${VAR}` didn't resolve.
 
 **Diff two setups:**
 
-```bash
-wip config > /tmp/mine.yml
+```powershell
+wip config > $env:TEMP\mine.yml
 # on the machine where it works
-wip config > /tmp/theirs.yml
-diff /tmp/mine.yml /tmp/theirs.yml
+wip config > $env:TEMP\theirs.yml
+Compare-Object (Get-Content $env:TEMP\mine.yml) (Get-Content $env:TEMP\theirs.yml)
 ```
 
 **Confirm `.env` is being picked up** — note that `.env` values are merged in at command-build

@@ -114,7 +114,7 @@ so your compose service must declare the volume itself. See [Sync Modes](Sync-Mo
 
 ```console
 $ wip up -d
-wip: syncing /home/me/app -> app-src:/app
+wip: syncing C:\src\app -> app-src:/app
 wip: run `wip sync --watch` in another terminal to keep /app up to date
 ```
 
@@ -171,7 +171,7 @@ own `github/gitignore` template.
 
 ```console
 $ wip doctor
-[OK] Sync source /home/me/app mirrors into volume app-src at /app
+[OK] Sync source C:\src\app mirrors into volume app-src at /app
 ```
 
 `wip doctor` fails if the source directory doesn't exist, and warns if you set `sync.image` /

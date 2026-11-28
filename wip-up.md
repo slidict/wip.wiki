@@ -31,7 +31,7 @@ $ wip up -d
 wip: creating network 'app-tier'
 wip: dependency 'redis' not found, creating it
 wip: starting existing dependency 'development.mysql'
-wip: syncing /home/me/app -> app-src:/app
+wip: syncing C:\src\app -> app-src:/app
 wip: run `wip sync --watch` in another terminal to keep /app up to date
 wip: container 'app' not found, creating it
 ```

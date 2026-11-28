@@ -49,7 +49,7 @@ Details that matter in practice:
 
 ```console
 $ wip build
-wip: staging build context (/home/me/my-project)
+wip: staging build context (C:\src\my-project)
 wip: copying build context files: 1240/1240
 ```
 

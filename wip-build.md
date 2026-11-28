@@ -38,7 +38,7 @@ Build image/tag must not be empty
 
 ```console
 $ wip build
-wip: staging build context (/home/me/my-project)
+wip: staging build context (C:\src\my-project)
 wip: copying build context files: 1240/1240
 wip: [debug] running: wslc.exe build -t myapp:dev .
 ```
@@ -85,7 +85,7 @@ after `--`.
 
 ```console
 $ wip up -d
-wip: building service 'app' (tag: myapp:dev) from /home/me/app
+wip: building service 'app' (tag: myapp:dev) from C:\src\app
 ```
 
 See [Compose Build](Compose-Build). `wip up --no-cache` applies `--no-cache` to those builds.

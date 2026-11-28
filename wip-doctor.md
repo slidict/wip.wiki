@@ -14,7 +14,7 @@ $ wip doctor
 [OK] Loaded wip.yml
 [OK] Found wslc.exe
 [OK] WSLC is available
-[OK] Sync source /home/me/app mirrors into volume app-src at /app
+[OK] Sync source C:\src\app mirrors into volume app-src at /app
 [OK] Git is available
 [WARN] No local AI server found at 'http://localhost:11434/v1'. Start Ollama (`ollama serve`) or
        LM Studio's local server, or set WIP_AI_BASE_URL to another OpenAI-compatible server's URL.
@@ -103,9 +103,9 @@ See [WSLC Not Found](WSLC-Not-Found).
 ```
 [OK]   Found wslc-compose
 [OK]   compose command is available
-[OK]   Found compose file /home/me/app/compose.yml
+[OK]   Found compose file C:\src\app\compose.yml
 [FAIL] compose command was not found. Checked: …
-[FAIL] Compose file not found: /home/me/app/compose.yml
+[FAIL] Compose file not found: C:\src\app\compose.yml
 ```
 
 Resolves and version-checks `compose.command`, then confirms the compose file exists. wip does
@@ -114,7 +114,7 @@ Resolves and version-checks `compose.command`, then confirms the compose file ex
 ### 7. Compose (`mode: compose-native` only)
 
 ```
-[OK]   Found compose file /home/me/app/compose.yml
+[OK]   Found compose file C:\src\app\compose.yml
 [OK]   Parsed compose file
 [FAIL] compose.yml: services.app has unsupported key(s): deploy
 ```
@@ -125,8 +125,8 @@ Parsing is skipped if the file wasn't found.
 ### 8. Sync (only when `sync:` is configured)
 
 ```
-[OK]   Sync source /home/me/app mirrors into volume app-src at /app
-[FAIL] Sync source not found: /home/me/app/src
+[OK]   Sync source C:\src\app mirrors into volume app-src at /app
+[FAIL] Sync source not found: C:\src\app\src
 [WARN] sync.image/sync.build only cover `wip up`'s one-time pre-boot mirror …
 ```
 

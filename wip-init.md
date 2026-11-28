@@ -23,7 +23,7 @@ compose.yml → compose.yaml → docker-compose.yml → docker-compose.yaml
 
 ```console
 $ wip init
-wip: wrote /home/me/my-project/wip.yml (mode: container)
+wip: wrote C:\src\my-project\wip.yml (mode: container)
 ```
 
 It never writes `mode: compose` on its own — that mode needs a `compose.command` only you can name.
@@ -36,7 +36,7 @@ Switch by hand if you want it; see [Compose Mode](Compose-Mode).
 Without it, an existing `wip.yml` is left alone:
 
 ```
-/home/me/my-project/wip.yml already exists (use --force to overwrite)
+C:\src\my-project\wip.yml already exists (use --force to overwrite)
 ```
 
 `--force` overwrites it. There's no backup — commit first.

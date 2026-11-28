@@ -17,7 +17,7 @@ wip sync --watch
 
 ```console
 $ wip sync --watch
-wip: syncing /home/me/app -> app-src:/app every 2s (Ctrl-C to stop)
+wip: syncing C:\src\app -> app-src:/app every 2s (Ctrl-C to stop)
 ```
 
 Edit on the host as usual; changes land in the container within one interval.
