@@ -91,6 +91,11 @@
 - [wip vs docker compose](wip-vs-docker-compose)
 - [Third Party Compose Tools](Third-Party-Compose-Tools)
 
+**Current development**
+- [Building from Source](Building-from-Source)
+- [Developing wip](Developing-wip)
+- [Releasing wip](Releasing-wip)
+
 **Ruby Implementation (legacy)**
 - [Ruby Implementation](Ruby-Implementation)
 - [Development](Development)

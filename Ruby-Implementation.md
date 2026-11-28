@@ -32,6 +32,12 @@ The current command and configuration pages describe v2. For changes you may not
 upgrading, see [TTY Allocation](TTY-Allocation), [Build Context Caching](Shadow-Build-Context),
 and [Debug Output](Debug-Output).
 
+## Contributing to v2
+
+- [Building from Source](Building-from-Source)
+- [Developing wip](Developing-wip)
+- [Releasing wip](Releasing-wip)
+
 ## Related
 
 - [README: v2 switched from Ruby to a C# Native AOT binary](https://github.com/slidict/wip#readme)

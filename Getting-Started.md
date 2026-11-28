@@ -51,7 +51,8 @@ your PATH. Full details, including building from source, are in the README's
 > implementation still works but has no further updates planned — see
 > [Ruby Implementation](Ruby-Implementation).
 
-From source, when you want to run an unreleased revision or hack on it:
+To run an unreleased revision, see [Building from Source](Building-from-Source) for the SDK and
+native toolchain requirements:
 
 ```bash
 git clone https://github.com/slidict/wip.git

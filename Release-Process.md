@@ -4,6 +4,7 @@
 > v2 in favor of a C# Native AOT binary with its own release pipeline. Kept for reference; **no
 > further updates to the Ruby implementation are planned.** See
 > [Ruby Implementation](Ruby-Implementation).
+> See [Releasing wip](Releasing-wip) for the C# release workflow.
 
 How a change gets from a merged PR to a published gem. Maintainer-facing.
 

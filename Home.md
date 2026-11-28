@@ -41,6 +41,12 @@ don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
 - [Troubleshooting & FAQ](Troubleshooting-and-FAQ) — errors, diagnostics, frequently asked questions
 - [Comparison](Comparison) — how `wip` relates to `dip`, `docker compose`, and other tools
 
+## Contributing
+
+- [Building from Source](Building-from-Source)
+- [Developing wip](Developing-wip)
+- [Releasing wip](Releasing-wip)
+
 ## Ruby Implementation (legacy)
 
 wip's v1 Ruby gem, retired at v2 in favor of a C# Native AOT binary. No further updates planned.

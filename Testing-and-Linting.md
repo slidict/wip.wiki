@@ -4,6 +4,7 @@
 > implementation of `wip`, retired at v2 in favor of a C# Native AOT binary. Kept for reference;
 > **no further updates to the Ruby implementation are planned.** See
 > [Ruby Implementation](Ruby-Implementation).
+> See [Developing wip](Developing-wip#unit-and-golden-tests) for the C# test suite.
 
 ## Running them
 

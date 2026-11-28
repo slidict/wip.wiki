@@ -3,9 +3,7 @@
 > **Legacy (v1, Ruby).** This page documents contributing to the Ruby gem implementation of
 > `wip`, retired at v2 in favor of a C# Native AOT binary. Kept for reference; **no further
 > updates to the Ruby implementation are planned.** See [Ruby Implementation](Ruby-Implementation)
-> for v1's current status, and the
-> [README's Development section](https://github.com/slidict/wip#development) for developing the
-> current C# codebase.
+> for v1's status. See [Developing wip](Developing-wip) for the C# codebase.
 
 Contributor-facing detail.
 [CONTRIBUTING.md](https://github.com/slidict/wip/blob/main/CONTRIBUTING.md) is the summary; this is
