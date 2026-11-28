@@ -89,7 +89,7 @@ sync:
     - node_modules/
 ```
 
-`wip init --template rails|node|rust|csharp` writes a stack-appropriate list for you. See
+`wip init --template rails|ruby|node|rust|csharp` writes a stack-appropriate list for you. See
 [Source Sync](Source-Sync).
 
 Two reasons to exclude generously:

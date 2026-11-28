@@ -21,15 +21,16 @@ See [TTY Allocation](TTY-Allocation).
 
 ## Exit codes propagate
 
-wip exits with the child's exit code, so a failing test suite fails the step:
+wip exits with the child's exit code, so a failing test suite fails the step. The codes wip
+produces itself:
 
 | Code | Meaning |
 |---|---|
 | `0` | success |
 | `1` | wip-level failure (`ConfigException`, `wip doctor` found a `[FAIL]`) |
+| `124` | a command wip runs under a time limit didn't finish in time and was stopped |
 | `127` | the resolved binary couldn't be executed |
-| `130` | interrupted |
-| `128 + N` | killed by signal `N` |
+| `70`, `73`, `74`, `75` | [`wip security scan`](wip-security-scan) only: incomplete scan, incomplete and unsaved, results not saved, sandbox stop failed |
 | other | passed through from the child |
 
 ## A workable pipeline
@@ -47,6 +48,13 @@ wip down
 
 `wip doctor` as a gate is worth it: it turns "the container silently didn't have what it needed"
 into an explicit failure with a message.
+
+Add [`--quiet`](Global-Options) (`-q`) to keep a log short: a shelled-out command's own output is
+held back and printed only if that command fails.
+
+```bash
+wip --quiet up -d
+```
 
 ## Things to get right
 
@@ -76,8 +84,9 @@ See [Global Options](Global-Options).
 ### Secrets
 
 Pass them through the environment or an `--env-file` written at runtime, never a committed
-`wip.yml`. Remember `wip config`'s masking is a key-name heuristic — don't dump config into a
-public build log without reading it. See [Secret Masking](Secret-Masking).
+`wip.yml`. `wip config` redacts container `env` values and secret-looking keys, but not a secret
+inside another value — don't dump config into a public build log without reading it. See
+[Secret Masking](Secret-Masking).
 
 ### Registry login happens before wip
 
@@ -119,6 +128,16 @@ wip --config "ci/wip-${JOB_ID}.yml" up -d
 Under compose-native, `compose.project` names the network, so varying it per job is enough to keep
 networks apart — container names still come from service names, so you'll want distinct configs
 regardless.
+
+Declared sandboxes, volumes and networks are named from
+[`resource_namespace`](Sandboxes#resource_namespace), so give each job its own value in its config
+(for example `resource_namespace: ci-1234`). It does not rename the app's own containers.
+
+## Update check
+
+wip checks for a new release in the background at most once a day, with one request to
+api.github.com. A runner without outbound access just fails that check quietly; there is no switch
+to turn it off. See [Updating wip](Updating-wip).
 
 ## Related
 

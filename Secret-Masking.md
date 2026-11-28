@@ -6,52 +6,58 @@ credentials.
 
 ## In `wip config`
 
-Any **key** matching this pattern, case-insensitively, has its value replaced with `[REDACTED]`:
+Two rules, applied to the whole printed config.
 
-```
-token | password | secret | credential | auth
-```
-
-The match is a substring match on the key name, applied recursively through the whole config —
-nested hashes and arrays included.
+**1. Every `env` value of a container is redacted.** Under `dependencies.<name>.env` and
+`commands.<name>.env` (`interaction:` is printed as `commands:`), every value becomes
+`[REDACTED]`, whatever the key is called — a variable name is not a reliable sign of what it holds.
+Under compose-native, `dependencies:` is built from `compose.yml`'s services, so their
+`environment:` is covered too.
 
 ```console
 $ wip config
----
 dependencies:
   development.mysql:
     env:
       MYSQL_ROOT_PASSWORD: "[REDACTED]"
-      MYSQL_DATABASE: development
+      MYSQL_DATABASE: "[REDACTED]"
 ```
 
-`MYSQL_ROOT_PASSWORD` matches (`password`). `MYSQL_DATABASE` doesn't, and is printed as-is.
+**2. Everywhere else, keys matching a pattern are redacted.** The value of any key matching this
+regex, case-insensitively and anywhere in the key name, becomes `[REDACTED]` (a whole nested
+mapping or list included):
+
+```
+token|password|secret|credential|auth|passphrase|pwd|connection[_-]?string|database[_-]?url|dsn|cookie|session|(?:api|access|private|ssh|encryption|signing)[_-]?key
+```
+
+`API_KEY`, `SSH_KEY` and `DATABASE_URL` match; `public_key` and `MYSQL_DATABASE` don't. Keys and
+structure are always kept, so the output stays readable.
 
 ### What it misses
 
-The pattern is a heuristic on key names. These are **not** masked:
-
-```yaml
-env:
-  API_KEY: sk-live-…          # "key" isn't in the pattern
-  DATABASE_URL: postgres://user:pw@db/app   # secret is inside the value
-  PRIVATE_PEM: "-----BEGIN…"
-```
-
-Don't treat unmasked output as "safe to share" — read it before pasting.
+Outside `env`, the rule looks at key names only. A secret inside a value under an innocent key is
+printed as-is — for example a password in a `command:`, an `image:` reference, or a `volumes:` path.
+Read the output before pasting it.
 
 ## In `--debug` output
 
-Every logged command masks `-e KEY=value` pairs, regardless of the key name:
+Every logged command masks the value of these options, whatever the key name:
+
+| Option | Separate form | `=` form |
+|---|---|---|
+| `-e` | `-e KEY=value` → `-e KEY=***` | — |
+| `--env` | `--env KEY=value` → `--env KEY=***` | `--env=KEY=value` → `--env=***` |
+| `--build-arg` | `--build-arg KEY=value` → `--build-arg KEY=***` | `--build-arg=…` → `--build-arg=***` |
+| `--secret` | `--secret id=…` → `--secret id=***` | `--secret=…` → `--secret=***` |
 
 ```console
 $ wip rails c --debug
 wip: [debug] running: wslc.exe exec -it -w /app -e RAILS_ENV=*** -e DATABASE_URL=*** app bin/rails c
 ```
 
-This is a blanket rule on the flag, not a pattern on the key — so it covers `API_KEY` and
-`DATABASE_URL` too. Other flags (`-v`, `-p`, `-u`) are printed verbatim, so a credential embedded
-in a volume path or a URL passed as a positional argument would still show.
+Other flags (`-v`, `-p`, `-u`) and positional arguments are printed verbatim, so a credential
+embedded in a volume path or a URL argument would still show.
 
 ## What is not protected
 

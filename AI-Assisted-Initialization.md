@@ -6,13 +6,15 @@ server, then parses and validates whatever comes back with the exact same code p
 `wip.yml` goes through — nothing is saved without your `y`, and invalid output never touches disk.
 
 ```
-wip init --ai [--url URL] [--config PATH]
+wip init --ai [--url URL] [--allow-remote-ai] [--config PATH]
 ```
 
-There is no cloud call and no API key: `--ai` only ever talks to a server running on your own
-machine, over the same OpenAI-compatible `/chat/completions` and `/models` endpoints that
-[Ollama](https://ollama.com) and [LM Studio](https://lmstudio.ai) already expose. That also means
-it works the same way on any machine — Copilot+ PC or not — once a model is pulled or loaded.
+There is no API key. By default `--ai` only talks to a server on your own machine (a loopback host
+such as `localhost` or `127.0.0.1`), over the same OpenAI-compatible `/chat/completions` and
+`/models` endpoints that [Ollama](https://ollama.com) and [LM Studio](https://lmstudio.ai) already
+expose. That also means it works the same way on any machine — Copilot+ PC or not — once a model
+is pulled or loaded. A server on another host needs `--allow-remote-ai` — see
+[Remote servers](#remote-servers).
 
 ## Configuring the server
 
@@ -74,11 +76,15 @@ The `[FAIL]` is expected — that's what `init --ai` is about to fix. Running it
 
 ```console
 $ wip init --ai --url http://localhost:1234/v1
+wip: analyzing C:\src\notes-api
+AI destination: localhost (HTTP)
+Files to send:
+  - README.md
+  - package.json
 Describe the development environment wip should run, then press Enter twice
 (once after your text, once more on a blank line) to finish:
 Node.js/Express app with Redis, listening on port 3000
 
-wip: analyzing C:\src\notes-api
 wip: sending 2 selected project files to openai/gpt-oss-20b at http://localhost:1234/v1
 version: 1
 mode: container
@@ -131,8 +137,36 @@ wip: not saved
 `wip.yml` — `README.md`, `Gemfile`/`Gemfile.lock`, `package.json`, `Procfile`, `compose.yml`,
 `Dockerfile`, `go.mod`, `Cargo.toml`, `pyproject.toml`, `requirements.txt`, and a few others — capped
 at 24 files, 64 KiB per file, and 256 KiB total. `.env` and arbitrary source files are never
-collected, and an existing `wip.yml` is only ever included as the thing to *update*, appended after
-your description.
+collected, and a file that looks like it holds a secret is skipped. An existing `wip.yml` is only
+ever included as the thing to *update*, appended after your description — and is held back, with a
+warning, if it looks like it holds a secret:
+
+```
+wip: warning: wip.yml looks like it contains a secret — generating without sending it
+```
+
+Before anything is sent, wip prints the destination and every file it will send
+(`AI destination: …`, `Files to send: …`), so you can stop with `Ctrl-C`.
+
+| Command | Sends |
+|---|---|
+| `wip init --ai` | your description, the selected project files, and the existing `wip.yml` to update |
+| [`wip help --ai`](wip-help) | your question, wip's help text and matching wiki pages — never project files |
+| `wip doctor --url` | only the `/models` request used for the availability check |
+
+## Remote servers
+
+Without `--allow-remote-ai`, a non-loopback URL is refused before any connection is made:
+
+```
+Remote AI servers must use HTTPS (or require explicit --allow-remote-ai approval for insecure HTTP)
+Refusing to send data to remote AI host 'ai.example.com' without --allow-remote-ai
+```
+
+The first is for an `http://` URL, the second for `https://`. `--allow-remote-ai` (on `wip init
+--ai` and `wip help --ai`) allows both, including plain HTTP — the request then crosses the network
+unencrypted. A URL that isn't absolute `http`/`https` fails with `AI server URL must be an absolute
+HTTP or HTTPS URL`. `--url` and `--allow-remote-ai` are rejected without `--ai`.
 
 ## Troubleshooting
 

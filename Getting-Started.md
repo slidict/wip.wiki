@@ -81,7 +81,7 @@ next to the file it's about to write:
 - **not found** → writes `mode: container`, with a `dependencies:` skeleton
 
 It refuses to overwrite an existing `wip.yml` unless you pass `--force`, and `--template
-rails|node|rust|csharp` picks a stack-appropriate default `sync.exclude` list. Full details:
+rails|ruby|node|rust|csharp` picks a stack-appropriate default `sync.exclude` list. Full details:
 [wip init](wip-init).
 
 The generated file is deliberately full of comments and `TODO:` markers. At minimum you need to

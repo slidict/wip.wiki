@@ -6,9 +6,11 @@ carries over with renames rather than rewrites.
 ## The short version
 
 1. `cp dip.yml wip.yml`
-2. Rename `docker_compose`-oriented keys to wip's `mode:` + `dependencies:` / `compose:` shape.
-3. Leave `interaction:` alone — it's the same key, with the same meaning.
-4. `wip doctor`, then `wip up -d`.
+2. Change `version:` to `1`. dip's own `version: '7'` is rejected with
+   `Unsupported configuration version: 7` — wip only has `version: 1`.
+3. Rename `docker_compose`-oriented keys to wip's `mode:` + `dependencies:` / `compose:` shape.
+4. Leave `interaction:` alone — it's the same key, with the same meaning.
+5. `wip doctor`, then `wip up -d`.
 
 ## What carries over unchanged
 
@@ -25,7 +27,7 @@ interaction:                       interaction:
 ```
 
 `interaction:` is wip's **primary** spelling, same as in dip. `commands:` is accepted as an alias
-if you prefer that name — but declaring both in one file is a `ConfigError`. See
+if you prefer that name — but declaring both in one file is a `ConfigException`. See
 [Interactions](Interactions).
 
 Per-entry, the mapping is:

@@ -144,6 +144,7 @@ come back on their own — that's the trade-off for not paying the virtiofs cost
 | `--template` | Stack | Default `exclude` |
 |---|---|---|
 | `rails` | Rails | `.git`, `log/`, `tmp/`, `storage/`, `public/assets/`, `public/packs/`, `.bundle/`, `vendor/bundle/`, `coverage/`, `node_modules/` |
+| `ruby` | Ruby (not Rails) | `.git`, `log/`, `tmp/`, `.bundle/`, `vendor/bundle/`, `coverage/` |
 | `node` | Node.js | `.git`, `node_modules/`, `dist/`, `build/`, `.next/`, `.cache/`, `coverage/` |
 | `rust` | Rust | `.git`, `target/` |
 | `csharp` | C# | `.git`, `bin/`, `obj/`, `.vs/`, `packages/` |

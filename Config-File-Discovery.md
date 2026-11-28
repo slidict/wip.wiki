@@ -72,6 +72,10 @@ complexity. See [Configuration Errors](Configuration-Errors#file-and-version).
 Mapping keys are stringified throughout, so `env: {PORT: 3000}` and `env: {"PORT": "3000"}` are
 equivalent — and every `env` value is converted to a string.
 
+Both files are also parsed with fixed size, nesting and element-count limits; exceeding one fails
+with `Could not parse …: YAML … exceeds the limit of …`. See
+[Configuration Errors](Configuration-Errors#yaml-safety-limits).
+
 ## The `wslc:` block
 
 ```yaml

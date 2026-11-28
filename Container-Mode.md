@@ -93,7 +93,9 @@ sync:
 |---|---|
 | [`wip up`](wip-up) | create network → start sidecars → mirror source → start primary |
 | [`wip stop`](wip-stop) | `wslc stop` on the primary, then each sidecar |
-| [`wip down`](wip-down) | `wslc remove -f` on the primary, then each sidecar; network is left in place |
+| [`wip down`](wip-down) | `wslc remove -f` on the primary, then each sidecar; network is left in place. `--terminate-session` also resets the WSLC session |
+| [`wip restart`](wip-restart) | stop the primary, then each sidecar; start the sidecars, then the primary (no rebuild) |
+| [`wip ps`](wip-ps) / `wip status` | the state of the primary container, then each sidecar |
 | [`wip exec`](wip-exec) | `wslc exec` into the primary container |
 | [`wip run`](wip-run) | real `wslc run --rm` — a fresh, ephemeral container |
 | [`wip build`](wip-build) | builds from the `build` interaction's `context`/`tag` |
@@ -108,8 +110,10 @@ for "the one you exec into." What sets the primary entry apart is purely operati
 
 - `wip up` starts every **other** entry first (by name), then the primary one, so the app can
   resolve `redis` / `development.mysql` by their dependency names.
-- `exec`, `run`, `build`, `shell`, and interactions only ever target the primary entry.
-- Sidecars are only started and stopped.
+- `exec`, `run`, `build`, `shell`, and interactions target the primary entry. The one exception: a
+  `type: exec` interaction can set its own `container:` to exec into a sidecar instead (it still
+  inherits the primary entry's `workdir`, `env` and so on unless it overrides them).
+- Otherwise sidecars are only started and stopped.
 
 Details and the per-key reference: [Dependencies](Dependencies).
 

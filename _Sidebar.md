@@ -72,6 +72,7 @@
 - [Auto Restarting Containers](Auto-Restarting-Containers)
 - [Multi Arch Images](Multi-Arch-Images)
 - [Using wip in CI](Using-wip-in-CI)
+- [Updating wip](Updating-wip)
 
 **Troubleshooting**
 - [Troubleshooting & FAQ](Troubleshooting-and-FAQ)

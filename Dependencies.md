@@ -74,17 +74,14 @@ There used to be an implicit `app` default. Guessing a name either matches by lu
 in a way that points at the wrong thing (`No dependencies.app entry`) instead of at the real
 problem — a differently-named entry. So it's explicit.
 
-If `container:` names an entry that doesn't exist, `wip doctor` reports:
-
-```
-[FAIL] No dependencies.app entry
-```
-
-and any command that needs the primary container fails with:
+If `container:` names an entry that doesn't exist, loading `wip.yml` fails, so every command that
+reads it stops with:
 
 ```
 No dependencies.app entry (check container: in wip.yml)
 ```
+
+`wip doctor` reports the same message as a `[FAIL]` line.
 
 ## Primary vs. sidecar
 

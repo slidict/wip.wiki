@@ -71,8 +71,8 @@ Yes, from next to `wip.yml`, like `docker compose`. `--env-file PATH` overrides 
 `wip.yml` always wins over `.env`. See [Env Files](Env-Files).
 
 **Is it safe to put passwords in `wip.yml`?**
-`wip config` masks keys matching token/password/secret/credential/auth, but the file itself is
-plain text and the masking is a key-name heuristic — `API_KEY` and `DATABASE_URL` aren't caught.
+`wip config` redacts every container `env` value and any other key whose name looks secret, but
+the file itself is plain text, and a secret inside a value under an innocent key is still printed.
 Keep real secrets in `.env` (gitignored — verify with `git check-ignore .env`) or your runtime
 environment. See [Secret Masking](Secret-Masking).
 

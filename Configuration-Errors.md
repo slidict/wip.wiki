@@ -17,6 +17,21 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `Could not parse /path/wip.yml: …` | Invalid YAML. Note aliases are **disabled** in `wip.yml` — a merge using an alias fails here. |
 | `Unsupported configuration version: 2` | Only `version: 1` exists. |
 
+### YAML safety limits
+
+Every YAML document wip reads (`wip.yml`, `compose.yml`, and `wip init --ai` output) is parsed with
+fixed limits, so a hostile or broken file fails fast instead of exhausting memory:
+
+| Message | Limit |
+|---|---|
+| `Could not parse /path/wip.yml: YAML file size exceeds the limit of 1048576` | 1 MiB per file (`input size` for generated text) |
+| `Could not parse /path/wip.yml: YAML nesting exceeds the limit of 100` | 100 levels of nesting |
+| `Could not parse /path/wip.yml: YAML total node count exceeds the limit of 150000` | 150,000 nodes in the document |
+| `Could not parse /path/wip.yml: YAML scalar length exceeds the limit of 262144` | 256 KiB per scalar value |
+| `Could not parse /path/wip.yml: YAML sequence element count exceeds the limit of 50000` | 50,000 items in one list |
+| `Could not parse /path/wip.yml: YAML mapping element count exceeds the limit of 50000` | 50,000 keys in one mapping |
+| `Could not parse /path/compose.yml: YAML merge expansion exceeds the limit of 1000000` | 1,000,000 entries copied by `<<:` merge keys (compose.yml only, where aliases are allowed) |
+
 ## Mode
 
 | Message | Cause |
@@ -115,6 +130,8 @@ Messages are prefixed with `dependencies.<name>.healthcheck` (in `wip.yml`) or
 | `sync must be a mapping` | `sync:` is a scalar or list. (`sync: {}` is valid.) |
 | `sync.target must be an absolute path` | Must start with `/`. |
 | `sync.mount must be an absolute path` | Must start with `/`. |
+| `sync.target must not contain colons` / `sync.mount must not contain colons` | A `:` would split the `-v` spec. |
+| `sync.volume must not contain colons` | Same reason; the volume name is the first part of the spec. |
 | `sync.mount must differ from sync.target` | They'd shadow each other. |
 | `sync.interval must be a positive number` | Non-numeric or ≤ 0. |
 | `sync.mode must be one of exec, run` | Typo. See [Sync Modes](Sync-Modes). |
@@ -173,7 +190,7 @@ The first two errors below use `WipException`. Binary lookup failures use its su
 | Message | Cause |
 |---|---|
 | `/path/wip.yml already exists (use --force to overwrite)` | [wip init](wip-init) protecting your file. |
-| `unknown --template "python" (valid: rails, node, rust, csharp)` | [wip init](wip-init). |
+| `unknown --template "python" (valid: rails, ruby, node, rust, csharp)` | [wip init](wip-init). |
 | `WSLC was not found. Checked: …` | `CommandNotFoundException` — see [WSLC Not Found](WSLC-Not-Found). |
 
 ## Related

@@ -36,12 +36,14 @@ Whichever tool you point at must understand this subset of the Compose CLI vocab
 <command> -f FILE [-p PROJECT] up [-d]
 <command> -f FILE [-p PROJECT] stop
 <command> -f FILE [-p PROJECT] down
+<command> -f FILE [-p PROJECT] ps
 <command> -f FILE [-p PROJECT] exec [-T] SERVICE COMMAND...
 <command> -f FILE [-p PROJECT] logs [-f] [SERVICE...]
 ```
 
 That's all wip drives. Notably absent: `run`, which is why `wip run` falls back to `exec` under
-this mode.
+this mode. [`wip doctor`](wip-doctor) also runs `<command> version` and checks only that it exits
+`0`.
 
 ## Configuring it
 

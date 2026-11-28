@@ -1,7 +1,7 @@
 # Compose Mode
 
 `mode: compose` makes wip a thin bridge to a third-party compose-for-`wslc` binary that you
-install and name yourself. wip builds `<command> -f FILE [-p PROJECT] up|down|stop|exec|logs`
+install and name yourself. wip builds `<command> -f FILE [-p PROJECT] up|down|stop|ps|exec|logs`
 argument arrays; the external tool does the orchestration.
 
 Prefer this when you already run such a tool, or when your `compose.yml` uses features outside
@@ -42,7 +42,7 @@ tools fill the gap. wip deliberately doesn't pick a winner — unlike `wslc.comm
 to `auto` and searches. Set `compose.command` to whichever binary name or absolute path you have.
 Candidates: [Third Party Compose Tools](Third-Party-Compose-Tools).
 
-Whatever you point it at must understand `-f FILE [-p PROJECT] up|down|stop|exec|logs` — the
+Whatever you point it at must understand `-f FILE [-p PROJECT] up|down|stop|ps|exec|logs` — the
 subset of the Compose CLI vocabulary wip drives.
 
 ## Command surface
@@ -51,7 +51,9 @@ subset of the Compose CLI vocabulary wip drives.
 |---|---|---|
 | [`wip up`](wip-up) | `<cmd> up [-d]` | `--watch` is rejected in this mode |
 | [`wip stop`](wip-stop) | `<cmd> stop` | |
-| [`wip down`](wip-down) | `<cmd> down` | |
+| [`wip down`](wip-down) | `<cmd> down` | `--terminate-session` also runs `wslc system session terminate` |
+| [`wip restart`](wip-restart) | `<cmd> stop`, then `<cmd> up -d` | stops early if `stop` fails |
+| [`wip ps`](wip-ps) / `wip status` | `<cmd> ps` | |
 | [`wip exec`](wip-exec) | `<cmd> exec [-T] <service> …` | `-T` when non-interactive |
 | [`wip run`](wip-run) | `<cmd> exec …` | **falls back** to exec; wip warns |
 | [`wip shell`](wip-shell) | `<cmd> exec <service> bash`, then `sh` | |
@@ -92,7 +94,8 @@ Full explanation: [Sync Modes](Sync-Modes).
 
 `wip doctor` in this mode additionally reports:
 
-- whether `compose.command` resolves to an executable (and its `version` output)
+- whether `compose.command` resolves to an executable, and whether `<cmd> version` exits `0`
+  (only the exit status is checked; its output is not shown)
 - which compose file wip resolved, and whether it exists
 
 It does **not** parse the compose file here — that's the external tool's job. See

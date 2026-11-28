@@ -50,7 +50,9 @@ Sub-features with their own pages:
 | Command | Behavior |
 |---|---|
 | [`wip up`](wip-up) | build `build:` services → create network → start services in `depends_on` order (waiting for healthchecks) → mirror source → start `compose.service` |
-| [`wip stop`](wip-stop) / [`wip down`](wip-down) | `wslc stop` / `wslc remove -f` across every service |
+| [`wip stop`](wip-stop) / [`wip down`](wip-down) | `wslc stop` / `wslc remove -f` across every service. `down --terminate-session` also resets the WSLC session |
+| [`wip restart`](wip-restart) | stop, then start every service again (no rebuild) |
+| [`wip ps`](wip-ps) / `wip status` | the state of `compose.service`, then each other service |
 | [`wip exec`](wip-exec) | `wslc exec` into `compose.service` |
 | [`wip run`](wip-run) | real `wslc run --rm` — unlike `mode: compose`'s exec fallback |
 | [`wip logs`](wip-logs) | at most **one** service (defaults to `compose.service`) |

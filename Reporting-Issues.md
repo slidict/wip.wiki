@@ -42,8 +42,8 @@ actually resolved (defaults filled in, `${VAR}` substituted) and masks obvious s
 wip config
 ```
 
-⚠️ Masking is a key-name heuristic — `API_KEY`, `DATABASE_URL`, and secrets embedded in values are
-**not** caught. Read the output before pasting. See [Secret Masking](Secret-Masking).
+⚠️ Outside `env`, masking looks at key names only — a secret embedded in another value (a `command:`,
+a volume path) is **not** caught. Read the output before pasting. See [Secret Masking](Secret-Masking).
 
 Under compose-native mode, include the relevant part of `compose.yml` too.
 
