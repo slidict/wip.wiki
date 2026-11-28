@@ -23,6 +23,7 @@ Index of every `wip` command. Each has its own page with flags, behavior per mod
 | `wip sync [-w] [--interval N]` | Mirror the source into the sync volume | [wip sync](wip-sync) |
 | `wip dispatch NAME [ARGS...]` | Run an interaction explicitly | [wip dispatch](wip-dispatch) |
 | `wip sandbox create|list|status|exec|attach|stop|destroy` | Manage named sandboxes declared in `wip.yml` | [wip sandbox](wip-sandbox) |
+| `wip security tools` / `wip security scan` | Run a pinned scanner (ZAP or Nuclei) against a sandbox on an internal network | [wip security scan](wip-security-scan) |
 | `wip volume create|status|destroy|reconcile|sync` | Manage declared volume storage, and mirror a declared host source into it | [Sandboxes](Sandboxes) |
 | `wip NAME ARGS...` | Run `interaction.NAME` | [Interactions](Interactions) |
 

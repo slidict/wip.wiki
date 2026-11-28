@@ -52,6 +52,7 @@
 - [wip sync](wip-sync)
 - [wip dispatch](wip-dispatch)
 - [wip sandbox](wip-sandbox)
+- [wip security scan](wip-security-scan)
 - [Global Options](Global-Options)
 - [Debug Output](Debug-Output)
 - [TTY Allocation](TTY-Allocation)
