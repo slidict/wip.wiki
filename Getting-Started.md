@@ -129,4 +129,4 @@ Those come from the `interaction:` block — see [Interactions](Interactions).
 | What commands exist? | [CLI Command Reference](CLI-Command-Reference) |
 | Boot feels unbearably slow | [Fixing a Slow Boot](Fixing-a-Slow-Boot) |
 | I'm coming from `dip` | [Migrating from dip](Migrating-from-dip) |
-| Something failed | [Troubleshooting & FAQ](Troubleshooting-and-FAQ) |
+| Something failed | [Troubleshooting](Troubleshooting) |

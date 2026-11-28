@@ -72,4 +72,4 @@ WIP_WSL_PATH=unc WSLENV=WIP_WSL_PATH wip.exe sync
 - [Fixing a Slow Boot](Fixing-a-Slow-Boot)
 - [Source Sync](Source-Sync)
 - [wip doctor](wip-doctor)
-- [Troubleshooting & FAQ](Troubleshooting-and-FAQ)
+- [Troubleshooting](Troubleshooting)

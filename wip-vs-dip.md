@@ -1,36 +1,31 @@
 # wip vs dip
 
 [`dip`](https://github.com/bibendi/dip) is the tool `wip` is modeled on. If you know dip, most of
-wip will feel familiar — the differences come almost entirely from the runtime underneath.
+wip will feel familiar — the differences come almost entirely from the runtime underneath. For the
+side-by-side feature summary across `wip`, `dip`, `docker compose`, and plain `wslc`, see
+[Comparison](Comparison#at-a-glance).
 
-## Shared ground
+## Shared workflow habits
 
-| | Both |
-|---|---|
-| Named project commands | `interaction:` — same key, same idea |
-| Alias for it | `commands:` |
-| A single verb hiding run-vs-exec | ✔ |
-| `.env` loading | ✔ |
-| Sidecar services alongside the app | ✔ |
-| Run from any subdirectory | ✔ (walks up to find the config) |
-| Extra CLI args appended to the configured command | ✔ |
+Beyond the features in [Comparison](Comparison#at-a-glance) (`interaction:`, `.env`, sidecar
+services), both tools share the same day-to-day CLI ergonomics:
+
+- `commands:` works as an alias for `interaction:`
+- A single verb (`wip rspec` / `dip rspec`) hides `run` vs. `exec`
+- Config discovery walks up parent directories so commands work from any subdirectory
+- Extra CLI arguments are appended to the configured command
 
 The design goal is the same: `dip rspec` / `wip rspec` should work on a fresh clone without anyone
 remembering the underlying invocation.
 
-## Differences
+## dip-specific differences
 
 | | `wip` | `dip` |
 |---|---|---|
-| Runtime | Microsoft WSLC (`wslc.exe` / `wslc`) | Docker |
 | Config file | `wip.yml` | `dip.yml` |
 | Orchestration | explicit `mode:` — `container` / `compose` / `compose-native` | assumes Docker Compose |
-| Declaring services without Compose | ✔ `dependencies:` | ✘ |
 | Primary container | `container:` — **no default** | conventionally a named service per command |
-| Source-sync for slow mounts | ✔ `sync:` | ✘ (Docker Desktop's own mount tuning instead) |
-| Restart policies | approximated by `wip up --watch` polling | via Compose |
-| Build-context filtering | wip applies `.dockerignore` itself | Docker does it |
-| Persistent Windows-side build context | ✔ automatic | n/a |
+| Build-context caching | automatic Windows-side cache for WSL-side contexts | n/a |
 | `provision:` | ✘ not implemented | ✔ |
 | `dip ssh` / agent forwarding | ✘ | ✔ |
 | Shell completion | ✘ | ✔ |

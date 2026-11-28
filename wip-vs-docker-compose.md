@@ -20,48 +20,35 @@ With wip:
 wip rails console
 ```
 
-What you get beyond the shorter line:
+What you get beyond the shorter line — in addition to the features in
+[Comparison](Comparison#at-a-glance) (`.env`, `.dockerignore`, `sync:`, sidecar orchestration,
+healthchecks, and restart polling):
 
 | | Benefit |
 |---|---|
 | **Argument-array safety** | Every value is passed as one literal argument — no shell re-interpretation of spaces, quotes, `;`, or `$(...)` in an env value or path |
-| **`.env` support** | Loaded automatically, like Compose; `wslc` has none — see [Env Files](Env-Files) |
-| **`.dockerignore` support** | `wslc build` sends the context as-is; wip filters it first — see [Dockerignore](Dockerignore) |
 | **Build-context caching** | A persistent Windows-side copy of a WSL-side context, incrementally updated — see [Build Context Caching](Shadow-Build-Context) |
-| **Source sync** | The fix for slow bind-mounted boots — see [Fixing a Slow Boot](Fixing-a-Slow-Boot) |
-| **Sidecar orchestration** | Network creation and ordered startup, so `db`/`redis` resolve by name — see [Networking](Networking) |
-| **Restart approximation** | `wip up --watch` — see [Restart Policies](Restart-Policies) |
 | **Diagnostics** | `wip doctor`, `--debug` timings, resource snapshots, error hints |
 | **One place for commands** | A fresh clone runs `wip rspec` without tribal knowledge |
 
 ## wip vs. real Docker Compose
 
-Where `compose-native` deliberately stops short:
+For the full per-key matrix of what [`mode: compose-native`](Compose-Native-Mode) supports, see
+[Compose File Support](Compose-File-Support). Where `compose-native` deliberately stops short of
+real Docker Compose:
 
-| Compose feature | wip `compose-native` |
-|---|---|
-| `image`, `command`, `environment`, `working_dir`, `user` | ✔ |
-| `ports`, `volumes` | short syntax only |
-| `build` (context, dockerfile, args) | ✔ — see [Compose Build](Compose-Build) |
-| `depends_on` ordering | ✔ — see [Compose Depends On](Compose-Depends-On) |
-| `depends_on` health conditions | ✔ (`service_healthy`; `service_completed_successfully` ✘) — see [Compose Depends On](Compose-Depends-On) |
-| `healthcheck` | ✔ (polled by `wip up`) — see [Healthchecks](Healthchecks) |
-| `restart` | stored; approximated by `--watch` |
-| `profiles` | parsed; gated services skipped — see [Compose Profiles](Compose-Profiles) |
-| `${VAR}` interpolation | ✔ — see [Compose Variable Interpolation](Compose-Variable-Interpolation) |
-| YAML anchors / merge keys | ✔ |
-| `deploy` / scaling | ✘ |
-| `env_file` | ✘ (use `.env` next to `wip.yml`) |
-| `extends` | ✘ |
-| `entrypoint` | ✔ (shell or exec form; `""` or `[]` clears it) |
-| Top-level `networks:` / `volumes:` / `configs:` / `secrets:` | ignored (not rejected) |
-| Multi-service `logs` | one at a time |
-| `tty` / `stdin_open` / `networks` / `cap_add` / `dns` per service | accepted and ignored |
+- **No scaling or orchestration extras:** `deploy` / `replicas`, `env_file`, `extends`, and
+  `labels` are rejected at load time.
+- **Short syntax only:** `ports` and `volumes` accept short-syntax strings, not long-syntax
+  mappings.
+- **Conditions and logs:** `depends_on` supports `service_started` and `service_healthy`, not
+  `service_completed_successfully`; `wip logs` follows one service at a time.
+- **Ignored sections and keys:** top-level sections outside `services:` (`networks:`, `volumes:`,
+  `configs:`, `secrets:`, `x-*`) and per-service `tty`, `stdin_open`, `networks`, `cap_add`, and
+  `dns` are accepted and ignored.
 
-Full detail: [Compose File Support](Compose-File-Support).
-
-Anything unsupported **inside a service** is a load-time error naming the key, rather than a silent
-drop — so you find out at `wip doctor`, not three hours into debugging.
+Anything else unsupported **inside a service** is a load-time error naming the key, rather than a
+silent drop — so you find out at `wip doctor`, not three hours into debugging.
 
 ## Can I keep using both?
 

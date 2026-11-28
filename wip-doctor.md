@@ -165,7 +165,7 @@ behavior, and troubleshooting: [AI-Assisted Initialization](AI-Assisted-Initiali
 
 | Failure | Page |
 |---|---|
-| WSL2 | [Troubleshooting & FAQ](Troubleshooting-and-FAQ) |
+| WSL2 | [Troubleshooting](Troubleshooting) |
 | WSLC not found | [WSLC Not Found](WSLC-Not-Found) |
 | Config errors | [Configuration Errors](Configuration-Errors) |
 | compose parse errors | [Compose File Support](Compose-File-Support) |

@@ -26,11 +26,11 @@ Task-oriented how-tos. Reference material lives under
 
 | I want to… | Guide |
 |---|---|
-| Restart containers automatically when they exit | [Auto Restarting Containers](Auto-Restarting-Containers) |
+| Restart containers automatically when they exit | [Restart Policies](Restart-Policies) |
 | Fix "no matching manifest for linux/arm64" | [Multi Arch Images](Multi-Arch-Images) |
 | Run wip in CI or another non-interactive environment | [Using wip in CI](Using-wip-in-CI) |
 
 ## Troubleshooting
 
 Errors and diagnostics have their own section — start at
-[Troubleshooting & FAQ](Troubleshooting-and-FAQ).
+[Troubleshooting](Troubleshooting).

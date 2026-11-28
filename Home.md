@@ -38,7 +38,7 @@ don't fit in the [README](https://github.com/slidict/wip#quick-start) live.
 ## Usage
 
 - [Guides](Guides) — task-oriented how-tos
-- [Troubleshooting & FAQ](Troubleshooting-and-FAQ) — errors, diagnostics, frequently asked questions
+- [Troubleshooting](Troubleshooting) — errors and diagnostics (see also [FAQ](FAQ))
 - [Comparison](Comparison) — how `wip` relates to `dip`, `docker compose`, and other tools
 
 ## Contributing

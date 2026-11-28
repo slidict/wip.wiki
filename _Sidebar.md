@@ -69,13 +69,12 @@
 - [Reusing an Existing compose.yml](Reusing-an-Existing-compose-yml)
 - [Fixing a Slow Boot](Fixing-a-Slow-Boot)
 - [Continuous Sync](Continuous-Sync)
-- [Auto Restarting Containers](Auto-Restarting-Containers)
 - [Multi Arch Images](Multi-Arch-Images)
 - [Using wip in CI](Using-wip-in-CI)
 - [Updating wip](Updating-wip)
 
 **Troubleshooting**
-- [Troubleshooting & FAQ](Troubleshooting-and-FAQ)
+- [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 - [Configuration Errors](Configuration-Errors)
 - [WSLC Not Found](WSLC-Not-Found)

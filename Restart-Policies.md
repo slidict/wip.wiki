@@ -7,22 +7,35 @@ own, so the value is inert until something acts on it — and the only thing tha
 ## Declaring it
 
 ```yaml
-# mode: container
+# mode: container — wip.yml
+container: app
+network: app-tier
 dependencies:
   app:
-    image: your/image:tag
+    image: myapp:dev
     restart: unless-stopped
+    ports:
+      - "3000:3000"
   worker:
-    image: your/image:tag
+    image: myapp:dev
     command: bundle exec sidekiq
-    restart: on-failure:3
+    restart: on-failure:5
+  postgres:
+    image: postgres:16
+    restart: always
+    env:
+      POSTGRES_PASSWORD: password
+  mailcatcher:
+    image: sj26/mailcatcher
+    # no restart: → never auto-restarted
 ```
 
 ```yaml
 # compose.yml, under mode: compose-native
 services:
   worker:
-    image: your/image:tag
+    image: myapp:dev
+    command: bundle exec sidekiq
     restart: always
 ```
 
@@ -65,7 +78,11 @@ simply doesn't act on values it doesn't recognize.
 
 ```console
 $ wip up --watch
-wip: watching app, mysql for exited restart: containers every 5s (running detached; Ctrl-C to stop)
+wip: creating network 'app-tier'
+wip: dependency 'postgres' not found, creating it
+wip: dependency 'worker' not found, creating it
+wip: container 'app' not found, creating it
+wip: watching app, worker, postgres, mailcatcher for exited restart: containers every 5s (running detached; Ctrl-C to stop)
 ```
 
 Each tick, for every dependency (the primary container included):
@@ -75,11 +92,16 @@ Each tick, for every dependency (the primary container included):
 3. if the container state is `exited`, run `wslc start <name>`
 
 ```console
-wip: 'worker' has exited, restarting it (restart: on-failure:3)
+wip: 'worker' has exited, restarting it (restart: on-failure:5)
 ```
 
-`--interval N` sets the poll period (default `5` seconds). A non-positive value is rejected
-*before* anything is started:
+`--interval N` sets the poll period (default `5` seconds):
+
+```bash
+wip up --watch --interval 10
+```
+
+A non-positive value is rejected *before* anything is started:
 
 ```
 --interval must be a positive number
@@ -93,14 +115,17 @@ These follow directly from polling, and are worth knowing before you rely on it:
   exit?" A container that crashes and is restarted by something else between ticks is invisible.
 - **Exit codes are not read.** All three restarting values behave identically — an exited
   container is restarted regardless of exit status, unlike real `on-failure`, which skips a clean
-  (zero) exit. Reading the code would need a heavier call this loop doesn't make.
+  (zero) exit. Reading the code would need a heavier call this loop doesn't make. If a worker
+  exits `0` on purpose when it finishes, `--watch` will restart it forever — use `restart: no` (or
+  omit it) for anything meant to exit cleanly.
 - **Races with manual `stop`/`down`.** The loop can't tell "crashed on its own" from "you ran
   `wip stop` in another terminal", so it may restart what you just stopped. `Ctrl-C` the watch
-  loop first.
+  loop first, then run `wip stop` / `wip down`.
 - **Foreground only.** It's a loop in your terminal, not a daemon. Closing the terminal stops
   supervision. See [Concepts](Concepts#design-stance).
 - **`--watch` implies `-d`.** The primary container can't hold an attached TTY and be polled on the
-  same thread, so it always runs detached under `--watch`, whether or not you passed `-d`.
+  same thread, so it always runs detached under `--watch`, whether or not you passed `-d`. To view
+  its output, run `wip logs -f` (or `wslc logs -f app`) in a second terminal.
 - **Not available under `mode: compose`.** wip never parses a service list there, so there's
   nothing to poll:
   ```
@@ -124,8 +149,22 @@ wip: [debug] 'worker': {"Names":"worker","State":"exited"}
 wip also reads numeric states from older WSLC output. Only `exited` (formerly `3`) triggers
 a restart.
 
+Checklist:
+
+1. Is `restart:` an exact match for `always` / `unless-stopped` / `on-failure[:N]`? Typos are
+   silently inert.
+2. Did you quote `restart: "no"` when you meant something else? Unquoted `no` is a YAML boolean.
+3. Does WSLC report `exited`? A `deleted` container needs a fresh `wip up`.
+4. Is the loop still running? It's a foreground process.
+
+## Should you use this?
+
+`wip up --watch` is a development convenience for when a sidecar occasionally dies and you'd rather
+not notice. It is not a production supervisor: there is no daemon, no backoff, no exit-code
+awareness, and no logging beyond your terminal. For anything that must stay up unattended, use a
+real process supervisor on the host.
+
 ## Related
 
 - [wip up](wip-up)
-- [Auto Restarting Containers](Auto-Restarting-Containers) — worked example
 - [Dependencies](Dependencies)

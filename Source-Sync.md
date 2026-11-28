@@ -130,14 +130,28 @@ RUN apt-get update && apt-get install -y rsync
 Or point `sync.command` at a copy tool the image already has. See [rsync Not Found](rsync-Not-Found).
 
 **2. The mirror is one-way (host → volume).** Anything the app writes under `target` is removed by
-the next `--delete` pass. Three ways out:
+the next `--delete` pass unless handled:
 
-- `exclude` the path (`tmp/`, `log/`, `node_modules/`)
-- give it its own volume (`- bundle:/usr/local/bundle`)
-- set `delete: false`
+| Written by the container | Fix |
+|---|---|
+| `tmp/`, `log/` | add to `exclude` |
+| `node_modules/` (installed inside the container) | add to `exclude` |
+| Installed gems under `vendor/bundle` | `exclude`, or give it its own volume (`- bundle:/usr/local/bundle`) |
+| Compiled assets (`public/assets`) | add to `exclude` |
+| Generated files you want on the host (scaffolds, migrations) | copy them out, or see below |
 
-Generated files you *want* back on the host (a scaffold generator's output, a migration file) won't
-come back on their own — that's the trade-off for not paying the virtiofs cost.
+Setting `delete: false` stops rsync from removing files in the volume, at the cost of drift: files
+you delete on the host stay in the volume forever, which for a Ruby or JS project means deleted
+classes and modules can still be autoloaded. Prefer `exclude` where you can.
+
+Generated files you *want* back on the host won't come back on their own — that's the trade-off for
+not paying the virtiofs cost. Copy a generator's output out of the container:
+
+```bash
+wip exec cat db/migrate/20260810120000_add_index.rb > db/migrate/20260810120000_add_index.rb
+```
+
+Or run generators through [`wip run`](wip-run) with a normal bind mount for that path.
 
 ## Default `exclude` per `wip init --template`
 

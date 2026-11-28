@@ -5,7 +5,7 @@ Bug reports and feature requests go to
 
 ## Before filing
 
-1. Check [Troubleshooting & FAQ](Troubleshooting-and-FAQ) and
+1. Check [Troubleshooting](Troubleshooting) and
    [Configuration Errors](Configuration-Errors) — most messages are documented with their cause.
 2. Run `wip doctor`. It catches environment and configuration problems that look like bugs.
 3. Search existing issues.
@@ -121,6 +121,6 @@ See [Development](Development) and
 
 ## Related
 
-- [Troubleshooting & FAQ](Troubleshooting-and-FAQ)
+- [Troubleshooting](Troubleshooting)
 - [Debug Output](Debug-Output)
 - [Secret Masking](Secret-Masking)

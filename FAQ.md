@@ -1,7 +1,7 @@
 # FAQ
 
 Questions rather than errors. For errors, start at
-[Troubleshooting & FAQ](Troubleshooting-and-FAQ).
+[Troubleshooting](Troubleshooting).
 
 ## Modes
 

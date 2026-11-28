@@ -63,65 +63,20 @@ Stop with `Ctrl-C`:
 wip: sync stopped
 ```
 
-## The one-way gotcha
+## Watch mode and the one-way mirror
 
-The mirror is host → volume, with `--delete` on by default. **Anything the app writes under the
-target is removed on the next pass.** With a 2-second watcher, that means "almost immediately."
+Because the watcher runs `--delete` every few seconds, anything the app writes under `target`
+disappears almost immediately unless it is excluded, on its own volume, or `delete: false` is set.
+See [Source Sync](Source-Sync#the-two-things-to-keep-in-mind) for what to exclude, the `delete:
+false` drift trade-off, and how to copy generated files back to the host.
 
-Concretely, these get wiped unless handled:
+## Startup order by `sync.mode`
 
-| Written by the container | Fix |
-|---|---|
-| `tmp/`, `log/` | add to `exclude` |
-| `node_modules/` (installed inside the container) | add to `exclude` |
-| Installed gems under `vendor/bundle` | `exclude`, or give it its own volume |
-| Compiled assets (`public/assets`) | add to `exclude` |
-| Generated files you want on the host (scaffolds, migrations) | copy them out, or see below |
+- Under `sync.mode: exec`, start the stack (`wip up -d`) **before** starting `wip sync --watch`.
+- Under `sync.mode: run`, order doesn't matter, and `sync.build`'s image is built **once** before
+  the loop starts — not on every tick.
 
-```yaml
-sync:
-  exclude:
-    - .git
-    - log/
-    - tmp/
-    - node_modules/
-    - vendor/bundle/
-    - public/assets/
-```
-
-Or, if excluding isn't practical:
-
-```yaml
-sync:
-  delete: false      # never remove anything from the volume
-```
-
-The cost of `delete: false` is drift: files you delete on the host stay in the volume forever,
-which for a Ruby or JS project means deleted classes and modules can still be autoloaded. Prefer
-`exclude` where you can.
-
-### Recovering generated files
-
-`wip sync` only goes one way. To get a generator's output back onto the host, copy it out of the
-container:
-
-```bash
-wip exec cat db/migrate/20260810120000_add_index.rb > db/migrate/20260810120000_add_index.rb
-```
-
-Or run generators through [`wip run`](wip-run) with a normal bind mount for that path.
-
-## Which container runs the mirror
-
-| `sync.mode` | Where the watcher's rsync runs | Requires |
-|---|---|---|
-| `exec` (default, container / compose-native) | inside the running primary container | that container up, with rsync in its image |
-| `run` (default and only option under `mode: compose`) | a throwaway container per tick | `sync.image` or `sync.build` |
-
-Under `exec`, start the stack **before** the watcher. Under `run`, order doesn't matter. See
-[Sync Modes](Sync-Modes).
-
-`sync.build`'s image is built **once** before the loop starts, not on every tick.
+See [Sync Modes](Sync-Modes) for `exec` vs. `run` image requirements.
 
 ## Do I need the watcher at all?
 

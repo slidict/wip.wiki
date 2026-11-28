@@ -3,22 +3,14 @@
 You have a working `compose.yml` and don't want to duplicate it into `wip.yml`. There are two ways
 to reuse it, and the choice is really about whether you want to install an external binary.
 
-## The two options
+## Start with `compose-native`
 
-| | [`mode: compose-native`](Compose-Native-Mode) | [`mode: compose`](Compose-Mode) |
-|---|---|---|
-| External binary | none | required (`compose.command`) |
-| Compose coverage | a [documented subset](Compose-File-Support) | whatever your tool supports |
-| `wip run` | real `wslc run --rm` | falls back to `exec` |
-| `wip logs` | one service | multi-service |
-| `wip up --watch` | yes | no |
-| `type: run` / `type: build` interactions | yes | no |
-| `sync:` | works like container mode | needs `sync.image`/`sync.build`, `mode: run` only |
+Start with [`mode: compose-native`](Compose-Native-Mode) (no external binary required), and fall
+back to [`mode: compose`](Compose-Mode) only if your file needs something outside the supported
+subset. See [Choosing a Mode](Choosing-a-Mode#what-changes-between-the-modes) for the full
+side-by-side comparison.
 
-**Start with `compose-native`.** Fall back to `compose` only when your file needs something outside
-the subset.
-
-## Try compose-native first
+### 1. Point `wip.yml` at your primary service
 
 ```yaml
 # wip.yml
@@ -30,45 +22,36 @@ compose:
   project: myapp     # optional; also names the network
 ```
 
+### 2. Validate with `wip doctor` and `wip config`
+
 ```bash
 wip doctor
 ```
 
-`wip doctor` parses the file and reports the first thing it can't handle:
+`wip doctor` parses the file and reports the first unsupported key if there is one:
 
 ```console
 [OK]   Found compose file /home/me/app/compose.yml
 [FAIL] compose.yml: services.app has unsupported key(s): deploy
 ```
 
-If it parses, you're done:
+If it parses, confirm what wip resolved with `wip config`:
 
 ```console
 [OK] Parsed compose file
 ```
 
-Then confirm wip read it the way you expect:
-
 ```bash
 wip config
 ```
 
-## Common blockers and what to do
+If `wip doctor` flags an unsupported key, check [Compose File Support](Compose-File-Support) for
+supported keys, accepted-but-ignored keys, and workarounds (and
+[Compose Depends On](Compose-Depends-On) / [Compose Profiles](Compose-Profiles) for `depends_on`
+conditions and profiles). If your file relies on features outside the subset, continue to the
+fallback below.
 
-| Blocker | Options |
-|---|---|
-| `healthcheck:` + `depends_on: {condition: service_healthy}` | Fine — supported in `compose-native` ([Healthchecks](Healthchecks), [Compose Depends On](Compose-Depends-On)); only `service_completed_successfully` requires `mode: compose` |
-| `deploy:` / `replicas:` | No scaling support — switch to `mode: compose` |
-| Long-syntax `volumes:` / `ports:` | Rewrite as short syntax (`"./src:/app"`, `"3000:3000"`) where possible |
-| `env_file:` | Move the values into `.env` next to `wip.yml` ([Env Files](Env-Files)) or inline them in `environment:` |
-| `extends:` | Inline it, or use YAML anchors — aliases are enabled in `compose.yml` |
-| `entrypoint:` | Fine — supported in `compose-native` (shell or exec form; `""` or `[]` clears the image entrypoint) |
-| `profiles:` | Fine — gated services are skipped ([Compose Profiles](Compose-Profiles)) |
-| `tty:` / `stdin_open:` / `networks:` / `cap_add:` / `dns:` | Fine — accepted and ignored |
-
-Full list: [Compose File Support](Compose-File-Support).
-
-## Falling back to `mode: compose`
+### 3. Fall back to `mode: compose` if needed
 
 Install a compose-for-`wslc` tool ([candidates](Third-Party-Compose-Tools)), then:
 

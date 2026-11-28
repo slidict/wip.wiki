@@ -197,4 +197,4 @@ The first two errors below use `WipException`. Binary lookup failures use its su
 
 - [Configuration Reference](Configuration-Reference)
 - [wip doctor](wip-doctor)
-- [Troubleshooting & FAQ](Troubleshooting-and-FAQ)
+- [Troubleshooting](Troubleshooting)
