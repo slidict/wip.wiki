@@ -114,6 +114,31 @@ wip config      # or wip doctor, which reports them as [FAIL]
 | `commands.build.shadow_context is no longer supported — the build context is always staged to a local cache now, so remove the key` | A v1 `shadow_context:` key on any `commands:`/`interaction:` entry. Delete it; caching is automatic. See [Build Context Caching](Shadow-Build-Context). |
 | `compose.yml: services.app.build has unsupported key(s): shadow_context` | The same v1 key under a compose-native `build:`. Delete it. |
 
+## Sandboxes, volumes and networks
+
+| Message | Cause |
+|---|---|
+| `resource_namespace must be a nonempty string without control characters` / `resource_namespace must match [a-z][a-z0-9_-]{0,62}` | Missing or invalid `resource_namespace:` when `volumes:`, `networks:`, or `sandboxes:` is declared. See [Sandboxes](Sandboxes). |
+| `volumes must be a sequence` / `networks must be a sequence` / `sandboxes must be a sequence` | Resource block is a mapping or scalar instead of a sequence. |
+| `<path> entries must be mappings` / `<path> entry contains an unsupported key` | Malformed entry or unknown key in `volumes:`, `volumes.<name>.sync`, `networks:`, or `sandboxes:`. |
+| `<path>.name must match [a-z][a-z0-9_-]{0,62}` / `Duplicate volume\|network\|sandbox name: <name>` | Invalid or repeated resource name. |
+| `volumes.<name>.persistent must explicitly be true or false` | `persistent:` missing or not a YAML boolean. |
+| `volumes.<name>.mount cannot contain commas` / `volumes.<name>.mount must be a canonical absolute Linux path` | Non-canonical or comma-containing mount destination. |
+| `volumes.<name>.sync.source cannot contain commas` / `volumes.<name>.sync.mount cannot contain commas\|colons` | Disallowed punctuation in a declared volume's `sync:` block. |
+| `volumes.<name>.sync.mount must be a canonical absolute Linux path` / `must not overlap the volume's own mount` | Invalid or overlapping mirror source mount. |
+| `volumes.<name>.sync.image must not start with '-'` / `volumes.<name>.sync.exclude entries must not start with '-'` | Leading `-` would be parsed as a backend flag. |
+| `volumes.<name>.sync.exclude entries must be nonempty strings without control characters` / `volumes.<name>.sync.delete must explicitly be true or false` | Invalid `exclude` item or non-boolean `delete:`. |
+| `networks.<name>.internal must explicitly be true or false` | `internal:` missing or not a YAML boolean. |
+| `sandboxes.<name> references an undefined volume` / `repeats volume <v>` / `has conflicting mount destinations` | Undeclared volume, duplicate volume reference, or two volumes with the same `mount:` in one sandbox. |
+| `sandboxes.<name>.report_relay must explicitly be true or false` | Non-boolean `report_relay:`. |
+| `sandboxes.<name> references an undefined network: <n>` / `references network <n>, which is not internal` | Sandbox references a missing network or one with `internal: false`. |
+| `sandboxes.<name>.entrypoint must be a nonempty executable string without whitespace, control characters or a leading '-'; put arguments in command` | Invalid `entrypoint:` value. |
+| `sandboxes.<name>.command must be a sequence of arguments` / `must not be empty` / `entries must be nonempty strings without control characters; quote numbers and booleans, as in [sleep, '600']` / `first argument must not contain whitespace...` | Invalid `command:` argv list. |
+| `Unknown sandbox: <name>` / `Sandbox image must not start with '-'` / `Sandbox <name>: volume <v> destination cannot be '/'` | Runtime sandbox checks on `wip sandbox` commands. |
+| `Sandbox <name>: entrypoint requires command; the override clears the image's CMD...` | `entrypoint:` declared without `command:` (enforced at `wip sandbox create`). |
+| `Sandbox <name> does not declare report_relay: true` / `sandbox relay needs Herdr's socket: pass --upstream or set HERDR_SOCKET_PATH` / `sandbox relay needs HERDR_PANE_ID: ...` | Missing relay opt-in or host Herdr environment for `wip sandbox relay`. |
+| `Unknown volume: <name>` / `Volume <name>: no sync is declared; add volumes.<name>.sync to mirror a host directory` / `Volume <name>: sync source directory does not exist: <path>` | Missing declaration, missing `sync:` block, or absent host directory on `wip volume`. |
+
 ## Runtime restrictions
 
 | Message | Cause |

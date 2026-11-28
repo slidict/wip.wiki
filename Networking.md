@@ -67,6 +67,24 @@ Under [`mode: compose`](Compose-Mode), the external compose binary owns networki
 never passes `--network`, and `network:` in `wip.yml` is rejected as mutually exclusive with
 `compose:`.
 
+## Sandbox networks (isolated)
+
+Stack `network:` names above are shared across projects by exact name with no ownership check: if a
+network with that name already exists, `wip up` attaches to it as-is.
+
+Declared sandbox networks under top-level `networks:` work differently:
+
+- Each entry requires an explicit `internal: true` (sandboxes cannot attach to `internal: false`).
+- Backend names are hashed from `resource_namespace` (`wip-n-...`), created with WSLC `--internal`,
+  and stamped with an `io.slidict.wip.owner` label.
+- `wip sandbox create`, `exec`, and `attach` verify ownership and `Internal: true` and fail closed
+  rather than adopting an unowned or non-internal network.
+- `wip sandbox destroy` removes the network once no containers (including stopped ones) remain
+  attached.
+- WSLC networking is IPv4-only; IPv6 isolation is out of scope. See
+  [Sandboxes](Sandboxes#networks) and
+  [docs/sandbox-network-isolation.md](https://github.com/slidict/wip/blob/main/docs/sandbox-network-isolation.md).
+
 ## Ports
 
 Publishing is per-entry, not per-network:

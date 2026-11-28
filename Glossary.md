@@ -80,3 +80,28 @@ of these; wip doesn't bundle or favor any. See [Third Party Compose Tools](Third
 
 The error class raised for every configuration problem, at load time, naming the offending key.
 Catalog: [Configuration Errors](Configuration-Errors).
+
+### declared volume
+
+A named storage entry under `volumes:` in `wip.yml` with an explicit `persistent` boolean and a
+canonical Linux `mount` path. Managed by [`wip volume`](wip-volume) and mounted into
+[sandboxes](Sandboxes), independent of the app stack's `wip up`/`down` lifecycle.
+
+### internal network
+
+A sandbox network declared under `networks:` with `internal: true`, created with WSLC `--internal`
+and an ownership label. Sandboxes on the same internal network can reach each other, while external
+IPv4, public DNS, and other networks are blocked. See [Sandboxes](Sandboxes#networks).
+
+### `resource_namespace`
+
+The stable identifier in `wip.yml` (matching `[a-z][a-z0-9_-]{0,62}`) used to derive backend names
+and ownership labels for declared `volumes:`, `networks:`, and `sandboxes:`. Required once any of
+those three blocks has an entry. See [Sandboxes](Sandboxes#resource_namespace).
+
+### sandbox
+
+A long-lived, ownership-checked container declared under `sandboxes:` in `wip.yml`, separate from
+the app stack (`dependencies:`/`compose:`). Managed by [`wip sandbox`](wip-sandbox) with its own
+image, optional `command:`/`entrypoint:`, declared volumes, internal network, and optional
+`report_relay:`. See [Sandboxes](Sandboxes).

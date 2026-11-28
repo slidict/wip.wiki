@@ -125,8 +125,9 @@ Ports apply at container **creation**. An existing container predates the change
 `wip down && wip up -d`.
 
 **Does `wip down` delete my database volume?**
-No. `wip down` removes containers only — named volumes and the network survive. Remove volumes
-explicitly with `wslc volume remove`. See [wip down](wip-down).
+No. `wip down` removes containers only — named volumes and the network survive. Remove stack
+volumes explicitly with `wslc volume remove`. For declared `volumes:` used by sandboxes, use
+[`wip volume destroy NAME`](wip-volume) instead. See [wip down](wip-down).
 
 **Why does `rails console` exit immediately?**
 No TTY was allocated. Set `interactive: true` on the interaction, and check you're in a real

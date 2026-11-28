@@ -27,7 +27,7 @@ Find command syntax, options, and behavior by mode.
 | `wip sandbox create\|list\|status\|exec\|attach\|stop\|destroy` | Manage named sandboxes declared in `wip.yml` | [wip sandbox](wip-sandbox) |
 | `wip sandbox relay NAME [--upstream PATH]` | Forward sandbox reports to Herdr | [wip sandbox](wip-sandbox) |
 | `wip security tools` / `wip security scan` | Run a pinned scanner (ZAP or Nuclei) against a sandbox on an internal network | [wip security scan](wip-security-scan) |
-| `wip volume create\|status\|destroy\|reconcile\|sync` | Manage declared volume storage, and mirror a declared host source into it | [Sandboxes](Sandboxes) |
+| `wip volume create\|status\|destroy\|reconcile\|sync` | Manage declared volume storage, and mirror a declared host source into it | [wip volume](wip-volume) |
 | `wip NAME ARGS...` | Run `interaction.NAME` | [Interactions](Interactions) |
 
 ## Cross-cutting

@@ -11,6 +11,7 @@ wip sandbox exec NAME [--timeout SECONDS] [--interactive] -- COMMAND...
 wip sandbox attach NAME
 wip sandbox stop NAME
 wip sandbox destroy NAME
+wip sandbox relay NAME [--upstream PATH]
 ```
 
 A sandbox is not the primary container. `wip up`, `wip down`, `wip exec` and `wip sync` never
@@ -44,9 +45,9 @@ container that stays up while an app's stack is brought up and down. It is addre
 `attach` never stand in for `create`. See [Operations](#operations) and
 [Stopping versus destroying](#stopping-versus-destroying).
 
-What a sandbox gives up is that declarative supervision: an entry carries its name, image and
-volumes, with no `command:`, healthcheck or restart policy. Keeping the container alive is the
-image's job.
+What a sandbox gives up is that declarative supervision: an entry has no healthcheck or restart
+policy. It can override `command:` and `entrypoint:`, attach to an internal `network:`, and opt into
+`report_relay:`, but keeping the main process alive is up to the image or the declared command.
 
 ## A first sandbox
 
@@ -82,7 +83,8 @@ them, so stopping returns promptly.
 | `exec NAME -- COMMAND...` | Runs a command in the running sandbox and returns its exit code |
 | `attach NAME` | Joins the main process that is already running |
 | `stop NAME` | Stops the container, keeping it and every mount |
-| `destroy NAME` | Removes the container. Declared persistent volumes are kept |
+| `destroy NAME` | Removes the container, reconciles ephemeral volumes, and removes an unattached declared network. Persistent volumes are kept |
+| `relay NAME [--upstream PATH]` | Runs the host-side Herdr status report relay for a `report_relay: true` sandbox until interrupted |
 
 `sandbox list` is available in v2.11.1 and later; v2.11.0 does not include it.
 
@@ -180,6 +182,28 @@ WSLC exposes no detach key sequence, so leaving an attached session without stop
 is not something wip can offer. Reach for `exec --interactive` unless you specifically need the
 main process's own streams.
 
+## Relaying agent reports
+
+For a sandbox declaring `report_relay: true`, run the host-side relay from the Herdr pane the
+sandbox's CLI should report for:
+
+```powershell
+wip sandbox relay agent
+wip sandbox relay agent --upstream "$env:HERDR_SOCKET_PATH"
+```
+
+- **Host requirements:** `report_relay: true` on the sandbox, `HERDR_PANE_ID` set in the host
+  environment (no control characters), and `--upstream` or `HERDR_SOCKET_PATH` pointing at Herdr's
+  Unix socket (Linux/macOS) or Windows named pipe name.
+- **Exclusive lock:** one relay per sandbox, locked at `.wip/report-relay/<name>.lock` beside
+  `wip.yml`; starting a second relay fails rather than splitting FIFO reads.
+- **FIFO and filtering:** creates `/run/wip/report.fifo` (mode `0600` in `0700` `/run/wip`) inside
+  the sandbox, streams it via `sandbox exec`, forwards only `pane.report_agent` and
+  `pane.report_agent_session` JSON lines (up to 16 KiB, refusing sandbox-supplied `pane_id`),
+  stamps host `pane_id` and `source` (`wip:<name>`), and reopens/retries with backoff until `Ctrl-C`.
+- **Exported variables:** every `wip sandbox exec` into a `report_relay: true` sandbox exports
+  `WIP_REPORT_FIFO`, `WIP_REPORT_SOURCE`, and (when valid on the host) `HERDR_PANE_ID`.
+
 ## Stopping versus destroying
 
 | | `stop` → `create` | `destroy` → `create` |
@@ -223,7 +247,8 @@ probes — is in
 
 ## Related
 
-- [Sandboxes](Sandboxes) — the `wip.yml` side: namespace, volumes, sandboxes
+- [Sandboxes](Sandboxes) — the `wip.yml` side: namespace, volumes, networks, sandboxes
+- [wip volume](wip-volume) — managing declared volume storage directly
 - [wip exec](wip-exec) — the same idea for the primary container
 - [TTY Allocation](TTY-Allocation) — when a TTY is requested
 - [docs/sandbox-volume-contract.md](https://github.com/slidict/wip/blob/main/docs/sandbox-volume-contract.md) — the configuration and ownership contract

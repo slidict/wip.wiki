@@ -86,6 +86,17 @@ Everything still works; wip just can't observe the output, so no error hints on 
 The bridge inverts the flag: `-T` (disable pseudo-TTY) is added when **non**-interactive, matching
 the Compose CLI's own convention.
 
+## Sandboxes
+
+- **`wip sandbox exec NAME --interactive -- COMMAND...`** (`-i`, `-t`, and `-it` are aliases for the
+  same flag): always passes `-i` to `wslc exec` (so piping into the command still works) and adds
+  `-t` only when wip's stdin and stdout are both TTYs. Interactive sandbox exec has no deadline;
+  combining it with `--timeout` is rejected.
+- **`wip sandbox attach NAME`**: joins the sandbox's main process directly with no `-i`/`-t` flags.
+  Requires a real console — WSLC's `attach` fails if stdio is redirected.
+
+See [wip sandbox](wip-sandbox#interactive-sessions).
+
 ## Debugging
 
 `--debug` shows the resolved command, `-it` included or not:
@@ -102,4 +113,5 @@ If a console exits immediately with an EOF-ish error, that's a missing `-it` —
 
 - [Interactions](Interactions)
 - [wip exec](wip-exec) / [wip run](wip-run) / [wip shell](wip-shell)
+- [wip sandbox](wip-sandbox) — interactive sandbox exec and attach
 - [Using wip in CI](Using-wip-in-CI)

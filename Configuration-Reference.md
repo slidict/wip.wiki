@@ -16,8 +16,9 @@ top-level keys that don't warrant one.
 | `compose:` | compose, compose-native | — | Which compose file/service to use. See [Compose Mode](Compose-Mode) / [Compose Native Mode](Compose-Native-Mode). |
 | `interaction:` / `commands:` | all | `{}` | Project commands run as `wip NAME`. See [Interactions](Interactions). |
 | `sync:` | all | *(unset)* | Mirror the source into a named volume. See [Source Sync](Source-Sync). |
-| `resource_namespace:` | all | *(unset)* | Identity for declared sandboxes and volumes. Required once either is declared. See [Sandboxes](Sandboxes). |
+| `resource_namespace:` | all | *(unset)* | Identity for declared sandboxes, volumes, and networks. Required once any of them is declared. See [Sandboxes](Sandboxes). |
 | `volumes:` | all | `[]` | Declared volume storage. See [Sandboxes](Sandboxes). |
+| `networks:` | all | `[]` | Declared internal networks for sandboxes. See [Sandboxes](Sandboxes#networks). |
 | `sandboxes:` | all | `[]` | Named sandbox containers. See [Sandboxes](Sandboxes). |
 
 ## By feature
@@ -46,7 +47,8 @@ top-level keys that don't warrant one.
 - [Sync Modes](Sync-Modes) — `exec` vs. `run`, `sync.image` / `sync.build`, per-mode defaults
 
 ### Sandboxes
-- [Sandboxes](Sandboxes) — `resource_namespace:`, `volumes:`, `sandboxes:`, persistence
+- [Sandboxes](Sandboxes) — `resource_namespace:`, `volumes:`, `sandboxes:`, `command:`/`entrypoint:`, `report_relay:`, persistence
+- [Sandbox networks](Sandboxes#networks) — `networks:`, `internal: true`, `sandboxes[].network`, fail-closed isolation, IPv4-only
 
 ### compose.yml
 - [Compose File Support](Compose-File-Support) — the supported subset
