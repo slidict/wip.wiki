@@ -16,6 +16,14 @@ expose. That also means it works the same way on any machine — Copilot+ PC or 
 is pulled or loaded. A server on another host needs `--allow-remote-ai` — see
 [Remote servers](#remote-servers).
 
+Watch `wip init --ai` generate and save a `wip.yml` for a small Node.js project, inside an offline sandbox that runs a local model.
+
+![wip init --ai generating a wip.yml from a local model](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-init-ai.gif)
+
+`wip help --ai` answers a question from the same local model:
+
+![wip help --ai answering a question from a local model](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-help-ai.gif)
+
 ## Configuring the server
 
 | Env var | Meaning | Default |
