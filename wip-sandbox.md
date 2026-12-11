@@ -184,6 +184,8 @@ main process's own streams.
 
 ## Relaying agent reports
 
+![A scripted agent reports an approval wait through wip sandbox relay](https://raw.githubusercontent.com/slidict/wip/main/docs/tapes/wip-sandbox-relay.gif)
+
 For a sandbox declaring `report_relay: true`, run the host-side relay from the Herdr pane the
 sandbox's CLI should report for:
 
