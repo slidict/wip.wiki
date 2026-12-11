@@ -131,6 +131,38 @@ Save this wip.yml? [y/N] n
 wip: not saved
 ```
 
+## Claude Code and Codex providers
+
+`--ai-provider claude` or `--ai-provider codex` (or `WIP_AI_PROVIDER`) runs the Claude Code or
+Codex CLI with your own sign-in instead of an OpenAI-compatible server. The default is
+`openai-compatible`, and `--url` alone always selects it.
+
+```
+wip init --ai --ai-provider claude --allow-remote-ai
+```
+
+- **`--allow-remote-ai` is required on every run**, because your description and the project
+  slice go to the vendor's cloud service. `--url` cannot be combined with a CLI provider.
+- **Only confirmed CLI versions run.** wip runs a CLI only in a version confirmed to give the
+  model no tools at all (no commands, files or web access). **No version is confirmed yet for
+  either CLI**, so both providers currently refuse to run and send nothing:
+
+  ```
+  wip runs Claude Code only in versions confirmed to work with every model tool turned off, and
+  <version> is not one of them (confirmed: none yet). The claude provider is unavailable; use the
+  default openai-compatible provider instead.
+  ```
+
+  Versions are added in later releases once they are checked. No option or environment variable
+  widens the list.
+- **Proxy environment variables are not passed to the CLI.** wip starts the CLI with a fixed,
+  allow-listed environment. `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` are not in it (CA bundle
+  variables are). If your machine reaches the internet only through a proxy set in those
+  variables, the CLI cannot connect; use the default provider with a local server instead.
+- The CLI is also refused when administrator-managed configuration for it is present.
+- [`wip doctor`](wip-doctor) only checks that the CLI executable is found and that no managed
+  configuration is present.
+
 ## What gets sent
 
 `ProjectAnalyzer` collects only an allow-listed set of filenames it finds next to the target
